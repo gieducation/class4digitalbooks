@@ -17,7 +17,7 @@ export const SCHOOL_CONFIG = {
   headmasterSubtitle: 'వారి మార్గదర్శకంలో',
 
   /** Main public app link used by "Share App with Friend" in the Profile tab (replace once Class 4 is deployed) */
-  appShareUrl: 'https://gieducation.github.io/class4digitalbook/',
+  appShareUrl: 'https://gieducation.github.io/class4digitalbooks/',
 
   /** School social media links (shown in the Home screen ribbon) */
   social: {
