@@ -2,18 +2,17 @@ import type {UnitLesson} from '../../types/curriculum';
 
 /**
  * Class 4 Maths Magic (Semester 2) — Unit 6: Fractions (భిన్నాలు)
- * Interactive TB practice activities (TB pp. 30–73 — COMPLETE, Parts 2 & 3).
- * Workbook worksheets pending.
+ * TB pp. 30–73 COMPLETE · WB pp. 13–22 COMPLETE (WS 1–9 + Self Assessment)
  */
 export const unit06: UnitLesson = {
   id: 'ma-c4-u06',
   subject: 'maths',
   number: 'Unit 6',
   title: 'Fractions (భిన్నాలు)',
-  subtitle: 'TB pp. 30–73 Complete! · WB Pending',
+  subtitle: 'TB pp. 30–73 & WB pp. 13–22 (WS 1–9 + Assessment) — COMPLETE',
   month: 'Nov–Dec',
-  pages: 'TB pp. 30–73',
-  focusBadge: 'TB Complete · Like & Equivalent',
+  pages: 'TB pp. 30–73 · WB pp. 13–22',
+  focusBadge: 'TB & WB Complete · Like & Equivalent',
   accent: '#0284c7',
   lang: 'en-IN',
   steps: [
@@ -246,6 +245,112 @@ export const unit06: UnitLesson = {
             options: ['3/8 km', '4/8 km', '5/8 km', '10/8 km'],
             correctIndex: 1,
             explanation: '7/8 − 3/8 = 4/8 km (= 1/2 km).',
+          },
+        ],
+      },
+    },
+    {
+      id: 'ma-u06-wb1',
+      label: 'WB WS 1–5',
+      emoji: '📘',
+      block: {
+        type: 'quiz',
+        title: 'Workbook WS 1–5: Reading & Unit Fractions (WB pp. 13–17)',
+        questions: [
+          {
+            id: 'wb6-1',
+            prompt: 'WS 1 Q5: How many halves make a whole?',
+            options: ['1', '2', '3', '4'],
+            correctIndex: 1,
+            explanation: '1/2 + 1/2 = 2/2 = 1 whole.',
+          },
+          {
+            id: 'wb6-3a',
+            prompt: 'WS 3 Q2: Harini got 14/20 marks. Total marks for the exam?',
+            options: ['14', '20', '34', '6'],
+            correctIndex: 1,
+            explanation: 'Denominator (20) = total marks; Numerator (14) = marks Harini got.',
+          },
+          {
+            id: 'wb6-3b',
+            prompt: 'WS 3 Q3: What part of our national flag is in green colour?',
+            options: ['1/4', '2/3', '1/3', '2/4'],
+            correctIndex: 2,
+            explanation: 'The tricolour has 3 equal horizontal bands, so green is 1/3.',
+          },
+          {
+            id: 'wb6-4',
+            prompt: 'WS 4 Q3: Guna cut an apple into 5 equal pieces and ate 1 piece. Fraction eaten?',
+            options: ['1/4', '1/5', '4/5', '1/6'],
+            correctIndex: 1,
+            explanation: '1 out of 5 equal pieces = 1/5 (a unit fraction).',
+          },
+          {
+            id: 'wb6-5a',
+            prompt: 'WS 5 Q3(b): Choose the correct symbol: 1/8 ___ 1/3',
+            options: ['>', '<', '='],
+            correctIndex: 1,
+            explanation: 'For unit fractions, larger denominator means a smaller piece: 1/8 < 1/3.',
+          },
+          {
+            id: 'wb6-5b',
+            prompt: 'WS 5 Q1(c): Which is the SMALLEST fraction among 1/30, 1/20, 1/10, 1/40, 1/50?',
+            options: ['1/10', '1/30', '1/40', '1/50'],
+            correctIndex: 3,
+            explanation: '1/50 splits the whole into the most pieces, so it is the smallest.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'ma-u06-wb2',
+      label: 'WB WS 6–9 & SA',
+      emoji: '🏅',
+      block: {
+        type: 'quiz',
+        title: 'Workbook WS 6–9 & Self Assessment (WB pp. 18–22)',
+        questions: [
+          {
+            id: 'wb6-7',
+            prompt: 'WS 7 Q2(e): Compare like fractions: 20/21 ___ 10/21',
+            options: ['>', '<', '='],
+            correctIndex: 0,
+            explanation: 'Same denominator (21): compare numerators → 20 > 10.',
+          },
+          {
+            id: 'wb6-8',
+            prompt: 'WS 8 Q2(d): 5/13 + 7/13 = ?',
+            options: ['12/26', '12/13', '2/13', '13/13'],
+            correctIndex: 1,
+            explanation: '(5 + 7)/13 = 12/13.',
+          },
+          {
+            id: 'wb6-9',
+            prompt: 'WS 9 Q3: Balu travelled 2/11 on day 1, 4/11 on day 2, and 3/11 on day 3. Total distance?',
+            options: ['8/11', '9/11', '9/33', '10/11'],
+            correctIndex: 1,
+            explanation: '(2 + 4 + 3)/11 = 9/11 of his journey.',
+          },
+          {
+            id: 'wb6-sa1',
+            prompt: 'Self Assessment Q1: Which of the following is a unit fraction?',
+            options: ['2/5', '1/7', '4/9', '3/4'],
+            correctIndex: 1,
+            explanation: 'A unit fraction has numerator 1 → 1/7.',
+          },
+          {
+            id: 'wb6-sa2',
+            prompt: 'Self Assessment Q2: Identify the set of like fractions.',
+            options: ['1/2, 1/3, 1/4', '2/7, 4/7, 5/7', '3/5, 4/9, 1/6', '2/8, 3/9, 4/10'],
+            correctIndex: 1,
+            explanation: '2/7, 4/7, 5/7 all share the same denominator (7).',
+          },
+          {
+            id: 'wb6-sa5',
+            prompt: 'Self Assessment Q5: 5/12 is for groceries and 2/12 for fuel. Total budget fraction?',
+            options: ['3/12', '7/24', '7/12', '10/12'],
+            correctIndex: 2,
+            explanation: '5/12 + 2/12 = 7/12 of the monthly budget.',
           },
         ],
       },

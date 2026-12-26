@@ -23,10 +23,19 @@ export const MisconceptionCard: React.FC<MisconceptionCardProps> = ({poster}) =>
         <span className="text-xs font-bold text-[#e0457b]">Misconception Poster</span>
       </div>
 
-      <h3 className="text-lg font-extrabold text-[#17302b]">{poster.question}</h3>
+      <h3 className="text-lg font-extrabold text-[#17302b] whitespace-pre-line">{poster.question}</h3>
       {poster.visualHint && (
-        <div className="rounded-2xl bg-[#f5fbf7] p-3 text-center text-2xl font-bold text-[#1b7a45]">
+        <div className="rounded-2xl bg-[#f5fbf7] p-3 text-center text-2xl font-bold text-[#1b7a45] whitespace-pre-line tracking-wider">
           {poster.visualHint}
+        </div>
+      )}
+      {poster.image && (
+        <div className="overflow-hidden rounded-2xl border border-[#dce6df] bg-white p-2">
+          <img
+            src={poster.image}
+            alt={poster.subjectLabel}
+            className="mx-auto max-h-52 w-auto object-contain rounded-lg"
+          />
         </div>
       )}
 

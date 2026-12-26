@@ -2,17 +2,17 @@ import type {UnitLesson} from '../../types/curriculum';
 
 /**
  * Class 4 EVS — Our Wonderful World (Semester 2)
- * Lesson 11: Where Are We? (మనం ఎక్కడ ఉన్నాం?) — TB COMPLETE (pp. 276–293)
+ * Lesson 11: Where Are We? (మనం ఎక్కడ ఉన్నాం?) — TB pp. 276–293 · WB pp. 152–167 COMPLETE
  */
 export const evsLesson11: UnitLesson = {
   id: 'evs-c4-l11',
   subject: 'evs',
   number: 'Lesson 11',
   title: 'Where Are We? (మనం ఎక్కడ ఉన్నాం?)',
-  subtitle: 'TB pp. 276–293 (Complete) · WB Pending',
+  subtitle: 'TB pp. 276–293 · WB pp. 152–167 (WS 1–4 + Assessment) — COMPLETE',
   month: 'March',
-  pages: 'TB pp. 276–293',
-  focusBadge: 'Directions, AP & India Maps',
+  pages: 'TB pp. 276–293 · WB pp. 152–167',
+  focusBadge: 'TB & WB Complete',
   accent: '#0d9488',
   lang: 'en-IN',
   steps: [
@@ -104,6 +104,92 @@ export const evsLesson11: UnitLesson = {
             options: ['Mandal', 'District', 'State', 'Country'],
             correctIndex: 3,
             explanation: 'Village → Mandal → District → State → Country (Q10, p.292).',
+          },
+        ],
+      },
+    },
+    {
+      id: 'evs-l11-wb1',
+      label: 'Facing East (WS 1)',
+      emoji: '🌅',
+      block: {
+        type: 'info-cards',
+        title: 'WB WS 1: A Boy Standing Facing the Rising Sun (WB p. 152)',
+        subtitle: 'Stand facing the rising sun (East): North is on your left, South is on your right, West is behind you.',
+        image: '/images/textbook/evs/wb/l11_wb_boy_east.jpg',
+        cards: [
+          {title: 'In Front → East', subtitle: 'The rising sun and the sea with boats', emoji: '🌅'},
+          {title: 'Left Side → North', subtitle: 'Temple & hospital / clinic', emoji: '🛕'},
+          {title: 'Right Side → South', subtitle: 'School and playground', emoji: '🏫'},
+          {title: 'Behind → West', subtitle: 'Turning back faces West', emoji: '🧭'},
+        ],
+      },
+    },
+    {
+      id: 'evs-l11-wb2',
+      label: 'WB Districts Match',
+      emoji: '📍',
+      block: {
+        type: 'match',
+        title: 'WB WS 3 & WS 4: Match AP Districts & State Capitals (WB pp. 158, 163)',
+        instruction: 'Pair each Andhra Pradesh district or Indian state with its headquarters/capital.',
+        pairs: [
+          {id: 'w11p1', left: 'East Godavari (District)', right: 'Rajahmundry'},
+          {id: 'w11p2', left: 'West Godavari (District)', right: 'Bhimavaram'},
+          {id: 'w11p3', left: 'Alluri Sitarama Raju', right: 'Paderu'},
+          {id: 'w11p4', left: 'Krishna (District)', right: 'Machilipatnam'},
+          {id: 'w11p5', left: 'Annamayya (District)', right: 'Madanapalli'},
+          {id: 'w11p6', left: 'Madhya Pradesh (State)', right: 'Bhopal'},
+        ],
+      },
+    },
+    {
+      id: 'evs-l11-wb3',
+      label: 'WB WS 1–4 & Test',
+      emoji: '📝',
+      block: {
+        type: 'quiz',
+        title: 'WB WS 1–4 & Assessment: Mandals, AP & India (WB pp. 152–167)',
+        questions: [
+          {
+            id: 'e11wb1',
+            prompt: 'WS 1 (Ravi & Sita, p. 153): They saw their school in the East and a Post Office in which direction?',
+            options: ['Library — North', 'Post Office — West', 'Post Office — South', 'School — West'],
+            correctIndex: 1,
+            explanation: 'Post Office = West, Library = South, Fields = North, School & sunrise = East.',
+          },
+          {
+            id: 'e11wb2',
+            prompt: 'WS 2 (Dhanu & Bhanu, p. 155–156): Tuni & Kotananduru Mandals are both part of which district?',
+            options: ['Srikakulam', 'Kakinada', 'Parvathipuram-Manyam', 'Visakhapatnam'],
+            correctIndex: 1,
+            explanation: 'Dhanu (Tuni Mandal) and Bhanu (Kotananduru Mandal) both belong to Kakinada District!',
+          },
+          {
+            id: 'e11wb3',
+            prompt: 'WS 3 (p. 158): In 2014 Telangana separated leaving AP with 13 districts. How many districts does AP have now?',
+            options: ['13 districts', '23 districts', '26 districts', '28 districts'],
+            correctIndex: 3,
+            explanation: 'Both Textbook and Workbook state 28 districts in Andhra Pradesh with Amaravati as capital.',
+          },
+          {
+            id: 'e11wb4',
+            prompt: 'WS 4 (p. 163): Put these places in order from SMALLEST area to LARGEST area:',
+            options: [
+              'Mandal → Village → District → State → Country',
+              'Village → Mandal → District → State → Country',
+              'Village → District → Mandal → State → Country',
+              'Village → Mandal → State → District → Country',
+            ],
+            correctIndex: 1,
+            explanation: 'Village → Mandal → District → State → Country.',
+          },
+          {
+            id: 'e11wb5',
+            prompt: 'Assessment (p. 164): What is the capital of Andhra Pradesh & the capital of Punjab?',
+            options: ['Visakhapatnam · Bhopal', 'Amaravati · Chandigarh', 'Kurnool · Bengaluru', 'Amaravati · Chennai'],
+            correctIndex: 1,
+            explanation: 'AP capital = Amaravati · Punjab capital = Chandigarh.',
           },
         ],
       },

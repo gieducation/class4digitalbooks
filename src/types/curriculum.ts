@@ -236,4 +236,5 @@ export interface MisconceptionPoster {
   explanation: string;
   correctionTips: string[];
   visualHint?: string;
+  image?: string;
 }

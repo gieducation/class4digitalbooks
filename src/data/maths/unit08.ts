@@ -2,18 +2,17 @@ import type {UnitLesson} from '../../types/curriculum';
 
 /**
  * Class 4 Maths Magic (Semester 2) — Unit 8: Geometry (జ్యామితి)
- * Interactive TB practice activities (TB pp. 94–131 — COMPLETE).
- * Workbook worksheets pending.
+ * TB pp. 94–131 COMPLETE · WB pp. 33–50 COMPLETE (WS 1–7, 7A + Self Assessment)
  */
 export const unit08: UnitLesson = {
   id: 'ma-c4-u08',
   subject: 'maths',
   number: 'Unit 8',
   title: 'Geometry (జ్యామితి)',
-  subtitle: 'TB pp. 94–131 (Parts 4–5) — COMPLETE · WB Pending',
+  subtitle: 'TB pp. 94–131 & WB pp. 33–50 (WS 1–7A + Assessment) — COMPLETE',
   month: 'Jan–Feb',
-  pages: 'TB pp. 94–131',
-  focusBadge: '3D/2D Shapes, Perimeter & Area',
+  pages: 'TB pp. 94–131 · WB pp. 33–50',
+  focusBadge: 'TB & WB Complete · 3D/2D, Perimeter & Area',
   accent: '#d97706',
   lang: 'en-IN',
   steps: [
@@ -101,6 +100,164 @@ export const unit08: UnitLesson = {
             correctIndex: 2,
             explanation: '4 × 3 = 12 sq. cm (12 unit grid squares).',
           },
+        ],
+      },
+    },
+    {
+      id: 'ma-u08-wb1',
+      label: 'WB WS 1–4',
+      emoji: '📘',
+      block: {
+        type: 'quiz',
+        title: 'Workbook WS 1–4: Solids, Nets & Rectangles (WB pp. 33–39)',
+        questions: [
+          {
+            id: 'wb8-1q6',
+            prompt: 'WS 1 Q6: An ointment carton box (cuboid) has:',
+            options: [
+              '12 edges, 6 corners, 8 faces',
+              '12 edges, 8 corners, 6 faces',
+              '8 edges, 12 corners, 6 faces',
+              '6 edges, 8 corners, 12 faces',
+            ],
+            correctIndex: 1,
+            explanation: 'A cuboid has 12 edges, 8 corners, and 6 faces.',
+          },
+          {
+            id: 'wb8-1q7',
+            prompt: 'WS 1 Q7: A 4-sided shape has equal opposite sides. What extra fact confirms it is a rectangle?',
+            options: [
+              'The lengths of its two diagonals are equal',
+              'It can be divided into 2 triangles',
+              'All four sides are equal',
+              'Adjacent sides are parallel',
+            ],
+            correctIndex: 0,
+            explanation: 'Equal diagonals confirm right angles, making it a rectangle.',
+          },
+          {
+            id: 'wb8-3q4',
+            prompt: 'WS 3 Q4: If a 3D shape has 6 vertices and 9 edges, which shape could it be?',
+            options: ['Square pyramid', 'Hexagonal pyramid', 'Cube', 'Triangular prism'],
+            correctIndex: 3,
+            explanation: 'A triangular prism has 6 vertices, 9 edges, and 5 faces.',
+          },
+          {
+            id: 'wb8-3q5',
+            prompt: 'WS 3 Q5: The net of a cone is made from which 2D shapes?',
+            options: [
+              'Rectangle and triangle',
+              'Two circles',
+              'Triangle and circle',
+              'Circle and a sector of a circle',
+            ],
+            correctIndex: 3,
+            explanation: 'A cone net consists of a circular base and a curved sector.',
+          },
+          {
+            id: 'wb8-4q6',
+            prompt: 'WS 4 Q6: Field 1 (125m × 80m) + Field 2 (155m × 65m). Total perimeter of both fields?',
+            options: ['750 m', '650 m', '850 m', '800 m'],
+            correctIndex: 2,
+            explanation: 'Field 1: 2(125+80) = 410 m. Field 2: 2(155+65) = 440 m. Total = 850 m.',
+          },
+          {
+            id: 'wb8-4q7',
+            prompt: 'WS 4 Q7: A diagonal line divides a rectangular paper into:',
+            options: [
+              'Two unequal triangles',
+              'One triangle and one 4-sided shape',
+              'Two equal triangles',
+              'Two smaller rectangles',
+            ],
+            correctIndex: 2,
+            explanation: 'A diagonal splits a rectangle into two equal (congruent) triangles.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'ma-u08-wb2',
+      label: 'WB WS 5–7A & SA',
+      emoji: '🏅',
+      block: {
+        type: 'quiz',
+        title: 'Workbook WS 5–7A & Self Assessment: Perimeter, Area & Circle (WB pp. 40–50)',
+        questions: [
+          {
+            id: 'wb8-5q5',
+            prompt: 'WS 5 Q5: Square side = 6 cm, Rectangle = 8 cm × 3 cm. Which has the larger perimeter?',
+            options: [
+              'Rectangle (22 cm)',
+              'Square (24 cm)',
+              'Both are equal',
+              'Cannot tell',
+            ],
+            correctIndex: 1,
+            explanation: 'Square P = 4 × 6 = 24 cm > Rectangle P = 2(8+3) = 22 cm.',
+          },
+          {
+            id: 'wb8-5q6',
+            prompt: 'WS 5 Q6: Add 3 cm to opposite sides of a 7 cm square → rectangle 10 × 7. Perimeter?',
+            options: ['14 cm', '24 cm', '18 cm', '34 cm'],
+            correctIndex: 3,
+            explanation: '2 × (10 + 7) = 2 × 17 = 34 cm.',
+          },
+          {
+            id: 'wb8-7q6',
+            prompt: 'WS 7 Q6: Area of a rectangle with length 6 units and breadth 4 units?',
+            options: ['24 units', '20 sq. units', '24 sq. units', '20 units'],
+            correctIndex: 2,
+            explanation: 'Area is measured in square units: 6 × 4 = 24 sq. units.',
+          },
+          {
+            id: 'wb8-7q7',
+            prompt: 'WS 7 Q7: Rectangle ABCD has AB = 12 cm, BC = 8 cm. Its area is:',
+            options: ['96 sq. cm', '80 cm', '96 cm', '80 sq. cm'],
+            correctIndex: 0,
+            explanation: '12 × 8 = 96 sq. cm.',
+          },
+          {
+            id: 'wb8-7aq5',
+            prompt: 'WS 7A Q5: Which situation would NOT form an angle?',
+            options: [
+              'Clock hands at 3 o’clock',
+              'Corner of a picture frame',
+              'Two roads intersecting',
+              'A string laid in a perfect circle',
+            ],
+            correctIndex: 3,
+            explanation: 'A circle has no straight lines meeting at a corner, so it forms no angle.',
+          },
+          {
+            id: 'wb8-sa7',
+            prompt: 'Self Assessment Q7: Field 60 m × 40 m. Walking around the boundary 3 times =',
+            options: ['2400 m', '200 m', '300 m', '600 m'],
+            correctIndex: 3,
+            explanation: 'Perimeter = 2(60+40) = 200 m; 3 rounds = 3 × 200 = 600 m.',
+          },
+          {
+            id: 'wb8-sa8',
+            prompt: 'Self Assessment Q8: Triangular park with sides 30 m, 40 m, 50 m. Perimeter?',
+            options: ['120 m', '120 sq. m', '600 m', '90 m'],
+            correctIndex: 0,
+            explanation: '30 + 40 + 50 = 120 m (linear unit, not square metres!).',
+          },
+        ],
+      },
+    },
+    {
+      id: 'ma-u08-wb-grid',
+      label: 'WB Grid Shape',
+      emoji: '🟪',
+      block: {
+        type: 'info-cards',
+        title: 'WB WS 6 Q3: Grid Shape Perimeter Practice (WB p. 42)',
+        subtitle: 'Each small square side = 1 cm. Trace every outer boundary edge to find the perimeter!',
+        image: '/images/textbook/maths/wb/u08_wb_grid_b_shape.jpg',
+        cards: [
+          {title: 'Rule for Perimeter', subtitle: 'Add ONLY outer boundary edges (never inner lines).', emoji: '📏'},
+          {title: 'WS 6 Q6 Tip', subtitle: '55×35 & 40×50 sand houses each have P = 180 cm.', emoji: '🏖️'},
         ],
       },
     },

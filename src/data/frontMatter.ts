@@ -697,7 +697,10 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
         page: '186',
       },
     ],
-    indexNote: 'ALL of Maths Magic — Class 4 Sem-2 (Units 5–9 & Mind Map, pp. 1–186) is 100% COMPLETE! 🎉',
+    indexNote: 'ALL of Maths Magic (TB pp. 1–186, WB pp. 1–66, Mind Map & 2 Misconception Posters) is 100% COMPLETE! 🎉',
+    gallery: [
+      {image: '/images/textbook/maths/wb/c4_ma_wb_cover_front.jpg', caption: 'Class 4 Non-Languages Workbook Cover (Maths pp. 1–68 · EVS pp. 69–168)'},
+    ],
   },
   {
     id: 'ma-goals',
@@ -803,7 +806,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
         page: '294–297',
       },
     ],
-    indexNote: 'ALL of EVS — Our Wonderful World (Lessons 7–11, Mind Map, Maps & Childline 1098, pp. 187–297) is 100% COMPLETE! 🎉',
+    indexNote: 'ALL of EVS — Our Wonderful World (TB pp. 187–297, WB pp. 69–167, Mind Map, Maps, Childline 1098 & Misconception Poster) is 100% COMPLETE! 🎉',
   },
   {
     id: 'evs-mindmap',

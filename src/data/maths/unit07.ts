@@ -2,18 +2,17 @@ import type {UnitLesson} from '../../types/curriculum';
 
 /**
  * Class 4 Maths Magic (Semester 2) — Unit 7: Data Handling (దత్తాంశ నిర్వహణ)
- * Interactive TB practice activities (TB pp. 74–93 — COMPLETE, Parts 3 & 4).
- * Workbook worksheets pending.
+ * TB pp. 74–93 COMPLETE · WB pp. 23–32 COMPLETE (WS 1–3 + Self Assessment)
  */
 export const unit07: UnitLesson = {
   id: 'ma-c4-u07',
   subject: 'maths',
   number: 'Unit 7',
   title: 'Data Handling (దత్తాంశ నిర్వహణ)',
-  subtitle: 'TB pp. 74–93 Complete! · WB Pending',
+  subtitle: 'TB pp. 74–93 & WB pp. 23–32 (WS 1–3 + Assessment) — COMPLETE',
   month: 'Dec–Jan',
-  pages: 'TB pp. 74–93',
-  focusBadge: 'TB Complete · Pictograph & Bar Graph',
+  pages: 'TB pp. 74–93 · WB pp. 23–32',
+  focusBadge: 'TB & WB Complete · Pictograph & Bar Graph',
   accent: '#059669',
   lang: 'en-IN',
   steps: [
@@ -144,6 +143,102 @@ export const unit07: UnitLesson = {
             options: ['5', '11', '13', '65'],
             correctIndex: 2,
             explanation: '65 ÷ 5 = 13 ball icons!',
+          },
+        ],
+      },
+    },
+    {
+      id: 'ma-u07-wb-eggs',
+      label: 'WB WS 2 Visual',
+      emoji: '🥚',
+      block: {
+        type: 'info-cards',
+        title: 'WB WS 2: Eggs Consumed Pictograph (WB p. 25 · 1 egg = 5 eggs)',
+        subtitle: 'Observe the pictograph carefully, then check each day’s total:',
+        image: '/images/textbook/maths/wb/u07_wb_eggs_pictograph.jpg',
+        cards: [
+          {title: 'Monday', subtitle: '6 × 5 = 30 eggs', emoji: '🥚'},
+          {title: 'Tuesday', subtitle: '5 × 5 = 25 eggs', emoji: '🥚'},
+          {title: 'Wednesday (Max)', subtitle: '7 × 5 = 35 eggs', emoji: '🏆'},
+          {title: 'Thursday (Min)', subtitle: '4 × 5 = 20 eggs', emoji: '📉'},
+          {title: 'Friday', subtitle: '6 × 5 = 30 eggs', emoji: '🥚'},
+          {title: 'Weekly Total', subtitle: '28 × 5 = 140 eggs', emoji: '🔢'},
+        ],
+      },
+    },
+    {
+      id: 'ma-u07-wb-bar',
+      label: 'WB SA Bar Graph',
+      emoji: '📊',
+      block: {
+        type: 'info-cards',
+        title: 'WB Self Assessment Q5: Parents Committee (WB p. 31 · 1 Box = 5)',
+        subtitle: 'Key answers from the printed bar graph:',
+        image: '/images/textbook/maths/wb/u07_wb_parents_bargraph.jpg',
+        cards: [
+          {title: 'Father', subtitle: '4 × 5 = 20 members', emoji: '👨'},
+          {title: 'Mother', subtitle: '6 × 5 = 30 members', emoji: '👩'},
+          {title: 'Grandparents', subtitle: '(3 + 2) × 5 = 25 members', emoji: '👴'},
+          {title: 'Total Attended', subtitle: '(4+6+3+2) × 5 = 75 members', emoji: '✅'},
+        ],
+      },
+    },
+    {
+      id: 'ma-u07-wb-quiz',
+      label: 'WB Assessment',
+      emoji: '🏅',
+      block: {
+        type: 'quiz',
+        title: 'Workbook WS 1–3 & Self Assessment (WB pp. 23–32)',
+        questions: [
+          {
+            id: 'wb7-1a',
+            prompt: 'WS 1 Q3: From the games list, which is the LEAST favourite game?',
+            options: ['Cricket (8)', 'Star (8)', 'Skipping (7)', 'Tennikoit (4)'],
+            correctIndex: 3,
+            explanation: 'Tennikoit appears 4 times; Cricket & Star appear 8 times each (equal!).',
+          },
+          {
+            id: 'wb7-2',
+            prompt: 'WS 2 Q1: Donations (© = ₹10): Vardhan(6), Dani(5), Ganesh(3), Harika(5). Who collected equal amounts?',
+            options: ['Vardhan & Dani', 'Dani & Harika (₹50)', 'Ganesh & Harika', 'Vardhan & Ganesh'],
+            correctIndex: 1,
+            explanation: 'Dani and Harika both have 5 icons = ₹50 each.',
+          },
+          {
+            id: 'wb7-3a',
+            prompt: 'WS 3 Q1 (1 Box = 10): Total children in Red(3), Pink(6), Green(4), Yellow(2) dresses?',
+            options: ['15', '120', '140', '150'],
+            correctIndex: 3,
+            explanation: '(3 + 6 + 4 + 2) × 10 = 15 × 10 = 150 children.',
+          },
+          {
+            id: 'wb7-3b',
+            prompt: 'WS 3 Q2: Sunday games (1H=4, 2H=11, 3H=9, 4H=5, 5H=7). How many played MORE than 3 hours?',
+            options: ['5', '7', '12', '24'],
+            correctIndex: 2,
+            explanation: '4H (5) + 5H (7) = 12 students.',
+          },
+          {
+            id: 'wb7-sa2',
+            prompt: 'Self Assessment Q2 (1 fruit = 10): Total fruits sold — Mango(6), Orange(6), Apple(5), Guava(3), Banana(8)?',
+            options: ['260', '270', '280', '290'],
+            correctIndex: 2,
+            explanation: '(6 + 6 + 5 + 3 + 8) × 10 = 280 fruits.',
+          },
+          {
+            id: 'wb7-sa6',
+            prompt: 'Self Assessment Q6 (1 apple = 250 g): Vamsi has 10 apples. Total weight?',
+            options: ['1 kg 500 g', '2 kg 500 g', '1 kg 750 g', '2 kg 750 g'],
+            correctIndex: 1,
+            explanation: '10 × 250 g = 2500 g = 2 kg 500 g.',
+          },
+          {
+            id: 'wb7-sa7',
+            prompt: 'Self Assessment Q7: Mango tree = 3 ft, Coconut tree = 4 ft. Difference in heights?',
+            options: ['1 foot', '2 feet', '3 feet', '4 feet'],
+            correctIndex: 0,
+            explanation: '4 ft − 3 ft = 1 foot.',
           },
         ],
       },

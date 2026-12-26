@@ -1,14 +1,16 @@
 # Digital Mana Badi — Class 4 Digital Book PWA Rollout Tracker
 
-## Major Milestones
-- **ALL Class 4 Telugu + English (TB 118 pp + WB 110 pp = 228 pp) — 100% COMPLETE!** 🎉
-- **ALL Class 4 Maths Magic TB (Units 5–9 + Mind Map, pp. 1–186) — 100% COMPLETE!** 🎉
-- **ALL Class 4 EVS — Our Wonderful World TB (Lessons 7–11, Mind Map, AP/India Maps & Childline 1098, pp. 187–297) — 100% COMPLETE!** 🎉
-- **ALL 3 uploaded books (`4 TB TE+EN`, `4 WB TE+EN`, `4 TB Maths+EVS` = 534 pp) are 100% COMPLETE!**
+## ALL 4 CLASS 4 BOOKS (708 PAGES) — 100% COMPLETE! 🎉
+- **4 TB Telugu + English** (118 pp) — **100% COMPLETE**
+- **4 WB Telugu + English** (110 pp) — **100% COMPLETE** (incl. 3 TE + 2 EN Misconception Posters)
+- **4 TB Maths + EVS** (306 pp) — **100% COMPLETE** (Units 5–9, Lessons 7–11, Mind Maps, AP/India Maps & Childline 1098)
+- **4 WB Maths + EVS** (174 pp, ALL 6 parts) — **100% COMPLETE** (incl. 2 Maths + 1 EVS Misconception Posters)
+
+**Total Misconception Posters: 8 / 8 (3 Telugu · 2 English · 2 Maths · 1 EVS)**
 
 ---
 
-### Class 4 Semester-2 Languages — Final Status
+### Class 4 Semester-2 Languages — Complete Status
 
 | Lesson / Unit | TB Status | WB Status |
 |---|---|---|
@@ -28,27 +30,22 @@
 
 ---
 
-### Class 4 Semester-2 Non-Languages — TB 100% COMPLETE (All 11 parts of 11 imported!)
+### Class 4 Semester-2 Non-Languages — Complete Status
 
 | Section / Unit | TB Status | WB Status |
 |---|---|---|
-| Non-Languages Cover, Preamble, NEP & CG-1..CG-5 | ✅ Complete (Part 1, pp. i–vi) | ⏳ Pending |
-| Maths Magic TOC (Units 5–9 + Mind Map) | ✅ Complete (Part 1) | ⏳ Pending |
-| MA Unit 5: Division (భాగహారం) | ✅ Complete (pp. 2–29, Parts 1–2) | ⏳ Pending |
-| MA Unit 6: Fractions (భిన్నాలు) | ✅ Complete (pp. 30–73, Parts 2–3) | ⏳ Pending |
-| MA Unit 7: Data Handling (దత్తాంశ నిర్వహణ) | ✅ Complete (pp. 74–93, Parts 3–4) | ⏳ Pending |
-| MA Unit 8: Geometry (జ్యామితి) | ✅ Complete (pp. 94–131, Parts 4–5) | ⏳ Pending |
-| MA Unit 9: Measurements (కొలతలు) | ✅ Complete (pp. 132–185, Parts 5–7) | ⏳ Pending |
-| MA Mind Map (CG-1..CG-4) | ✅ Complete (p. 186, Part 7) | ⏳ Pending |
-| EVS Sem-2 TOC (Lessons 7–11) | ✅ Complete (p. 187, Part 7) | ⏳ Pending |
-| EVS Lesson 7: Professions and Services | ✅ Complete (pp. 188–209, Parts 7–8) | ⏳ Pending |
-| EVS Lesson 8: How Do We Travel? | ✅ Complete (pp. 210–231, Parts 8–9) | ⏳ Pending |
-| EVS Lesson 9: Communication | ✅ Complete (pp. 232–253, Parts 9–10) | ⏳ Pending |
-| EVS Lesson 10: Festivals, Heritage and Tourist Places | ✅ Complete (pp. 254–275, Parts 10–11) | ⏳ Pending |
-| EVS Lesson 11: Where Are We? | ✅ Complete (pp. 276–293, Part 11) | ⏳ Pending |
-| EVS Mind Map, AP/India Maps & Childline 1098 | ✅ Complete (pp. 294–297, Part 11) | ⏳ Pending |
-
----
-
-### Remaining Class 4 Upload
-- `4 WB Maths + EVS` (174 pp) — final book!
+| Non-Languages Cover, Preamble, NEP & CG-1..CG-5 | ✅ Complete (pp. i–vi) | ✅ Complete (WB cover + pp. i–iv) |
+| Maths Magic TOC | ✅ Complete | ✅ Complete (p. 1) |
+| MA Unit 5: Division (భాగహారం) | ✅ Complete (pp. 2–29) | ✅ Complete (WS 1–8 + Assessment, pp. 2–12) |
+| MA Unit 6: Fractions (భిన్నాలు) | ✅ Complete (pp. 30–73) | ✅ Complete (WS 1–9 + Assessment, pp. 13–22) |
+| MA Unit 7: Data Handling (దత్తాంశ నిర్వహణ) | ✅ Complete (pp. 74–93) | ✅ Complete (WS 1–3 + Assessment, pp. 23–32) |
+| MA Unit 8: Geometry (జ్యామితి) | ✅ Complete (pp. 94–131) | ✅ Complete (WS 1–7, 7A + Assessment, pp. 33–50) |
+| MA Unit 9: Measurements (కొలతలు) | ✅ Complete (pp. 132–185) | ✅ Complete (WS 1–12 + Self Assessment, pp. 51–66) |
+| MA Mind Map / Misconception Posters | ✅ Complete (p. 186) | ✅ Complete (2 Posters, pp. 67–68) |
+| EVS Sem-2 TOC (Lessons 7–11) | ✅ Complete (p. 187) | ✅ Complete (p. 69) |
+| EVS Lesson 7: Professions and Services | ✅ Complete (pp. 188–209) | ✅ Complete (WS 1–4 + Assessment, pp. 70–87) |
+| EVS Lesson 8: How Do We Travel? | ✅ Complete (pp. 210–231) | ✅ Complete (WS 1–5 + Assessment, pp. 88–109) |
+| EVS Lesson 9: Communication | ✅ Complete (pp. 232–253) | ✅ Complete (WS 1–5 + Assessment, pp. 110–132) |
+| EVS Lesson 10: Festivals, Heritage & Tourist Places | ✅ Complete (pp. 254–275) | ✅ Complete (WS 1–5 + Assessment, pp. 133–151) |
+| EVS Lesson 11: Where Are We? | ✅ Complete (pp. 276–293) | ✅ Complete (WS 1–4 + Assessment, pp. 152–167) |
+| EVS Mind Map, Maps, Childline 1098 & Poster | ✅ Complete (pp. 294–297) | ✅ Complete (1 Poster, p. 168) |

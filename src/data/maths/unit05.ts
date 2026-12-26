@@ -2,18 +2,17 @@ import type {UnitLesson} from '../../types/curriculum';
 
 /**
  * Class 4 Maths Magic (Semester 2) — Unit 5: Division (భాగహారం)
- * Interactive TB practice activities for Part 1 (TB pp. 2–20).
- * Paired Workbook worksheets will be added once `4 WB Maths + EVS` is uploaded.
+ * TB pp. 2–29 COMPLETE · WB pp. 2–12 COMPLETE (WS 1–8 + Self Assessment)
  */
 export const unit05: UnitLesson = {
   id: 'ma-c4-u05',
   subject: 'maths',
   number: 'Unit 5',
   title: 'Division (భాగహారం)',
-  subtitle: 'TB pp. 2–29 Complete! · WB Pending',
+  subtitle: 'TB pp. 2–29 & WB pp. 2–12 (WS 1–8 + Assessment) — COMPLETE',
   month: 'November',
-  pages: 'TB pp. 2–29',
-  focusBadge: 'TB Complete · DMAS & Divisibility',
+  pages: 'TB pp. 2–29 · WB pp. 2–12',
+  focusBadge: 'TB & WB Complete · DMAS & Divisibility',
   accent: '#7c3aed',
   lang: 'en-IN',
   steps: [
@@ -323,6 +322,165 @@ export const unit05: UnitLesson = {
             options: ['160', '162', '164', '166'],
             correctIndex: 2,
             explanation: '(3 × 54) + 2 = 162 + 2 = 164.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'ma-u05-wb1',
+      label: 'WB WS 1–4',
+      emoji: '📘',
+      block: {
+        type: 'quiz',
+        title: 'Workbook WS 1–4: Division & Word Problems (WB pp. 2–6)',
+        questions: [
+          {
+            id: 'wb5-1a',
+            prompt: 'WS 1: 864 ÷ 8 = ?',
+            options: ['18', '108', '106', '118'],
+            correctIndex: 1,
+            explanation: '8 × 108 = 864 (remember the 0 in the tens place!).',
+          },
+          {
+            id: 'wb5-1b',
+            prompt: 'WS 1: 994 ÷ 7 = ?',
+            options: ['132', '140', '142', '144'],
+            correctIndex: 2,
+            explanation: '7 × 142 = 994.',
+          },
+          {
+            id: 'wb5-2a',
+            prompt: 'WS 2 Q1: A shopkeeper packed 288 soaps equally into 6 boxes. How many soaps in each box?',
+            options: ['42', '46', '48', '52'],
+            correctIndex: 2,
+            explanation: '288 ÷ 6 = 48 soaps per box.',
+          },
+          {
+            id: 'wb5-2b',
+            prompt: 'WS 2 Q3: One pen costs ₹8. How many pens can be bought for ₹936?',
+            options: ['107', '112', '117', '127'],
+            correctIndex: 2,
+            explanation: '936 ÷ 8 = 117 pens.',
+          },
+          {
+            id: 'wb5-3',
+            prompt: 'WS 3 Q1(a): Check 509 ÷ 6 → Quotient and Remainder?',
+            options: ['Q = 84, R = 5', 'Q = 85, R = 1', 'Q = 83, R = 11', 'Q = 84, R = 3'],
+            correctIndex: 0,
+            explanation: '(6 × 84) + 5 = 504 + 5 = 509.',
+          },
+          {
+            id: 'wb5-4',
+            prompt: 'WS 4: 918 ÷ 18 = ?',
+            options: ['41', '51', '52', '56'],
+            correctIndex: 1,
+            explanation: '18 × 51 = 918.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'ma-u05-wb2',
+      label: 'WB WS 5–7',
+      emoji: '🧮',
+      block: {
+        type: 'quiz',
+        title: 'Workbook WS 5–7: ÷10/100, Word Problems & DMAS (WB pp. 7–10)',
+        questions: [
+          {
+            id: 'wb5-5a',
+            prompt: 'WS 5: Without dividing, what is 807 ÷ 10?',
+            options: ['Q = 8, R = 7', 'Q = 80, R = 7', 'Q = 80, R = 0', 'Q = 87, R = 0'],
+            correctIndex: 1,
+            explanation: 'Last digit (7) = Remainder; remaining digits (80) = Quotient.',
+          },
+          {
+            id: 'wb5-5b',
+            prompt: 'WS 5: What is 756 ÷ 100?',
+            options: ['Q = 75, R = 6', 'Q = 7, R = 56', 'Q = 7, R = 6', 'Q = 70, R = 56'],
+            correctIndex: 1,
+            explanation: 'Hundreds digit (7) = Quotient; last two digits (56) = Remainder.',
+          },
+          {
+            id: 'wb5-6',
+            prompt: 'WS 6 Q4: 840 minutes are equal to how many hours? (1 hour = 60 min)',
+            options: ['12 hours', '14 hours', '15 hours', '16 hours'],
+            correctIndex: 1,
+            explanation: '840 ÷ 60 = 14 hours.',
+          },
+          {
+            id: 'wb5-7a',
+            prompt: 'WS 7 Q1: Simplify using D-MAS: 37 − 18 ÷ 3 × 5',
+            options: ['7', '17', '30', '65'],
+            correctIndex: 0,
+            explanation: '18 ÷ 3 = 6; 6 × 5 = 30; 37 − 30 = 7.',
+          },
+          {
+            id: 'wb5-7b',
+            prompt: 'WS 7 Q6: Simplify: 512 ÷ 16 − 28 ÷ 7',
+            options: ['24', '28', '32', '36'],
+            correctIndex: 1,
+            explanation: '512 ÷ 16 = 32; 28 ÷ 7 = 4; 32 − 4 = 28.',
+          },
+          {
+            id: 'wb5-7c',
+            prompt: 'WS 7 Q7: Simplify: 15 × 144 ÷ 12 − 3 + 8',
+            options: ['175', '180', '185', '191'],
+            correctIndex: 2,
+            explanation: '144 ÷ 12 = 12; 15 × 12 = 180; 180 − 3 + 8 = 185.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'ma-u05-wb3',
+      label: 'WB Assessment',
+      emoji: '🏅',
+      block: {
+        type: 'quiz',
+        title: 'Workbook WS 8 & Self Assessment (WB pp. 11–12)',
+        questions: [
+          {
+            id: 'wb5-8a',
+            prompt: 'WS 8 Q1: Which number is divisible by 2?',
+            options: ['4867', '7385', '432', '761'],
+            correctIndex: 2,
+            explanation: '432 ends in 2 (even digit), so it is divisible by 2.',
+          },
+          {
+            id: 'wb5-8b',
+            prompt: 'WS 8 Q2: Which number is NOT divisible by 5?',
+            options: ['8960', '7435', '8950', '7643'],
+            correctIndex: 3,
+            explanation: '7643 ends in 3 (not 0 or 5).',
+          },
+          {
+            id: 'wb5-sa1',
+            prompt: 'Self Assessment Q1: A shelf holds 21 books. How many shelves for 798 books?',
+            options: ['36', '37', '38', '39'],
+            correctIndex: 2,
+            explanation: '798 ÷ 21 = 38 shelves.',
+          },
+          {
+            id: 'wb5-sa2',
+            prompt: 'Self Assessment Q2: A printer prints 27 pages/min. Minutes to print 999 pages?',
+            options: ['35 min', '37 min', '39 min', '41 min'],
+            correctIndex: 1,
+            explanation: '999 ÷ 27 = 37 minutes.',
+          },
+          {
+            id: 'wb5-sa4',
+            prompt: 'Self Assessment Q4: Simplify 512 ÷ 16 − 4 × 6 + 5',
+            options: ['3', '13', '15', '23'],
+            correctIndex: 1,
+            explanation: '32 − 24 + 5 = 13.',
+          },
+          {
+            id: 'wb5-sa5',
+            prompt: 'Self Assessment Q5: When 909 is divided by 100 (or 10), what is the remainder?',
+            options: ['0', '90', '9', '909'],
+            correctIndex: 2,
+            explanation: '909 = (9 × 100) + 9 → Remainder is 9!',
           },
         ],
       },

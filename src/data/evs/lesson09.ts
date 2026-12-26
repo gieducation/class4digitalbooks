@@ -2,17 +2,17 @@ import type {UnitLesson} from '../../types/curriculum';
 
 /**
  * Class 4 EVS — Our Wonderful World (Semester 2)
- * Lesson 9: Communication (సమాచార ప్రసారం) — TB COMPLETE (pp. 232–253)
+ * Lesson 9: Communication (సమాచార ప్రసారం) — TB pp. 232–253 · WB pp. 110–132 COMPLETE
  */
 export const evsLesson09: UnitLesson = {
   id: 'evs-c4-l09',
   subject: 'evs',
   number: 'Lesson 9',
   title: 'Communication (సమాచార ప్రసారం)',
-  subtitle: 'TB pp. 232–253 (Complete) · WB Pending',
+  subtitle: 'TB pp. 232–253 · WB pp. 110–132 (WS 1–5 + Assessment) — COMPLETE',
   month: 'Dec–Jan',
-  pages: 'TB pp. 232–253',
-  focusBadge: 'Types, Timeline & Digital Safety',
+  pages: 'TB pp. 232–253 · WB pp. 110–132',
+  focusBadge: 'TB & WB Complete',
   accent: '#7c3aed',
   lang: 'en-IN',
   steps: [
@@ -133,6 +133,83 @@ export const evsLesson09: UnitLesson = {
             options: ['1854', '1959', '1971', '1995'],
             correctIndex: 3,
             explanation: 'First letter service: 1854 · First email: 1971 · First mobile in India: 1995.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'evs-l09-wb1',
+      label: 'WB Fast vs Slow',
+      emoji: '⚡',
+      block: {
+        type: 'sort',
+        title: 'WB WS 3: Sort Fast vs Slow Communication Tools (WB p. 121)',
+        instruction: 'Place each tool into Fast (instant) or Slow (takes a few days).',
+        buckets: [
+          {id: 'fast', label: 'Fast (Instant)', color: '#7c3aed'},
+          {id: 'slow', label: 'Slow (Takes Days)', color: '#d97706'},
+        ],
+        items: [
+          {id: 'fs1', label: 'Mobile Phone', bucketId: 'fast'},
+          {id: 'fs2', label: 'Email', bucketId: 'fast'},
+          {id: 'fs3', label: 'WhatsApp', bucketId: 'fast'},
+          {id: 'fs4', label: 'Postcard', bucketId: 'slow'},
+          {id: 'fs5', label: 'Inland Letter', bucketId: 'slow'},
+        ],
+      },
+    },
+    {
+      id: 'evs-l09-wb2',
+      label: 'WB WS 1–5 & Test',
+      emoji: '📝',
+      block: {
+        type: 'quiz',
+        title: 'WB WS 1–5 & Assessment: Types, Timeline & App Safety (WB pp. 110–132)',
+        questions: [
+          {
+            id: 'e9wb1',
+            prompt: 'WS 1 (Odd One Out, p. 112): Pick the odd item in (Radio, TV, Newspaper, Bicycle) & (Invitation, Photo, Message, Ice-cream):',
+            options: ['Radio, Photo', 'Bicycle, Ice-cream', 'TV, Message', 'Newspaper, Invitation'],
+            correctIndex: 1,
+            explanation: 'Bicycle is a vehicle and Ice-cream is food — the others are means of communication.',
+          },
+          {
+            id: 'e9wb2',
+            prompt: 'WS 2 (p. 114–116): Waving your hand or teacher putting a finger on her lips is which type of communication?',
+            options: ['Written', 'Verbal', 'Non-Verbal (gesture)', 'Mass'],
+            correctIndex: 2,
+            explanation: 'Gestures and facial expressions without words are Non-Verbal communication.',
+          },
+          {
+            id: 'e9wb3',
+            prompt: 'WS 4 (p. 124): Order from OLDEST (1) to NEWEST (5):',
+            options: [
+              'Pigeons → Drumbeats → Radio → Postcard → Video Call',
+              'Drumbeats → Pigeons → Postcard → Radio/Telephone → Computer/Video',
+              'Postcard → Pigeons → Drumbeats → Telephone → Video Call',
+              'Drumbeats → Postcard → Pigeons → Telephone → Computer',
+            ],
+            correctIndex: 1,
+            explanation: 'Ancient (Drumbeats → Pigeons) → Modern (Postcard → Radio/Telephone) → Digital (Computer/Video).',
+          },
+          {
+            id: 'e9wb4',
+            prompt: 'WS 5 (p. 127): Match the apps — blue "f", green phone bubble, camera, red play button, Meet icon:',
+            options: [
+              'Facebook · WhatsApp · Instagram · YouTube · Google Meet',
+              'Instagram · WhatsApp · Facebook · Google Meet · YouTube',
+              'Facebook · YouTube · Instagram · WhatsApp · Google Meet',
+              'WhatsApp · Facebook · YouTube · Instagram · Google Meet',
+            ],
+            correctIndex: 0,
+            explanation: 'f = Facebook · Green phone = WhatsApp · Camera = Instagram · Red play = YouTube · Meet = Google Meet.',
+          },
+          {
+            id: 'e9wb5',
+            prompt: 'Assessment (p. 130): Best way for the government to inform everyone at once about "Pulse Polio"?',
+            options: ['Writing letters to everyone', 'Announcing through TV or Radio', 'Calling every person', 'Sending a messenger to each house'],
+            correctIndex: 1,
+            explanation: 'Mass communication (TV, Radio, Newspapers) reaches millions of people at the same time!',
           },
         ],
       },
