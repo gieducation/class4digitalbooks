@@ -1,0 +1,421 @@
+import type {TextbookLesson} from '../../types/textbook';
+
+/**
+ * Class 4 Maths Magic (Semester 2) — Unit 5: Division / భాగహారం
+ * Source: 4 TB Maths + EVS Parts 1 & 2 (Printed pp. 2–29) — COMPLETE
+ */
+export const maC4U05Tb: TextbookLesson = {
+  id: 'ma-c4-u05',
+  subject: 'maths',
+  number: 'Unit 5',
+  title: 'Division (భాగహారం)',
+  subtitle: '3-digit division, ÷10 & ÷100, DMAS rule & divisibility rules (QR: A1Y7X6 · TE: N5D9E1)',
+  pages: 'Pages 2–29',
+  focusBadge: 'CG-1 & CG-4 · Complete',
+  lang: 'en-IN',
+  partStatus: 'complete',
+  steps: [
+    {
+      id: 'intro',
+      label: '5.0 Intro',
+      emoji: '👵',
+      card: {
+        type: 'listen-story',
+        title: '5.0 Introduction — Sharing ₹460 Equally (Pages 2–3)',
+        prompts: [
+          'Do divisions up to 3-digit numbers by 2-digit numbers. (CG-1)',
+          'Do divisions with 10 and 100, and apply the DMAS rule. (CG-1)',
+          'Solve daily-life problems using division. (CG-4)',
+        ],
+        image: '/images/textbook/maths/u05/u05_grandma_money.jpg',
+        imageAlt: 'Grandmother sharing ₹460 equally among Madhavi, Latha, Guna and Nikhil',
+        story: [
+          'Madhavi, Latha, Guna and Nikhil visited their grandmother’s village during the holidays. Grandma wanted to share her savings of ₹460 equally among the 4 grandchildren.',
+          'Before Grandma finished counting, Madhavi solved 460 ÷ 4 in her notebook and said: “Grandma, we will get ₹115 each!” Grandma shared 4 hundred-rupee notes, 4 ten-rupee notes, and 4 five-rupee coins — ₹100 + ₹10 + ₹5 = ₹115 each!',
+          'Telugu: అమ్మమ్మ ₹460 లను నలుగురు మనమడు, మనమరాళ్లకు సమానంగా పంచగా ఒక్కొక్కరికి ₹115 వచ్చాయి. తర్వాత తాతయ్య ఇచ్చిన ₹700 ను పంచగా ఒక్కొక్కరికి ₹175 (700 ÷ 4 = 175) వచ్చాయి.',
+        ],
+        questions: [
+          {
+            id: 'ma-u05-intro-q1',
+            prompt: 'Grandpa also gave ₹700 to share equally among 4 children. How much does each get?',
+            options: [{label: '₹150'}, {label: '₹175'}, {label: '₹185'}, {label: '₹200'}],
+            correctIndex: 1,
+          },
+        ],
+      },
+    },
+    {
+      id: 'sec-5-1',
+      label: '5.1 1-Digit Divisor',
+      emoji: '🍋',
+      card: {
+        type: 'rhyme',
+        title: '5.1 Division of a 3-Digit Number by a 1-Digit Number (Pages 4–7)',
+        focusLetters: ['Dividend', 'Divisor', 'Quotient', 'Remainder'],
+        outcomes: [
+          'Formula: Dividend = (Divisor × Quotient) + Remainder',
+          'Telugu: విభాజ్యం = (విభాజకం × భాగఫలం) + శేషం',
+        ],
+        lines: [
+          'Problem: 268 lemons are equally packed in 2 baskets. 268 ÷ 2 = 134 lemons each (Remainder = 0).',
+          'Example 1: 384 chairs distributed equally into 6 rooms. 384 ÷ 6 = 64 chairs per room (Remainder = 0).',
+          'Example 2: 602 saplings shared equally among 5 schools (Eco club for Mission Life). 602 ÷ 5 → Quotient = 120, Remainder = 2.',
+          'Check: (5 × 120) + 2 = 600 + 2 = 602 ✅',
+        ],
+        image: '/images/textbook/maths/u05/u05_div_parts.jpg',
+        imageCaption: 'Parts of Division: Dividend (268), Divisor (2), Quotient (134), Remainder (0)',
+      },
+    },
+    {
+      id: 'sec-5-2',
+      label: '5.2 2-Digit Divisor',
+      emoji: '🥭',
+      card: {
+        type: 'rhyme',
+        title: '5.2 Division of a 3-Digit Number by a 2-Digit Number (Pages 8–11)',
+        focusLetters: ['598 ÷ 13 = 46', '876 ÷ 38 = 23 R 2'],
+        outcomes: [
+          'Compare first two digits of dividend with the divisor (59 > 13).',
+          'Write the multiplication table of the divisor on the side for easy estimation.',
+        ],
+        lines: [
+          'Problem: Ramaiah planted 598 mango plants in 13 equal rows.',
+          'Step 1: 59 is 4 times 13 (13 × 4 = 52). Subtract: 59 − 52 = 7.',
+          'Step 2: Bring down 8 → 78. Now 13 × 6 = 78. Subtract: 78 − 78 = 0.',
+          'Answer: 598 ÷ 13 = 46 plants per row (Remainder = 0).',
+          'Example 3: Ravi shared 876 white papers equally among 38 students. 876 ÷ 38 → Quotient = 23, Remainder = 2.',
+        ],
+        image: '/images/textbook/maths/u05/u05_div_598_13.jpg',
+        imageCaption: 'Long division of 598 ÷ 13 = 46',
+      },
+    },
+    {
+      id: 'sec-5-2-table',
+      label: 'Table Helper',
+      emoji: '📋',
+      card: {
+        type: 'rhyme',
+        title: 'Using Multiplication Tables for Division (Pages 8–11)',
+        focusLetters: ['13 × 4 = 52', '13 × 6 = 78', '38 × 2 = 76', '38 × 3 = 114'],
+        outcomes: [
+          'Do these (p.10): 309 ÷ 15 = 20 R 9 · 768 ÷ 19 = 40 R 8 · 422 ÷ 24 = 17 R 14 · 849 ÷ 42 = 20 R 9',
+          'Word problems (p.10): 886 T-shirts ÷ 24 = 36 full boxes (22 unpacked) · 731 mangoes ÷ 17 = 43 · ₹975 ÷ 15 watches = ₹65 each',
+        ],
+        lines: [
+          'Always list 1× to 10× of a 2-digit divisor (like 13 or 38) next to your problem.',
+          'Pick the largest product ≤ the current dividend digits.',
+          'Remember: Remainder must ALWAYS be smaller than the Divisor!',
+        ],
+        image: '/images/textbook/maths/u05/u05_table_13.jpg',
+        imageCaption: 'Reference table for 13 (Page 8)',
+      },
+    },
+    {
+      id: 'sec-5-3-4',
+      label: '5.3 & 5.4 ÷10, ÷100',
+      emoji: '🔟',
+      card: {
+        type: 'tb-check',
+        title: '5.3 Divide with 10 & 5.4 Divide with 100 (Pages 12–16)',
+        subtitle:
+          'Rule for ÷10: Ones digit = Remainder, remaining digits = Quotient. Rule for ÷100 (3-digit): Hundreds digit = Quotient, tens & ones digits = Remainder.',
+        items: [
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-d10-1',
+            number: 1,
+            prompt: '637 ÷ 10 (Example 4, p.12) → Quotient & Remainder?',
+            answer: 'Quotient = 63, Remainder = 7 (63 × 10 + 7 = 637)',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-d10-2',
+            number: 2,
+            prompt: '480 ÷ 10 and 908 ÷ 10 (Examples 5–6, p.12)',
+            answer: '480 ÷ 10 → Q = 48, R = 0  |  908 ÷ 10 → Q = 90, R = 8',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-d100-1',
+            number: 3,
+            prompt: '967 ÷ 100, 709 ÷ 100, and 900 ÷ 100 (Examples 7–9, p.14)',
+            answer: '967 ÷ 100 → Q = 9, R = 67  |  709 ÷ 100 → Q = 7, R = 9  |  900 ÷ 100 → Q = 9, R = 0',
+          },
+          {
+            kind: 'mcq',
+            id: 'ma-u05-d100-q',
+            number: 4,
+            prompt: 'Do these (p.16): Estimate 721 ÷ 100 without dividing:',
+            options: [
+              {label: 'Q = 72, R = 1'},
+              {label: 'Q = 7, R = 21'},
+              {label: 'Q = 70, R = 21'},
+              {label: 'Q = 21, R = 7'},
+            ],
+            correctIndex: 1,
+          },
+        ],
+      },
+    },
+    {
+      id: 'ex-1',
+      label: 'Exercise-1',
+      emoji: '✏️',
+      card: {
+        type: 'tb-check',
+        title: 'EXERCISE–1 — Word Problems & Missing Digits (Pages 16–18)',
+        subtitle: 'Solve and tap to verify every answer from Pages 16–18',
+        items: [
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-ex1-1',
+            number: 1,
+            prompt: 'Dasu needs 3 oranges per glass. Glasses from 240 oranges? · ₹210 for ₹15 mangoes?',
+            answer: '240 ÷ 3 = 80 glasses  |  210 ÷ 15 = 14 mangoes',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-ex1-2',
+            number: 2,
+            prompt: 'Earth rotations in 144 hrs (24 hrs/rotation)? · Buses for 250 kids (50/bus)? · Teams of 4 from 160?',
+            answer: '144 ÷ 24 = 6 rotations  |  250 ÷ 50 = 5 buses  |  160 ÷ 4 = 40 teams',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-ex1-3',
+            number: 3,
+            prompt: 'Weeks in 126 days? · 360 crayons in 15/packet? · 750 candles in packets of 12?',
+            answer: '126 ÷ 7 = 18 weeks  |  360 ÷ 15 = 24  |  750 ÷ 12 = 62 packets, 6 candles left',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-ex1-4',
+            number: 4,
+            prompt: 'Q8 Missing Digits: (a) 216 ÷ 16   (b) 635 ÷ 18',
+            answer: '(a) 216 ÷ 16 → Q = 13, R = 8 (16 × 1 = 16, 56 − 48 = 8).  (b) 635 ÷ 18 → Q = 35, R = 5 (18 × 3 = 54, 95 − 90 = 5). Note: TB printed 1□ typo; correct tens digit is 3!',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-ex1-5',
+            number: 5,
+            prompt: 'Q9 Rani divided 398 ÷ 19 and got Q = 2, R = 18. Is she right? Why?',
+            answer: 'NO! She forgot to bring down the 8 and put 0 in the ones place of the quotient. Correct: 398 ÷ 19 → Q = 20, R = 18 (19 × 20 + 18 = 398).',
+          },
+        ],
+      },
+    },
+    {
+      id: 'fun-money',
+      label: 'Fun in Divisions',
+      emoji: '🎡',
+      card: {
+        type: 'rhyme',
+        title: 'Fun in Divisions — Equal Currency Sharing (Pages 18–19)',
+        focusLetters: ['₹30 ÷ 3 = ₹10', '₹900 ÷ 3 = ₹300'],
+        outcomes: [
+          '1. ₹30 (three ₹10 notes) shared equally among 3 children → ₹10 each.',
+          '2. ₹900 (nine ₹100 notes) shared equally among 3 children → ₹300 each.',
+        ],
+        lines: [
+          'Dividing clean tens and hundreds works just like dividing single digits, keeping the trailing zeros!',
+          'Try it: 60 ÷ 3 = 20 · 600 ÷ 3 = 200 · 800 ÷ 4 = 200.',
+        ],
+        image: '/images/textbook/maths/u05/u05_money_share.jpg',
+        imageCaption: 'Sharing ₹30 and ₹900 equally among 3 children (Page 18)',
+      },
+    },
+    {
+      id: 'fun-wheels',
+      label: 'Division Wheels',
+      emoji: '🧩',
+      card: {
+        type: 'rhyme',
+        title: 'Division Wheels — Factor Patterns (Pages 18–19)',
+        focusLetters: ['36 ÷', '72 ÷', '128 ÷', '144 ÷'],
+        outcomes: [
+          'Wheel 1 (36÷): 1↔36, 2↔18, 3↔12, 4↔9',
+          'Wheel 2 (72÷): 2↔36, 3↔24, 4↔18, 6↔12, 8↔9',
+          'Wheel 3 (128÷): 1↔128, 2↔64, 4↔32, 8↔16',
+          'Wheel 4 (144÷): 2↔72, 3↔48, 4↔36, 6↔24, 8↔18, 12↔12',
+        ],
+        lines: [
+          'Opposite sectors in each wheel multiply together to give the centre number!',
+          'Notice how as the divisor doubles, the quotient becomes half.',
+        ],
+        image: '/images/textbook/maths/u05/u05_div_wheels.jpg',
+        imageCaption: 'Four division wheels from Page 18',
+      },
+    },
+    {
+      id: 'mental-patterns',
+      label: 'Patterns',
+      emoji: '✨',
+      card: {
+        type: 'rhyme',
+        title: 'Mental Division Patterns (Page 20)',
+        focusLetters: ['111 ÷ 37 = 3', '1001 ÷ 91 = 11'],
+        outcomes: [
+          '3÷3=1, 30÷3=10, 300÷3=100  |  5÷5=1, 50÷5=10, 500÷5=100',
+          '9÷3=3, 90÷3=30, 900÷3=300  |  8÷4=2, 80÷4=20, 800÷4=200',
+          '111÷37=3, 222÷37=6, 333÷37=9, 444÷37=12',
+          '1001÷91=11, 2002÷91=22, 3003÷91=33, 4004÷91=44',
+        ],
+        lines: [
+          'Spotting patterns lets you solve big divisions in your head in one second!',
+        ],
+        image: '/images/textbook/maths/u05/u05_mental_patterns.jpg',
+        imageCaption: 'Mental division pattern box (Page 20)',
+      },
+    },
+    {
+      id: 'dmas-rule',
+      label: '5.5 DMAS Rule',
+      emoji: '🧮',
+      card: {
+        type: 'rhyme',
+        title: '5.5 DMAS Rule — Order of Operations (Page 20)',
+        focusLetters: ['D: Division', 'M: Multiplication', 'A: Addition', 'S: Subtraction'],
+        outcomes: [
+          'Example 10: 3 + 5 × 4 = 3 + 20 = 23 → Ravi is correct! (Rama added first and wrongly got 32.)',
+          'Example 11: 14 + 26 − 27 ÷ 3 × 2 → (D) 14 + 26 − 9 × 2 → (M) 14 + 26 − 18 → (A) 40 − 18 → (S) 22',
+        ],
+        lines: [
+          'When an expression has multiple operations, always follow the DMAS order from left to right:',
+          '1. Division (÷)   2. Multiplication (×)   3. Addition (+)   4. Subtraction (−)',
+        ],
+        image: '/images/textbook/maths/u05/u05_dmas_compare.jpg',
+        imageCaption: 'Rama vs Ravi solving 3 + 5 × 4 (Pages 20–21)',
+      },
+    },
+    {
+      id: 'dmas-practice',
+      label: 'DMAS Practice',
+      emoji: '🧩',
+      card: {
+        type: 'tb-check',
+        title: 'DMAS — Try This & Do the Following (Pages 22–23)',
+        subtitle: 'Solve step-by-step using D → M → A → S, then reveal the answers',
+        items: [
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-dmas-try',
+            number: 1,
+            prompt: 'Try this: 7 + 7 ÷ 7 + 7 × 7 − 7 = ?',
+            answer: '7 + 1 + 49 − 7 = 57 − 7 = 50',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-dmas-12',
+            number: 2,
+            prompt: '(1) 168 ÷ 8 + 5 × 12 − 38   |   (2) 412 − 108 + 315 ÷ 45 × 157',
+            answer: '(1) 21 + 60 − 38 = 43   |   (2) 412 − 108 + 7 × 157 = 304 + 1099 = 1403',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-dmas-34',
+            number: 3,
+            prompt: '(3) 476 ÷ 14 × 24 − 504 + 132   |   (4) 482 − 412 + 276 ÷ 12 × 204',
+            answer: '(3) 34 × 24 − 504 + 132 = 816 − 504 + 132 = 444   |   (4) 482 − 412 + 23 × 204 = 70 + 4692 = 4762',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-dmas-567',
+            number: 4,
+            prompt: '(5) 128 + 125 ÷ 25 × 26 − 127   |   (6) 25 + 6 × 3 − 100 ÷ 10   |   (7) 8 × 5 − 6 + 10 ÷ 2',
+            answer: '(5) 128 + 130 − 127 = 131   |   (6) 25 + 18 − 10 = 33   |   (7) 40 − 6 + 5 = 39',
+          },
+        ],
+      },
+    },
+    {
+      id: 'sec-5-6',
+      label: '5.6 Divisibility',
+      emoji: '🔍',
+      card: {
+        type: 'tb-check',
+        title: '5.6 Divisibility Rules of 2, 5 & 10 — EXERCISE–2 (Pages 22–27)',
+        subtitle:
+          'By 2: ones digit is 0, 2, 4, 6, 8 (even).  By 5: ones digit is 0 or 5.  By 10: ones digit is 0.',
+        items: [
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-ex2-1',
+            number: 1,
+            prompt: 'Divisible by 2: 7394, 9243, 3476, 5385, 7398, 8642, 6737, 3730, 5719, 3872, 6798, 801, 9992',
+            answer: '7394, 3476, 7398, 8642, 3730, 3872, 6798, 9992 (8 numbers end in 0, 2, 4, 6 or 8).',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-ex2-2',
+            number: 2,
+            prompt: 'Divisible by 5: 8635, 3779, 5002, 9565, 5557, 5003, 3440, 7334, 9005, 6758, 4445',
+            answer: '8635, 9565, 3440, 9005, 4445 (5 numbers end in 0 or 5).',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-ex2-3',
+            number: 3,
+            prompt: 'Divisible by 10: 73250, 45231, 43730, 37720, 53750, 97575, 89670, 45340, 65890',
+            answer: '73250, 43730, 37720, 53750, 89670, 45340, 65890 (7 numbers end in 0).',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-ex2-4',
+            number: 4,
+            prompt: 'Table Check (2 / 5 / 10): 9642 · 6405 · 2340 · 7655 · 9610',
+            answer: '9642: ✓ × ×  |  6405: × ✓ ×  |  2340: ✓ ✓ ✓  |  7655: × ✓ ×  |  9610: ✓ ✓ ✓',
+          },
+        ],
+      },
+    },
+    {
+      id: 'improve-learning',
+      label: 'Improve Learning',
+      emoji: '🏆',
+      card: {
+        type: 'tb-check',
+        title: 'Improve Your Learning — Unit 5 Review (Pages 28–29)',
+        subtitle: 'Check all 10 review questions (అభ్యసనాన్ని మెరుగుపరచుకోండి)',
+        items: [
+          {
+            kind: 'mcq',
+            id: 'ma-u05-il-1',
+            number: 1,
+            prompt: '6 apples distributed equally among 3 friends. Which number sentence represents this?',
+            options: [{label: '6 − 3'}, {label: '6 + 3'}, {label: '6 ÷ 3'}, {label: '6 × 3'}],
+            correctIndex: 2,
+          },
+          {
+            kind: 'mcq',
+            id: 'ma-u05-il-7',
+            number: 2,
+            prompt: 'Q7: In which division is the answer a 2-digit number?',
+            options: [{label: '400 ÷ 2'}, {label: '408 ÷ 4'}, {label: '428 ÷ 4'}, {label: '426 ÷ 6'}],
+            correctIndex: 3,
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-il-234',
+            number: 3,
+            prompt: 'Q2 (÷3 gives Q=136, R=1) · Q3 (999 ÷ 100 remainder) · Q4 (45 ÷ 5 facts)',
+            answer: 'Q2: (3 × 136) + 1 = 409  |  Q3: 99  |  Q4: 45 ÷ 5 = 9; 9 × 5 = 45; 45 ÷ 9 = 5',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-il-56',
+            number: 4,
+            prompt: 'Q5 (27 chocolates ÷ 4 friends) · Q6 (930 students ÷ 3 groups)',
+            answer: 'Q5: 6 chocolates each, 3 left over  |  Q6: 310 students per group, 0 left over',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u05-il-8910',
+            number: 5,
+            prompt: 'Q8 (divisible by 2 between 11 & 50) · Q9 (weeks in 224 days) · Q10 (__ ÷ 3 = 54 R 2)',
+            answer: 'Q8: 12, 14, 16, …, 48 (19 even numbers)  |  Q9: 224 ÷ 7 = 32 weeks  |  Q10: (3 × 54) + 2 = 164',
+          },
+        ],
+      },
+    },
+  ],
+};

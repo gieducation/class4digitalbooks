@@ -26,6 +26,20 @@ Every uploaded PDF for both `4 TB Telugu + English` and `4 WB Telugu + English` 
 
 ---
 
+### Class 4 Semester-2 Non-Languages — In Progress (`4 TB Maths + EVS`: 11 parts)
+
+| Section / Unit | TB Status | WB Status |
+|---|---|---|
+| Non-Languages Cover, Preamble, NEP & CG-1..CG-5 | ✅ Complete (Part 1, pp. i–vi) | ⏳ Pending |
+| Maths Magic TOC (Units 5–9 + Mind Map) | ✅ Complete (Part 1) | ⏳ Pending |
+| MA Unit 5: Division (భాగహారం) | ✅ Complete (pp. 2–29, Parts 1–2) | ⏳ Pending |
+| MA Unit 6: Fractions (భిన్నాలు) | ✅ Complete (pp. 30–73, Parts 2–3) | ⏳ Pending |
+| MA Unit 7: Data Handling (దత్తాంశ నిర్వహణ) | 🔄 Partial — pp. 74–76 (Part 3 of 11; continues in Part 4 pp. 77–93) | ⏳ Pending |
+| MA Units 8–9 & Mind Map | ⏳ Pending (Parts 4–7) | ⏳ Pending |
+| EVS – Our Wonderful World (pp. 187–297) | ⏳ Pending (Parts 7–11) | ⏳ Pending |
+
+---
+
 ### Remaining Class 4 Books Ready for Upload
-- `4 TB Maths + EVS` (306 pp)
+- `4 TB Maths + EVS` — Parts 4–11 (pp. 77–297)
 - `4 WB Maths + EVS` (174 pp)

@@ -639,11 +639,110 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     id: 'ma-index',
     label: 'Maths Index',
     emoji: '🔢',
-    title: 'Maths Class 4 (గణితం) — Contents',
-    subtitle: 'Ready for Table of Contents PDF upload',
+    title: 'Maths Magic — గణితంతో గమ్మత్తు (Class 4 · Semester-2)',
+    subtitle: 'Contents (QR: Teacher H9U7E3 · Student R6I6S2) · Non-Languages Cover & Subject Map',
+    image: '/images/textbook/maths/front/c4_ma_cover_front.jpg',
+    secondaryImage: '/images/textbook/maths/front/c4_ma_cover_full.jpg',
+    secondaryCaption: 'Department of School Education · Samagra Shiksha · SCERT AP (LEAP) — Non-Languages Semester-2',
+    speakLang: 'en-IN',
+    subjectTable: [
+      {sno: '1', subject: 'MATHS – MATHS MAGIC', pages: '1 – 186'},
+      {sno: '2', subject: 'EVS – OUR WONDERFUL WORLD', pages: '187 – 297'},
+    ],
+    indexRows: [
+      {
+        sno: '5',
+        title: 'Division (భాగహారం)',
+        focus: '3-digit ÷ 2-digit, ÷10, ÷100, DMAS rule & divisibility',
+        month: 'November',
+        page: '2–29',
+        lessonId: 'ma-c4-u05',
+      },
+      {
+        sno: '6',
+        title: 'Fractions (భిన్నాలు)',
+        focus: 'Equal parts, comparing & operations on fractions',
+        month: 'Nov–Dec',
+        page: '30–73',
+        lessonId: 'ma-c4-u06',
+      },
+      {
+        sno: '7',
+        title: 'Data Handling (దత్తాంశ నిర్వహణ)',
+        focus: 'Tables, pictographs & bar graphs',
+        month: 'Dec–Jan',
+        page: '74–93',
+        lessonId: 'ma-c4-u07',
+      },
+      {
+        sno: '8',
+        title: 'Geometry (జ్యామితి)',
+        focus: '2D/3D shapes, symmetry & spatial sense',
+        month: 'Jan–Feb',
+        page: '94–131',
+      },
+      {
+        sno: '9',
+        title: 'Measurements (కొలతలు)',
+        focus: 'Length, weight, capacity, perimeter, area & time',
+        month: 'Feb–Mar',
+        page: '132–185',
+      },
+      {
+        sno: '—',
+        title: 'Mind Map',
+        focus: 'Visual summary of Units 5–9',
+        page: '186',
+      },
+    ],
+    indexNote: 'Parts 1–3 of 11 imported: Unit 5 & Unit 6 COMPLETE (pp. 2–73) · Unit 7 partial (pp. 74–76, continues in Part 4)!',
+  },
+  {
+    id: 'ma-goals',
+    label: 'Maths NEP',
+    emoji: '🎯',
+    title: 'NEP 2020 & Curricular Goals — Mathematics (CG-1 to CG-5)',
+    subtitle: 'Pages iv–vi · NCF-SE 2023 Middle/Preparatory Bridge',
     speakLang: 'en-IN',
     paragraphs: [
-      'Upload the Contents / Index pages from your 4 TB Maths + EVS (306 pp) and 4 WB Maths + EVS (174 pp) PDFs to populate all clickable Class 4 Maths units here.',
+      'Mathematics is the study of numbers, shapes, patterns and relationships that help us understand the world around us. We use Mathematics daily while counting, shopping, cooking, playing games and observing nature.',
+      'గణితం అనేది సంఖ్యలు, ఆకారాలు, నమూనాలు మరియు వాటి మధ్య ఉన్న సంబంధాల అధ్యయనం. పిల్లల్లో ప్రాథమిక సంఖ్యా అవగాహన, తార్కిక ఆలోచన, సమస్యలను పరిష్కరించే నైపుణ్యాలను పెంపొందించడం దీని లక్ష్యం.',
+    ],
+    groupedBullets: [
+      {
+        group: 'CG-1: Numbers, Fractions & Operations (C-1.1 to C-1.4)',
+        items: [
+          'Indian place value system, comparing whole numbers, and common fractions (½, ¼).',
+          'Four basic arithmetic operations, tables up to 10 × 10, and daily-life word problems.',
+          'Number patterns: odd, even, square, cube, powers of 2 & 10, Virahanka–Fibonacci.',
+        ],
+      },
+      {
+        group: 'CG-2: Geometry & Symmetry (C-2.1 to C-2.5)',
+        items: [
+          'Attributes of 2D & 3D shapes, building 3D objects from 2D nets/views.',
+          'Location, movement, maps (najri naksha), reflection/rotational symmetry, and shape patterns.',
+        ],
+      },
+      {
+        group: 'CG-3: Measurements (C-3.1 to C-3.6)',
+        items: [
+          'Non-standard and standard units, appropriate tools, and unit conversions (e.g., cm ↔ m).',
+          'Distance, length, time, perimeter, area, weight, and volume in daily life.',
+        ],
+      },
+      {
+        group: 'CG-4: Problem Solving & Computational Thinking (C-4.1 to C-4.3)',
+        items: [
+          'Puzzles, magic squares, systematic counting, mental computation, estimation & paper-pencil checks.',
+        ],
+      },
+      {
+        group: 'CG-5: History of Numeration & Indian Contributions (C-5.1)',
+        items: [
+          'Development from tallying, Roman/Mayan/Babylonian systems to zero and modern Indian numerals (Aryabhatiya, Brahmasphutasiddanta, Bakshali Manuscript).',
+        ],
+      },
     ],
   },
   {
