@@ -2,8 +2,8 @@ import type {UnitLesson} from '../../types/curriculum';
 
 /**
  * Class 4 Maths Magic (Semester 2) — Unit 6: Fractions (భిన్నాలు)
- * Interactive TB practice activities for Part 2 (TB pp. 30–48).
- * Continues in Part 3 (pp. 49–73). Workbook worksheets pending.
+ * Interactive TB practice activities (TB pp. 30–73 — COMPLETE, Parts 2 & 3).
+ * Workbook worksheets pending.
  */
 export const unit06: UnitLesson = {
   id: 'ma-c4-u06',

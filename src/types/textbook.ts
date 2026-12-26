@@ -28,15 +28,15 @@ export type TextbookCard =
       focusLetters: string[];
       outcomes: string[];
       lines: string[];
-      image: string;
+      image?: string;
       imageCaption?: string;
     }
   | {
       type: 'listen-story';
       title: string;
       prompts: string[];
-      image: string;
-      imageAlt: string;
+      image?: string;
+      imageAlt?: string;
       story?: string[];
       questions?: TbQuizQuestion[];
     }

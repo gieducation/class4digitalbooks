@@ -71,19 +71,21 @@ export const RhymeCard: React.FC<RhymeProps> = ({card, lang, onComplete, isDone,
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-1.5">
-        <img
-          src={assetUrl(card.image)}
-          alt={card.imageCaption ?? card.title}
-          referrerPolicy="no-referrer"
-          className="mx-auto max-h-72 w-full rounded-xl object-contain"
-        />
-        {card.imageCaption && (
-          <p className="mt-1.5 text-center text-xs font-extrabold text-[#1b7a45]">
-            {card.imageCaption}
-          </p>
-        )}
-      </div>
+      {card.image && (
+        <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-1.5">
+          <img
+            src={assetUrl(card.image)}
+            alt={card.imageCaption ?? card.title}
+            referrerPolicy="no-referrer"
+            className="mx-auto max-h-72 w-full rounded-xl object-contain"
+          />
+          {card.imageCaption && (
+            <p className="mt-1.5 text-center text-xs font-extrabold text-[#1b7a45]">
+              {card.imageCaption}
+            </p>
+          )}
+        </div>
+      )}
 
       <button
         type="button"
@@ -143,14 +145,16 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
         ))}
       </ul>
 
-      <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-1.5">
-        <img
-          src={assetUrl(card.image)}
-          alt={card.imageAlt}
-          referrerPolicy="no-referrer"
-          className="mx-auto max-h-64 w-full rounded-xl object-contain"
-        />
-      </div>
+      {card.image && (
+        <div className="overflow-hidden rounded-2xl border border-[#d6e8dc] bg-white p-1.5">
+          <img
+            src={assetUrl(card.image)}
+            alt={card.imageAlt ?? card.title}
+            referrerPolicy="no-referrer"
+            className="mx-auto max-h-64 w-full rounded-xl object-contain"
+          />
+        </div>
+      )}
 
       {card.story && card.story.length > 0 && (
         <div className="space-y-2 rounded-2xl border border-[#eadfbe] bg-[#fffdf7] p-4">

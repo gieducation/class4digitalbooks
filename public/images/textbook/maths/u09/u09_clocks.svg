@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190" font-family="system-ui,sans-serif">
+  <rect width="460" height="190" rx="14" fill="#f7fbff" stroke="#cbdcf0"/>
+  <text x="230" y="24" text-anchor="middle" font-size="14" font-weight="800" fill="#1e3a5f">Reading Hours, Minutes &amp; Seconds — Unit 9 (TB pp. 164–184)</text>
+  <!-- Clock 1: 3:10:35 -->
+  <g transform="translate(80,102)">
+    <circle r="48" fill="#ffffff" stroke="#1e3a5f" stroke-width="3.5"/>
+    <text x="0" y="-31" text-anchor="middle" font-size="9.5" font-weight="800">12</text>
+    <text x="33" y="4" text-anchor="middle" font-size="9.5" font-weight="800">3</text>
+    <text x="0" y="38" text-anchor="middle" font-size="9.5" font-weight="800">6</text>
+    <text x="-33" y="4" text-anchor="middle" font-size="9.5" font-weight="800">9</text>
+    <line x1="0" y1="0" x2="24" y2="2" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="28" y2="-16" stroke="#15803d" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="-18" y2="33" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+    <circle r="3" fill="#1e3a5f"/>
+    <text x="0" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a5f">3 : 10 : 35</text>
+  </g>
+  <!-- Clock 2: 5:10:15 -->
+  <g transform="translate(230,102)">
+    <circle r="48" fill="#ffffff" stroke="#be185d" stroke-width="3.5"/>
+    <text x="0" y="-31" text-anchor="middle" font-size="9.5" font-weight="800">12</text>
+    <text x="33" y="4" text-anchor="middle" font-size="9.5" font-weight="800">3</text>
+    <text x="0" y="38" text-anchor="middle" font-size="9.5" font-weight="800">6</text>
+    <text x="-33" y="4" text-anchor="middle" font-size="9.5" font-weight="800">9</text>
+    <line x1="0" y1="0" x2="12" y2="22" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="28" y2="-16" stroke="#15803d" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="36" y2="0" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
+    <circle r="3" fill="#be185d"/>
+    <text x="0" y="68" text-anchor="middle" font-size="11.5" font-weight="800" fill="#be185d">5 : 10 : 15</text>
+  </g>
+  <!-- Digital Clock -->
+  <g transform="translate(318,74)">
+    <rect width="122" height="56" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2.5"/>
+    <text x="61" y="32" text-anchor="middle" font-size="20" font-weight="900" font-family="monospace" fill="#064e3b">12:59:47</text>
+    <text x="27" y="48" text-anchor="middle" font-size="8" font-weight="700" fill="#065f46">HRS</text>
+    <text x="61" y="48" text-anchor="middle" font-size="8" font-weight="700" fill="#065f46">MINS</text>
+    <text x="95" y="48" text-anchor="middle" font-size="8" font-weight="700" fill="#065f46">SECS</text>
+    <text x="61" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Digital Clock (p.168)</text>
+  </g>
+</svg>

@@ -2,20 +2,18 @@ import type {TextbookLesson} from '../../types/textbook';
 
 /**
  * Class 4 Maths Magic (Semester 2) — Unit 7: Data Handling / దత్తాంశ నిర్వహణ
- * Source: 4 TB Maths + EVS Part 3 (PDF pp. 26–28 · Printed pp. 74–76)
- * Status: Partial — continues in 4 TB Maths + EVS Part 4 (pp. 77–93)
+ * Source: 4 TB Maths + EVS Parts 3 & 4 (Printed pp. 74–93) — COMPLETE
  */
 export const maC4U07Tb: TextbookLesson = {
   id: 'ma-c4-u07',
   subject: 'maths',
   number: 'Unit 7',
   title: 'Data Handling (దత్తాంశ నిర్వహణ)',
-  subtitle: 'Tally marks, tables & analysis (QR: L3S8L2 · TE: B9J2U3)',
-  pages: 'Pages 74–76 (continues in Part 4)',
-  focusBadge: 'CG-4 & CG-5 · Tally Marks',
+  subtitle: 'Tally marks, pictographs & bar graphs (QR: L3S8L2 · TE: B9J2U3)',
+  pages: 'Pages 74–93',
+  focusBadge: 'CG-4 & CG-5 · Complete',
   lang: 'en-IN',
-  partStatus: 'partial',
-  continuedInPart: 'Part 4 (pp. 77–93)',
+  partStatus: 'complete',
   steps: [
     {
       id: 'intro',
@@ -75,14 +73,194 @@ export const maC4U07Tb: TextbookLesson = {
       },
     },
     {
-      id: 'continued',
-      label: 'Part 4 Next',
-      emoji: '⏭️',
+      id: 'sec-7-2-fruits',
+      label: '7.2 Fruits Chart',
+      emoji: '🍌',
       card: {
-        type: 'continued',
-        nextPartLabel: '4 TB Maths + EVS — Part 4',
-        pendingPages: 'Printed pp. 77–93',
-        note: 'Unit 7 continues in Part 4 with Pictographs, Bar Graphs, Exercises & Improve Your Learning.',
+        type: 'rhyme',
+        title: '7.2 Pictograph — Favourite Fruits of 50 Students (Pages 78–79)',
+        focusLetters: ['Most: Banana (9)', 'Least: Pomegranate (2)', 'Same: Mango & Guava (6)'],
+        outcomes: [
+          'Apple 4 · Mango 6 · Grapes 3 · Banana 9 · Custard Apple 7 · Pineapple 5 · Pomegranate 2 · Papaya 8 · Guava 6 (Total = 50).',
+          'When numbers are large, we use a SCALE (1 picture = 5 or 10 items) to keep pictographs compact!',
+        ],
+        lines: [
+          'A pictograph (బొమ్మల చిత్రం) uses pictures/symbols to show data clearly at a glance.',
+        ],
+        image: '/images/textbook/maths/u07/u07_fruits_pictograph.jpg',
+        imageCaption: 'Favourite fruit pictograph (Page 78)',
+      },
+    },
+    {
+      id: 'sec-7-2-ice',
+      label: 'Ice Cream Scale',
+      emoji: '🍦',
+      card: {
+        type: 'rhyme',
+        title: '7.2 Scaled Pictograph — Ice Cream Bars & Paddy Bags (Pages 80–81)',
+        focusLetters: ['Scale: 1 icon = 10 bars', 'Scale: 1 bag = 5 bags'],
+        outcomes: [
+          'Ice cream bars (1 icon = 10): Mon 50 · Tue 40 · Wed 60 · Thu 80 · Fri 50 · Sat 30 → Total = 310 bars! (Max: Thu, Min: Sat)',
+          'Do this — Paddy yield (1 icon = 5 bags): John 15 · Basha 10 · Varun 15 · Swamy 25 · Subba Rao 5.',
+          'Most: Swamy (25) · Least: Subba Rao (5) · Equal: John & Varun (15 each).',
+        ],
+        lines: [
+          'Always read the SCALE key first before counting pictures in a pictograph!',
+        ],
+        image: '/images/textbook/maths/u07/u07_icecream_pictograph.jpg',
+        imageCaption: 'Ice cream pictograph with Scale = 10 bars (Page 80)',
+      },
+    },
+    {
+      id: 'sec-7-3-bar',
+      label: '7.3 Bar Graph',
+      emoji: '📈',
+      card: {
+        type: 'rhyme',
+        title: '7.3 Bar Graphs — Vertical & Horizontal (Pages 82–85)',
+        focusLetters: ['Red 3 · Green 4 · Pink 5', 'Scale: 1 box = 3 plants'],
+        outcomes: [
+          'Dress colours (20 students): Red 3 · Green 4 · Pink 5 (most!) · Black 2 · Brown 1 (least!) · White 3 · Blue 2.',
+          'Flowering plants (p.84, Scale = 3 plants/box): Marigold 24 · Hibiscus 18 · Rose 15 · Chrysanthemum 27 (most!) · Jasmine 6 · Lily 9.',
+        ],
+        lines: [
+          'Bar graphs (కమ్మీ రేఖాచిత్రం) can be drawn vertically OR horizontally with uniform bar widths and gaps.',
+        ],
+        image: '/images/textbook/maths/u07/u07_colours_bargraph.jpg',
+        imageCaption: 'Vertical and horizontal bar graphs (Page 82)',
+      },
+    },
+    {
+      id: 'sec-7-3-pavani',
+      label: 'Pavani’s Day',
+      emoji: '⏰',
+      card: {
+        type: 'rhyme',
+        title: 'Do This — Pavani’s Daily Routine Bar Graph (Pages 86–87)',
+        focusLetters: ['Scale: 1 unit = 1 hour', 'Total = 24 hours'],
+        outcomes: [
+          'Study 4 · At School 6 · Watching TV 1 · Playing 2 · Sleeping 8 · Other 3.',
+          'Maximum hours: Sleeping (8 hrs) · Sleeping + School = 8 + 6 = 14 hrs.',
+          'Least hours: Watching TV (1 hr) · Difference (Sleeping − School) = 8 − 6 = 2 hrs.',
+        ],
+        lines: [
+          'Every day has 24 hours — check the sum: 4 + 6 + 1 + 2 + 8 + 3 = 24!',
+        ],
+        image: '/images/textbook/maths/u07/u07_pavani_bargraph.jpg',
+        imageCaption: 'Pavani’s daily activities bar graph (Page 86)',
+      },
+    },
+    {
+      id: 'ex-1',
+      label: 'Exercise-1',
+      emoji: '✏️',
+      card: {
+        type: 'tb-check',
+        title: 'EXERCISE–1 — Pets, Homes & Flower Vendor (Pages 88–91)',
+        subtitle: 'Verified answers for Q1, Q2 & Q3',
+        items: [
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u07-ex1-1',
+            number: 1,
+            prompt: 'Q1 Pets of 30 children: Cat · Dog · Hen · Goat',
+            answer: 'Cat: 8 · Dog: 8 · Hen: 8 · Goat: 6 (Total = 30). Most favourite: Cat, Dog & Hen (tie at 8 each). Hen = 8, Dog = 8.',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u07-ex1-2',
+            number: 2,
+            prompt: 'Q2 Creatures’ Homes (Scale: 1 star = 5): Nests(5), Holes(3), Anthills(4), Webs(3)',
+            answer: 'Nests = 25 · Tree holes = 15 · Anthills = 20 · Spider webs = 15. Total = 75 homes. Equal: Tree holes & Spider webs. Most: Birds nest.',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u07-ex1-3',
+            number: 3,
+            prompt: 'Q3 Flower Vendor Bar Graph (Scale: 1 unit = 10 flowers)',
+            answer: 'Rose = 30 (least!) · Jasmine = 40 · Lily = 60 · Marigold = 90 (most!). Total = 30 + 40 + 60 + 90 = 220 flowers.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'ex-1-flower-pic',
+      label: 'Flower Graph',
+      emoji: '🌹',
+      card: {
+        type: 'rhyme',
+        title: 'Flower Vendor Bar Graph (Page 90)',
+        focusLetters: ['Rose 30', 'Jasmine 40', 'Lily 60', 'Marigold 90'],
+        outcomes: [
+          'Read each bar height and multiply by the scale (1 unit = 10 flowers).',
+          'Total flowers used in a day: 30 + 40 + 60 + 90 = 220.',
+        ],
+        lines: [
+          'Notice how multiplying the bar units by the scale gives the real-life count!',
+        ],
+        image: '/images/textbook/maths/u07/u07_flowers_bargraph.jpg',
+        imageCaption: 'Flower vendor bar graph — Scale: 1 unit = 10 flowers (Page 90)',
+      },
+    },
+    {
+      id: 'improve-learning',
+      label: 'Improve Learning',
+      emoji: '🏆',
+      card: {
+        type: 'tb-check',
+        title: 'Improve Your Learning — Unit 7 Review (Pages 92–93)',
+        subtitle: 'Check all 4 review questions (మీ అభ్యసనాన్ని మెరుగుపరచుకోండి)',
+        items: [
+          {
+            kind: 'mcq',
+            id: 'ma-u07-il-1',
+            number: 1,
+            prompt: 'Q1 Math test results: 50–69 (10 students), 0–49 (15 students). How many scored below 70?',
+            options: [{label: '10'}, {label: '15'}, {label: '25'}, {label: '45'}],
+            correctIndex: 2,
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u07-il-2',
+            number: 2,
+            prompt: 'Q2 Stamp Collection: Ali(10), John(20), Devi(30), Hari(15), Kavita(25)',
+            answer: '(a) Devi = 30 stamps.   |   (b) Kavita − Ali = 25 − 10 = 15 more.   |   (c) Total = 10 + 20 + 30 + 15 + 25 = 100 stamps!',
+          },
+          {
+            kind: 'mcq',
+            id: 'ma-u07-il-3',
+            number: 3,
+            prompt: 'Q3 If 1 ball picture = 5 balls, how many ball pictures represent 65 balls?',
+            options: [{label: '5'}, {label: '11'}, {label: '13'}, {label: '65'}],
+            correctIndex: 2,
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'ma-u07-il-4',
+            number: 4,
+            prompt: 'Q4 How do we represent 9 with tally marks?',
+            answer: 'Option C: one bundle of 5 + 4 single strokes (𝍸 ||||).',
+          },
+        ],
+      },
+    },
+    {
+      id: 'stamps-pic',
+      label: 'Stamps Graph',
+      emoji: '✉️',
+      card: {
+        type: 'rhyme',
+        title: 'Stamp Collection Bar Graph (Page 92)',
+        focusLetters: ['Ali 10 · John 20', 'Devi 30 · Hari 15 · Kavita 25'],
+        outcomes: [
+          'Devi collected the most (30 stamps); Ali collected the fewest (10 stamps).',
+          'All five students together collected 10 + 20 + 30 + 15 + 25 = 100 stamps!',
+        ],
+        lines: [
+          'Trace each horizontal bar straight down to the number axis to read its exact value.',
+        ],
+        image: '/images/textbook/maths/u07/u07_stamps_bargraph.jpg',
+        imageCaption: 'Stamp collection horizontal bar graph (Page 92)',
       },
     },
   ],

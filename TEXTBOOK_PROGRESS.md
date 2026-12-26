@@ -1,8 +1,8 @@
 # Digital Mana Badi — Class 4 Digital Book PWA Rollout Tracker
 
-## Milestone: **ALL Class 4 Telugu + English (TB 118 pp + WB 110 pp = 228 pages) — 100% COMPLETE!** 🎉
-
-Every uploaded PDF for both `4 TB Telugu + English` and `4 WB Telugu + English` has been completely imported into interactive modules with cropped lightweight JPG illustrations, and **all raw PDFs have been deleted**.
+## Major Milestones
+- **ALL Class 4 Telugu + English (TB 118 pp + WB 110 pp = 228 pp) — 100% COMPLETE!** 🎉
+- **ALL Class 4 Maths Magic TB (Units 5–9 + Mind Map, pp. 1–186) — 100% COMPLETE!** 🎉
 
 ---
 
@@ -26,7 +26,7 @@ Every uploaded PDF for both `4 TB Telugu + English` and `4 WB Telugu + English` 
 
 ---
 
-### Class 4 Semester-2 Non-Languages — In Progress (`4 TB Maths + EVS`: 11 parts)
+### Class 4 Semester-2 Non-Languages — In Progress (`4 TB Maths + EVS`: Parts 1–9 of 11 imported)
 
 | Section / Unit | TB Status | WB Status |
 |---|---|---|
@@ -34,12 +34,18 @@ Every uploaded PDF for both `4 TB Telugu + English` and `4 WB Telugu + English` 
 | Maths Magic TOC (Units 5–9 + Mind Map) | ✅ Complete (Part 1) | ⏳ Pending |
 | MA Unit 5: Division (భాగహారం) | ✅ Complete (pp. 2–29, Parts 1–2) | ⏳ Pending |
 | MA Unit 6: Fractions (భిన్నాలు) | ✅ Complete (pp. 30–73, Parts 2–3) | ⏳ Pending |
-| MA Unit 7: Data Handling (దత్తాంశ నిర్వహణ) | 🔄 Partial — pp. 74–76 (Part 3 of 11; continues in Part 4 pp. 77–93) | ⏳ Pending |
-| MA Units 8–9 & Mind Map | ⏳ Pending (Parts 4–7) | ⏳ Pending |
-| EVS – Our Wonderful World (pp. 187–297) | ⏳ Pending (Parts 7–11) | ⏳ Pending |
+| MA Unit 7: Data Handling (దత్తాంశ నిర్వహణ) | ✅ Complete (pp. 74–93, Parts 3–4) | ⏳ Pending |
+| MA Unit 8: Geometry (జ్యామితి) | ✅ Complete (pp. 94–131, Parts 4–5) | ⏳ Pending |
+| MA Unit 9: Measurements (కొలతలు) | ✅ Complete (pp. 132–185, Parts 5–7) | ⏳ Pending |
+| MA Mind Map (CG-1..CG-4) | ✅ Complete (p. 186, Part 7) | ⏳ Pending |
+| EVS Sem-2 TOC (Lessons 7–11) | ✅ Complete (p. 187, Part 7) | ⏳ Pending |
+| EVS Lesson 7: Professions and Services | ✅ Complete (pp. 188–209, Parts 7–8) | ⏳ Pending |
+| EVS Lesson 8: How Do We Travel? | ✅ Complete (pp. 210–231, Parts 8–9) | ⏳ Pending |
+| EVS Lesson 9: Communication | 🔄 Partial — pp. 232–244 (Part 9 of 11; continues in Part 10 pp. 245–253) | ⏳ Pending |
+| EVS Lessons 10–11 & Revision | ⏳ Pending (Parts 10–11, pp. 254–297) | ⏳ Pending |
 
 ---
 
-### Remaining Class 4 Books Ready for Upload
-- `4 TB Maths + EVS` — Parts 4–11 (pp. 77–297)
+### Remaining Class 4 Uploads
+- `4 TB Maths + EVS` — **Parts 10–11** (pp. 245–297)
 - `4 WB Maths + EVS` (174 pp)
