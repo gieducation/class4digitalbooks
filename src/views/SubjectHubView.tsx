@@ -46,20 +46,20 @@ const META: Record<
   },
   maths: {
     title: 'Maths — 4వ తరగతి (గణితం)',
-    subtitle: 'Bilingual TB & WB · Ready for Upload',
+    subtitle: 'Maths Magic · TB Complete (pp. 1–186) · WB Pending',
     emoji: '🔢',
     accent: 'from-[#d43f73] to-[#e45c8a]',
-    batchHint: '4TB_MA_U1_p1-22.pdf & 4WB_MA_U1_p1-18.pdf',
-    sourceBook: '4 TB Maths + EVS (306 pp) · 4 WB Maths + EVS (174 pp)',
+    batchHint: '4WB_MA_U1_p1-18.pdf',
+    sourceBook: '4 TB Maths + EVS (Complete) · 4 WB Maths + EVS (174 pp)',
     pageCountLabel: '15–25 pages / batch',
   },
   evs: {
     title: 'EVS — పరిసరాల విజ్ఞానం',
-    subtitle: 'Bilingual TB & WB · Ready for Upload',
+    subtitle: 'Our Wonderful World · TB Complete (pp. 187–297) · WB Pending',
     emoji: '🌿',
     accent: 'from-[#0f766e] to-[#14b8a6]',
-    batchHint: '4TB_EVS_U1_p1-22.pdf & 4WB_EVS_U1_p1-18.pdf',
-    sourceBook: '4 TB Maths + EVS (306 pp) · 4 WB Maths + EVS (174 pp)',
+    batchHint: '4WB_EVS_L1_p1-18.pdf',
+    sourceBook: '4 TB Maths + EVS (Complete) · 4 WB Maths + EVS (174 pp)',
     pageCountLabel: '15–25 పేజీల బ్యాచ్',
   },
 };
@@ -183,7 +183,11 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
 
       {/* English / Maths / EVS quick front-matter link */}
       {subject !== 'telugu' && onOpenFrontMatter && (
-        <div className={`grid gap-2 ${subject === 'english' ? 'grid-cols-3 sm:grid-cols-5' : 'grid-cols-2'}`}>
+        <div
+          className={`grid gap-2 ${
+            subject === 'english' ? 'grid-cols-3 sm:grid-cols-5' : subject === 'evs' ? 'grid-cols-3' : 'grid-cols-2'
+          }`}
+        >
           <button
             type="button"
             onClick={() => onOpenFrontMatter(`${subject === 'english' ? 'en' : subject === 'maths' ? 'ma' : 'evs'}-index`)}
@@ -192,6 +196,16 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
             <span>📑</span>
             <span className="whitespace-nowrap">{subject === 'english' ? 'Contents' : 'Contents / విషయసూచిక'}</span>
           </button>
+          {subject === 'evs' && (
+            <button
+              type="button"
+              onClick={() => onOpenFrontMatter('evs-mindmap')}
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+            >
+              <span>🧠</span>
+              <span className="whitespace-nowrap">Mind Map & 1098</span>
+            </button>
+          )}
           {subject === 'english' && (
             <>
               <button

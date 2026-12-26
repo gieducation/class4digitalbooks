@@ -15,11 +15,13 @@ import {maC4U09Tb} from './maths/unit09.tb';
 import {evsC4L07Tb} from './evs/lesson07.tb';
 import {evsC4L08Tb} from './evs/lesson08.tb';
 import {evsC4L09Tb} from './evs/lesson09.tb';
+import {evsC4L10Tb} from './evs/lesson10.tb';
+import {evsC4L11Tb} from './evs/lesson11.tb';
 
 /**
  * Central registry linking each Class 4 lesson ID to its paired
  * interactive Textbook module (`te-c4-l06`–`l09`, `en-c4-u05`–`u08`,
- * `ma-c4-u05`–`u09`, `evs-c4-l07`–`l09`).
+ * `ma-c4-u05`–`u09`, `evs-c4-l07`–`l11`).
  */
 export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [teC4L06Tb.id]: teC4L06Tb,
@@ -38,6 +40,8 @@ export const TEXTBOOK_LESSONS: Record<string, TextbookLesson> = {
   [evsC4L07Tb.id]: evsC4L07Tb,
   [evsC4L08Tb.id]: evsC4L08Tb,
   [evsC4L09Tb.id]: evsC4L09Tb,
+  [evsC4L10Tb.id]: evsC4L10Tb,
+  [evsC4L11Tb.id]: evsC4L11Tb,
 };
 
 export function getTextbookLesson(lessonId: string): TextbookLesson | undefined {

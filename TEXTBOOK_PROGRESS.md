@@ -3,6 +3,8 @@
 ## Major Milestones
 - **ALL Class 4 Telugu + English (TB 118 pp + WB 110 pp = 228 pp) — 100% COMPLETE!** 🎉
 - **ALL Class 4 Maths Magic TB (Units 5–9 + Mind Map, pp. 1–186) — 100% COMPLETE!** 🎉
+- **ALL Class 4 EVS — Our Wonderful World TB (Lessons 7–11, Mind Map, AP/India Maps & Childline 1098, pp. 187–297) — 100% COMPLETE!** 🎉
+- **ALL 3 uploaded books (`4 TB TE+EN`, `4 WB TE+EN`, `4 TB Maths+EVS` = 534 pp) are 100% COMPLETE!**
 
 ---
 
@@ -26,7 +28,7 @@
 
 ---
 
-### Class 4 Semester-2 Non-Languages — In Progress (`4 TB Maths + EVS`: Parts 1–9 of 11 imported)
+### Class 4 Semester-2 Non-Languages — TB 100% COMPLETE (All 11 parts of 11 imported!)
 
 | Section / Unit | TB Status | WB Status |
 |---|---|---|
@@ -41,11 +43,12 @@
 | EVS Sem-2 TOC (Lessons 7–11) | ✅ Complete (p. 187, Part 7) | ⏳ Pending |
 | EVS Lesson 7: Professions and Services | ✅ Complete (pp. 188–209, Parts 7–8) | ⏳ Pending |
 | EVS Lesson 8: How Do We Travel? | ✅ Complete (pp. 210–231, Parts 8–9) | ⏳ Pending |
-| EVS Lesson 9: Communication | 🔄 Partial — pp. 232–244 (Part 9 of 11; continues in Part 10 pp. 245–253) | ⏳ Pending |
-| EVS Lessons 10–11 & Revision | ⏳ Pending (Parts 10–11, pp. 254–297) | ⏳ Pending |
+| EVS Lesson 9: Communication | ✅ Complete (pp. 232–253, Parts 9–10) | ⏳ Pending |
+| EVS Lesson 10: Festivals, Heritage and Tourist Places | ✅ Complete (pp. 254–275, Parts 10–11) | ⏳ Pending |
+| EVS Lesson 11: Where Are We? | ✅ Complete (pp. 276–293, Part 11) | ⏳ Pending |
+| EVS Mind Map, AP/India Maps & Childline 1098 | ✅ Complete (pp. 294–297, Part 11) | ⏳ Pending |
 
 ---
 
-### Remaining Class 4 Uploads
-- `4 TB Maths + EVS` — **Parts 10–11** (pp. 245–297)
-- `4 WB Maths + EVS` (174 pp)
+### Remaining Class 4 Upload
+- `4 WB Maths + EVS` (174 pp) — final book!
