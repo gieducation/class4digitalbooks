@@ -751,6 +751,60 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     ],
   },
   {
+    id: 'ma-mindmap',
+    label: 'Maths Mind Map',
+    emoji: '🧠',
+    title: 'Maths Magic — Semester-2 Mind Map (Page 186)',
+    subtitle: 'భావనాపటం · Units 5–9 Quick Visual Summary (CG-1 to CG-4)',
+    speakLang: 'en-IN',
+    paragraphs: [
+      'A quick revision map covering Division, Fractions, Data Handling, Geometry, and Measurements across Class 4 Semester-2.',
+      '4వ తరగతి సెమిస్టర్–2లోని భాగహారం, భిన్నాలు, దత్తాంశ నిర్వహణ, జ్యామితి, కొలతలు యూనిట్ల సంక్షిప్త పునశ్చరణ భావనాపటం.',
+    ],
+    groupedBullets: [
+      {
+        group: 'Unit 5 · Division (భాగహారం)',
+        items: [
+          'Equal sharing & repeated subtraction: Dividend = (Divisor × Quotient) + Remainder.',
+          'Check remainder rule: Remainder is always smaller than Divisor (R < d).',
+          'Short & long division of 2-, 3-, and 4-digit numbers + daily-life word problems.',
+        ],
+      },
+      {
+        group: 'Unit 6 · Fractions (భిన్నాలు)',
+        items: [
+          'Numerator (లవం / shaded parts) ÷ Denominator (హారం / total equal parts).',
+          'Half (½), Quarter (¼), Three-quarters (¾), Like fractions comparison & addition (2/8 + 1/8 = 3/8).',
+          'Equivalent fractions & part of a collection (e.g., ¼ of 12 = 3).',
+        ],
+      },
+      {
+        group: 'Unit 7 · Data Handling (దత్తాంశ నిర్వహణ)',
+        items: [
+          'Tally marks grouped in fives (|||| crossed = 5).',
+          'Pictographs with scales (e.g., 1 fruit = 10, 1 egg = 5, 1 coin = ₹10).',
+          'Vertical bar graphs: reading highest, lowest, sum & difference.',
+        ],
+      },
+      {
+        group: 'Unit 8 · Geometry (జ్యామితి)',
+        items: [
+          '3D shapes — Cube & Cuboid (6 faces, 12 edges, 8 corners), Cylinder, Cone, Pyramid & Nets.',
+          '2D shapes — Square (all sides equal), Rectangle (opposite sides equal), Triangle, Circle (centre, radius).',
+          'Perimeter = sum of all sides (Square = 4×s, Rectangle = 2×(l+b)) · Area = l×b (sq. units).',
+        ],
+      },
+      {
+        group: 'Unit 9 · Measurements (కొలతలు)',
+        items: [
+          'Length: 1 m = 100 cm · Weight: 1 kg = 1000 g · Capacity: 1 l = 1000 ml.',
+          'Time: Hours, minutes & seconds on analog clocks (1 h = 60 m, 1 m = 60 s).',
+          'Calendar 2027 (DD-MM-YYYY), age word problems & Money (₹2520 SBI deposit slip, total/change bills).',
+        ],
+      },
+    ],
+  },
+  {
     id: 'evs-index',
     label: 'EVS Index',
     emoji: '🌿',

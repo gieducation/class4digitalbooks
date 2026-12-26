@@ -83,6 +83,20 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
   const [hubMode, setHubMode] = useState<'tb' | 'wb'>('tb');
   const m = META[subject];
   const tbReadyCount = lessons.filter((l) => !!getTextbookLesson(l.id)).length;
+  const totalTbSteps = lessons.reduce((acc, l) => {
+    const tb = getTextbookLesson(l.id);
+    return acc + (tb ? getTextbookStepCount(l.id) : 0);
+  }, 0);
+  const doneTbSteps = lessons.reduce((acc, l) => {
+    const tb = getTextbookLesson(l.id);
+    if (!tb) return acc;
+    return (
+      acc +
+      tb.steps.filter((s) => s.card.type !== 'continued' && completedMap[`tb:${l.id}:${s.id}`]).length
+    );
+  }, 0);
+  const tbPct = totalTbSteps > 0 ? Math.round((doneTbSteps / totalTbSteps) * 100) : 0;
+
   const totalSteps = lessons.reduce((acc, l) => acc + l.steps.length, 0);
   const doneSteps = lessons.reduce(
     (acc, l) => acc + l.steps.filter((s) => completedMap[`${l.id}:${s.id}`]).length,
@@ -103,16 +117,31 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
             <p className="text-xs font-medium text-white/90 mt-0.5">
               {lessons.length > 0 ? `${lessons.length} పాఠాలు · TB & WB సమీకృతం` : m.subtitle}
             </p>
-            <div className="mt-2.5 flex items-center gap-2">
-              <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/25">
-                <div
-                  className="h-full rounded-full bg-[#ffc83d] transition-all"
-                  style={{width: `${pct}%`}}
-                />
+            <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-extrabold uppercase tracking-wide text-white/90 w-7">TB</span>
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/25">
+                  <div
+                    className="h-full rounded-full bg-[#9ad0ff] transition-all"
+                    style={{width: `${tbPct}%`}}
+                  />
+                </div>
+                <span className="text-[11px] font-extrabold whitespace-nowrap tabular-nums">
+                  {tbPct}% ({doneTbSteps}/{totalTbSteps})
+                </span>
               </div>
-              <span className="text-xs font-extrabold whitespace-nowrap tabular-nums">
-                {doneSteps}/{totalSteps} ⭐
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-extrabold uppercase tracking-wide text-white/90 w-7">WB</span>
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/25">
+                  <div
+                    className="h-full rounded-full bg-[#ffc83d] transition-all"
+                    style={{width: `${pct}%`}}
+                  />
+                </div>
+                <span className="text-[11px] font-extrabold whitespace-nowrap tabular-nums">
+                  {pct}% ({doneSteps}/{totalSteps})
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -185,7 +214,11 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
       {subject !== 'telugu' && onOpenFrontMatter && (
         <div
           className={`grid gap-2 ${
-            subject === 'english' ? 'grid-cols-3 sm:grid-cols-5' : subject === 'evs' ? 'grid-cols-3' : 'grid-cols-2'
+            subject === 'english'
+              ? 'grid-cols-3 sm:grid-cols-5'
+              : subject === 'maths'
+                ? 'grid-cols-2 sm:grid-cols-4'
+                : 'grid-cols-3'
           }`}
         >
           <button
@@ -196,6 +229,26 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
             <span>📑</span>
             <span className="whitespace-nowrap">{subject === 'english' ? 'Contents' : 'Contents / విషయసూచిక'}</span>
           </button>
+          {subject === 'maths' && (
+            <>
+              <button
+                type="button"
+                onClick={() => onOpenFrontMatter('ma-goals')}
+                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+              >
+                <span>🎯</span>
+                <span className="whitespace-nowrap">Maths NEP</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenFrontMatter('ma-mindmap')}
+                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+              >
+                <span>🧠</span>
+                <span className="whitespace-nowrap">Mind Map</span>
+              </button>
+            </>
+          )}
           {subject === 'evs' && (
             <button
               type="button"
@@ -328,7 +381,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
                       ? tbLesson.partStatus === 'partial'
                         ? 'TB పార్ట్ 1 · WB సిద్ధం'
                         : 'TB & WB సిద్ధం'
-                      : 'WB సిద్ధం · TB త్వరలో'}
+                      : 'WB & TB సిద్ధం'}
                   </span>
                   <div className="flex items-center gap-1.5 text-xs tabular-nums whitespace-nowrap">
                     {level && <span title={level}>{LEVEL_EMOJI[level]}</span>}

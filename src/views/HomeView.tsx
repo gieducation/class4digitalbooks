@@ -6,7 +6,7 @@ import {getTodayQuotePair} from '../data/dailyQuotes';
 import {useSpeechState} from '../hooks/useSpeechState';
 import {speakText} from '../lib/audio';
 import {BRAND} from '../lib/brand';
-import type {SubjectId} from '../types/curriculum';
+import type {SubjectId, UnitLesson} from '../types/curriculum';
 
 const DailyAudioBadge: React.FC<{
   active: boolean;
@@ -49,9 +49,9 @@ const SocialTile: React.FC<{
         type="button"
         disabled
         aria-disabled="true"
-        aria-label={`${label} (త్వరలో)`}
-        title="త్వరలో (Coming soon)"
-        className={`${baseClass} opacity-55 cursor-not-allowed`}
+        aria-label={label}
+        title={label}
+        className={`${baseClass} opacity-45 cursor-not-allowed`}
       >
         {children}
       </button>
@@ -75,9 +75,17 @@ const SocialTile: React.FC<{
 interface HomeViewProps {
   totalCompleted: number;
   totalSteps: number;
+  totalTbCompleted?: number;
+  totalTbSteps?: number;
   totalMisconceptions?: number;
-  subjectStats: Record<SubjectId, {done: number; total: number; lessons: number}>;
+  streakDays?: number;
+  lastLesson?: {lesson: UnitLesson; mode: 'tb' | 'wb'} | null;
+  subjectStats: Record<
+    SubjectId,
+    {done: number; total: number; tbDone: number; tbTotal: number; lessons: number}
+  >;
   onOpenSubject: (subject: SubjectId) => void;
+  onResumeLesson?: (lessonId: string, mode: 'tb' | 'wb') => void;
   onOpenFrontMatter: () => void;
   onOpenMisconceptions: () => void;
 }
@@ -85,13 +93,19 @@ interface HomeViewProps {
 export const HomeView: React.FC<HomeViewProps> = ({
   totalCompleted,
   totalSteps,
+  totalTbCompleted = 0,
+  totalTbSteps = 0,
   totalMisconceptions = 0,
+  streakDays = 0,
+  lastLesson = null,
   subjectStats,
   onOpenSubject,
+  onResumeLesson,
   onOpenFrontMatter,
   onOpenMisconceptions,
 }) => {
-  const overallPct = totalSteps > 0 ? Math.round((totalCompleted / totalSteps) * 100) : 0;
+  const wbPct = totalSteps > 0 ? Math.round((totalCompleted / totalSteps) * 100) : 0;
+  const tbPct = totalTbSteps > 0 ? Math.round((totalTbCompleted / totalTbSteps) * 100) : 0;
   const {sukthi, manchiMaata} = getTodayQuotePair();
   const speech = useSpeechState();
   const isSukthiActive = speech.status !== 'idle' && speech.sourceId === 'home-daily-sukthi';
@@ -365,13 +379,41 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
+      {/* Continue where you left off */}
+      {lastLesson && onResumeLesson && (
+        <section>
+          <button
+            type="button"
+            onClick={() => onResumeLesson(lastLesson.lesson.id, lastLesson.mode)}
+            className="flex w-full items-center gap-3 rounded-[22px] border-2 border-[#f0c64d] bg-gradient-to-r from-[#fff8dc] via-white to-[#fff2c2] p-3.5 text-left shadow-[0_4px_0_#e8c455] active:translate-y-0.5 transition cursor-pointer"
+          >
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#ffc83d] text-xl shadow-sm">
+              ▶️
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-[10px] font-extrabold uppercase tracking-wide text-[#7a5200]">
+                మళ్లీ కొనసాగించండి · Continue Learning ({lastLesson.mode.toUpperCase()})
+              </p>
+              <p className="truncate text-sm font-extrabold text-[#17302b]">
+                {lastLesson.lesson.number}: {lastLesson.lesson.title}
+              </p>
+            </div>
+            <span className="shrink-0 rounded-full bg-[#1b7a45] px-3 py-1 text-[11px] font-extrabold text-white">
+              తెరవండి ›
+            </span>
+          </button>
+        </section>
+      )}
+
       {/* Subject Launch Cards (2×2 balanced grid for Class 4's 4 subjects) */}
       <section className="space-y-2.5">
         <div className="flex items-center justify-between px-1">
           <h2 className="text-base font-extrabold text-[#17302b]">
             📚 4వ తరగతి సబ్జెక్టులు (TB & WB)
           </h2>
-          <span className="text-[11px] font-bold text-[#4a6658]">4 పుస్తకాలు</span>
+          <span className="text-[11px] font-bold text-[#4a6658]">
+            {streakDays > 0 ? `🔥 ${streakDays} రోజుల స్ట్రీక్` : '4 పుస్తకాలు'}
+          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -386,6 +428,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 iconBg: 'bg-[#fff7eb]',
                 trackBg: 'bg-[#e9cda8]',
                 barBg: 'bg-[#c97a16]',
+                tbBarBg: 'bg-[#8f5106]',
               },
               {
                 id: 'english' as const,
@@ -396,6 +439,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 iconBg: 'bg-[#e2ebf8]',
                 trackBg: 'bg-[#d8e4f3]',
                 barBg: 'bg-[#2466a8]',
+                tbBarBg: 'bg-[#163f6d]',
               },
               {
                 id: 'maths' as const,
@@ -406,6 +450,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 iconBg: 'bg-white',
                 trackBg: 'bg-[#f4d3df]',
                 barBg: 'bg-[#d43f73]',
+                tbBarBg: 'bg-[#8e1a44]',
               },
               {
                 id: 'evs' as const,
@@ -416,11 +461,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 iconBg: 'bg-white',
                 trackBg: 'bg-[#bde5df]',
                 barBg: 'bg-[#0f766e]',
+                tbBarBg: 'bg-[#0b4f4a]',
               },
             ]
           ).map((subj) => {
             const st = subjectStats[subj.id];
-            const pct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+            const subjWbPct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+            const subjTbPct = st.tbTotal ? Math.round((st.tbDone / st.tbTotal) * 100) : 0;
             return (
               <button
                 key={subj.id}
@@ -431,19 +478,32 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl ${subj.iconBg}`}>
                   {subj.emoji}
                 </span>
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 space-y-1">
                   <p className="text-base font-extrabold leading-tight truncate">{subj.title}</p>
-                  <p className="text-xs opacity-90 mt-0.5 truncate">
-                    {st.lessons > 0 ? `${st.lessons} పాఠాలు · TB & WB` : `${subj.subtitle} · సిద్ధంగా ఉంది`}
+                  <p className="text-[11px] opacity-90 truncate">
+                    {st.lessons} పాఠాలు · TB & WB సిద్ధం
                   </p>
-                  <p className="text-[11px] font-bold mt-1 tabular-nums">
-                    {st.total > 0 ? `${st.done}/${st.total} ⭐` : 'PDF బ్యాచ్‌కు సిద్ధం'}
-                  </p>
-                  <div className={`mt-1.5 h-2 w-full overflow-hidden rounded-full ${subj.trackBg}`}>
-                    <div
-                      className={`h-full rounded-full transition-all ${subj.barBg}`}
-                      style={{width: `${pct}%`}}
-                    />
+                  {/* TB Progress */}
+                  <div className="flex items-center gap-1.5 text-[10px] font-bold tabular-nums">
+                    <span className="w-6 shrink-0">TB</span>
+                    <div className={`h-1.5 flex-1 overflow-hidden rounded-full ${subj.trackBg}`}>
+                      <div
+                        className={`h-full rounded-full transition-all ${subj.tbBarBg}`}
+                        style={{width: `${subjTbPct}%`}}
+                      />
+                    </div>
+                    <span className="w-8 shrink-0 text-right">{subjTbPct}%</span>
+                  </div>
+                  {/* WB Progress */}
+                  <div className="flex items-center gap-1.5 text-[10px] font-bold tabular-nums">
+                    <span className="w-6 shrink-0">WB</span>
+                    <div className={`h-1.5 flex-1 overflow-hidden rounded-full ${subj.trackBg}`}>
+                      <div
+                        className={`h-full rounded-full transition-all ${subj.barBg}`}
+                        style={{width: `${subjWbPct}%`}}
+                      />
+                    </div>
+                    <span className="w-8 shrink-0 text-right">{subjWbPct}%</span>
                   </div>
                 </div>
               </button>
@@ -474,19 +534,43 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* Overall Progress */}
-      <section className="rounded-[22px] border-2 border-[#cbe4d4] bg-white p-4 shadow-[0_3px_12px_rgba(27,122,69,0.08)]">
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <h3 className="text-sm font-extrabold text-[#17302b]">🌱 నా ప్రయాణం</h3>
-          <span className="text-xs font-extrabold text-[#1b7a45]">
-            {totalCompleted} / {totalSteps} ⭐ ({overallPct}%)
-          </span>
+      {/* Overall Progress (TB + WB separated) */}
+      <section className="rounded-[22px] border-2 border-[#cbe4d4] bg-white p-4 shadow-[0_3px_12px_rgba(27,122,69,0.08)] space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-sm font-extrabold text-[#17302b]">🌱 నా ప్రయాణం (TB & WB)</h3>
+          {streakDays > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#fff1d6] px-2.5 py-0.5 text-[11px] font-extrabold text-[#9a4b00]">
+              🔥 {streakDays} రోజుల స్ట్రీక్
+            </span>
+          )}
         </div>
-        <div className="h-3.5 w-full overflow-hidden rounded-full bg-[#e6f4ea]">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-[#1b7a45] to-[#43b672] transition-all duration-500"
-            style={{width: `${overallPct}%`}}
-          />
+        <div className="space-y-1">
+          <div className="flex justify-between text-[11px] font-extrabold text-[#145a32] tabular-nums">
+            <span>📘 పాఠ్యపుస్తకం (TB)</span>
+            <span>
+              {totalTbCompleted} / {totalTbSteps} ({tbPct}%)
+            </span>
+          </div>
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#e6f4ea]">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#0f5132] to-[#1b7a45] transition-all duration-500"
+              style={{width: `${tbPct}%`}}
+            />
+          </div>
+        </div>
+        <div className="space-y-1">
+          <div className="flex justify-between text-[11px] font-extrabold text-[#7a5200] tabular-nums">
+            <span>✍️ వర్క్‌బుక్ (WB)</span>
+            <span>
+              {totalCompleted} / {totalSteps} ⭐ ({wbPct}%)
+            </span>
+          </div>
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#fff4d6]">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#d99a0e] to-[#f4b400] transition-all duration-500"
+              style={{width: `${wbPct}%`}}
+            />
+          </div>
         </div>
       </section>
     </div>

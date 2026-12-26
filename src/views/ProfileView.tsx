@@ -21,7 +21,13 @@ import type {SelfCheckLevel, SubjectId} from '../types/curriculum';
 interface ProfileViewProps {
   totalDone: number;
   totalSteps: number;
-  subjectStats: Record<SubjectId, {done: number; total: number; lessons: number}>;
+  totalTbDone?: number;
+  totalTbSteps?: number;
+  streakDays?: number;
+  subjectStats: Record<
+    SubjectId,
+    {done: number; total: number; tbDone: number; tbTotal: number; lessons: number}
+  >;
   levels: Record<string, SelfCheckLevel>;
   onResetAll: () => void;
   onToast?: (msg: string) => void;
@@ -74,6 +80,9 @@ async function copyTextSafe(text: string): Promise<boolean> {
 export const ProfileView: React.FC<ProfileViewProps> = ({
   totalDone,
   totalSteps,
+  totalTbDone = 0,
+  totalTbSteps = 0,
+  streakDays = 0,
   subjectStats,
   levels,
   onResetAll,
@@ -452,33 +461,111 @@ export const ProfileView: React.FC<ProfileViewProps> = ({
         </section>
       )}
 
-      {/* Subject Breakdown */}
-      <section className="rounded-[24px] border-2 border-[#cbe4d4] bg-white p-4 space-y-3 shadow-sm">
-        <h3 className="text-sm font-extrabold text-[#17302b]">📊 సబ్జెక్టుల వారీగా ప్రగతి</h3>
+      {/* Daily Study Streak & Totals */}
+      <section className="grid grid-cols-3 gap-2.5 text-center">
+        <div className="rounded-2xl border-2 border-[#f6c478] bg-gradient-to-br from-[#fff7e6] to-[#ffe6b8] p-3 shadow-sm">
+          <div className="text-xl">🔥</div>
+          <div className="text-lg font-extrabold text-[#9a4b00] tabular-nums">{streakDays}</div>
+          <div className="text-[10px] font-extrabold text-[#7a3f00]">రోజుల స్ట్రీక్</div>
+        </div>
+        <div className="rounded-2xl border-2 border-[#b9dfc6] bg-[#eef8f1] p-3 shadow-sm">
+          <div className="text-xl">📘</div>
+          <div className="text-lg font-extrabold text-[#145a32] tabular-nums">
+            {totalTbSteps > 0 ? Math.round((totalTbDone / totalTbSteps) * 100) : 0}%
+          </div>
+          <div className="text-[10px] font-extrabold text-[#1b7a45]">TB {totalTbDone}/{totalTbSteps}</div>
+        </div>
+        <div className="rounded-2xl border-2 border-[#f2d479] bg-[#fff8dc] p-3 shadow-sm">
+          <div className="text-xl">✍️</div>
+          <div className="text-lg font-extrabold text-[#5c3e00] tabular-nums">{pct}%</div>
+          <div className="text-[10px] font-extrabold text-[#7a5200]">WB {totalDone}/{totalSteps}</div>
+        </div>
+      </section>
+
+      {/* Subject Breakdown (TB + WB separated) */}
+      <section className="rounded-[24px] border-2 border-[#cbe4d4] bg-white p-4 space-y-3.5 shadow-sm">
+        <h3 className="text-sm font-extrabold text-[#17302b]">📊 సబ్జెక్టుల వారీగా ప్రగతి (TB & WB)</h3>
         {(
           [
-            {id: 'telugu', label: '📖 తెలుగు (Class 4)', color: 'bg-[#1b7a45]'},
-            {id: 'english', label: '🔤 English (Class 4)', color: 'bg-[#2466a8]'},
-            {id: 'maths', label: '🔢 Maths (గణితం)', color: 'bg-[#d43f73]'},
-            {id: 'evs', label: '🌿 EVS (పరిసరాల విజ్ఞానం)', color: 'bg-[#0f766e]'},
+            {id: 'telugu', label: '📖 తెలుగు (Class 4)', wbColor: 'bg-[#c97a16]', tbColor: 'bg-[#8f5106]'},
+            {id: 'english', label: '🔤 English (Class 4)', wbColor: 'bg-[#2466a8]', tbColor: 'bg-[#163f6d]'},
+            {id: 'maths', label: '🔢 Maths (గణితం)', wbColor: 'bg-[#d43f73]', tbColor: 'bg-[#8e1a44]'},
+            {id: 'evs', label: '🌿 EVS (పరిసరాల విజ్ఞానం)', wbColor: 'bg-[#0f766e]', tbColor: 'bg-[#0b4f4a]'},
           ] as const
         ).map((s) => {
           const st = subjectStats[s.id];
-          const p = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+          const wbP = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+          const tbP = st.tbTotal > 0 ? Math.round((st.tbDone / st.tbTotal) * 100) : 0;
           return (
-            <div key={s.id} className="space-y-1">
+            <div key={s.id} className="space-y-1.5 rounded-2xl border border-[#e3efe7] bg-[#fafdfc] p-2.5">
               <div className="flex justify-between text-xs font-extrabold text-[#17302b]">
                 <span>{s.label}</span>
-                <span>
-                  {st.done}/{st.total} ⭐ ({p}%)
+                <span className="text-[11px] text-[#4a6658] tabular-nums">{st.lessons} పాఠాలు</span>
+              </div>
+              <div className="flex items-center gap-2 text-[11px] font-bold text-[#145a32] tabular-nums">
+                <span className="w-7 shrink-0">TB</span>
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#e6f0ea]">
+                  <div className={`h-full rounded-full ${s.tbColor} transition-all`} style={{width: `${tbP}%`}} />
+                </div>
+                <span className="w-20 shrink-0 text-right">
+                  {st.tbDone}/{st.tbTotal} ({tbP}%)
                 </span>
               </div>
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#eaf3ed]">
-                <div className={`h-full rounded-full ${s.color} transition-all`} style={{width: `${p}%`}} />
+              <div className="flex items-center gap-2 text-[11px] font-bold text-[#4a6658] tabular-nums">
+                <span className="w-7 shrink-0">WB</span>
+                <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#eaf3ed]">
+                  <div className={`h-full rounded-full ${s.wbColor} transition-all`} style={{width: `${wbP}%`}} />
+                </div>
+                <span className="w-20 shrink-0 text-right">
+                  {st.done}/{st.total} ({wbP}%)
+                </span>
               </div>
             </div>
           );
         })}
+      </section>
+
+      {/* Subject Completion Badges */}
+      <section className="rounded-[24px] border-2 border-[#f2d479] bg-gradient-to-br from-[#fffdf4] to-[#fff5d6] p-4 shadow-sm">
+        <h3 className="text-sm font-extrabold text-[#6b4700] mb-3">
+          🏅 సబ్జెక్ట్ బ్యాడ్జ్‌లు (Completion Badges)
+        </h3>
+        <div className="grid grid-cols-2 gap-2.5">
+          {(
+            [
+              {id: 'telugu', label: 'తెలుగు', emoji: '📖'},
+              {id: 'english', label: 'English', emoji: '🔤'},
+              {id: 'maths', label: 'Maths', emoji: '🔢'},
+              {id: 'evs', label: 'EVS', emoji: '🌿'},
+            ] as const
+          ).map((s) => {
+            const st = subjectStats[s.id];
+            const combinedTotal = st.total + st.tbTotal;
+            const combinedDone = st.done + st.tbDone;
+            const cp = combinedTotal > 0 ? Math.round((combinedDone / combinedTotal) * 100) : 0;
+            const tier =
+              cp >= 100
+                ? {badge: '🥇 గోల్డ్', cls: 'border-[#e0aa16] bg-[#fff3c4] text-[#5c3e00]'}
+                : cp >= 60
+                ? {badge: '🥈 సిల్వర్', cls: 'border-[#9aa5b1] bg-[#f1f5f9] text-[#334155]'}
+                : cp >= 25
+                ? {badge: '🥉 బ్రాంజ్', cls: 'border-[#c07a44] bg-[#fff0e5] text-[#6e3b17]'}
+                : {badge: '🔒 25% వద్ద', cls: 'border-[#e3efe7] bg-white text-[#647d70]'};
+            return (
+              <div
+                key={s.id}
+                className={`rounded-2xl border-2 p-3 text-center transition ${tier.cls}`}
+              >
+                <div className="text-xl">{s.emoji}</div>
+                <div className="text-xs font-extrabold mt-0.5">{s.label}</div>
+                <div className="text-[11px] font-extrabold mt-1">{tier.badge}</div>
+                <div className="text-[10px] font-bold opacity-80 tabular-nums mt-0.5">
+                  {cp}% పూర్తి
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </section>
 
       {/* AP SCERT Self-Check Badges */}

@@ -9,6 +9,7 @@ import {
   ShopGame,
   TenFrameGallery,
 } from '../components/games/MathsInteractive';
+import {ClockPracticeGame} from '../components/games/ClockPracticeGame';
 import {MatchingGame} from '../components/games/MatchingGame';
 import {MazeGame} from '../components/games/MazeGame';
 import {QuizActivity} from '../components/games/QuizActivity';
@@ -381,6 +382,18 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             items={b.items}
             lang={lesson.lang}
             onComplete={completeCurrent}
+          />
+        );
+
+      case 'clock-practice':
+        return (
+          <ClockPracticeGame
+            title={b.title}
+            instruction={b.instruction}
+            tasks={b.tasks}
+            lang={lesson.lang}
+            onComplete={completeCurrent}
+            onToast={onToast}
           />
         );
 

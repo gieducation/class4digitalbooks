@@ -62,7 +62,7 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,woff,woff2,webp,png,jpg,jpeg,svg,ico,mp3,m4a,ogg,wav}'],
-          globIgnores: ['**/*.pdf', 'dev-dist/**'],
+          globIgnores: ['**/*.pdf', 'assets/aistudio/**/*.pdf', 'dev-dist/**'],
           cleanupOutdatedCaches: true,
           navigateFallbackDenylist: [/^\/api\//, /\.pdf$/],
           maximumFileSizeToCacheInBytes: 25 * 1024 * 1024,
@@ -146,6 +146,14 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          const distAistudio = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(distAistudio)) {
+            for (const entry of fs.readdirSync(distAistudio)) {
+              if (entry.toLowerCase().endsWith('.pdf')) {
+                fs.rmSync(path.join(distAistudio, entry), {force: true});
+              }
+            }
           }
         },
       },

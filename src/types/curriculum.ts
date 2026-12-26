@@ -203,6 +203,12 @@ export type ActivityBlock =
       title: string;
       instruction: string;
       items: PatternQuestion[];
+    }
+  | {
+      type: 'clock-practice';
+      title: string;
+      instruction: string;
+      tasks: {id: string; hour: number; minute: number; second: number; prompt?: string}[];
     };
 
 export interface LessonStep {

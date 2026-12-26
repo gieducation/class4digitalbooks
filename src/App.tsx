@@ -1,4 +1,4 @@
-import {Volume2, VolumeX} from 'lucide-react';
+import {Search, Volume2, VolumeX} from 'lucide-react';
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {SuriSubbuGuide} from './features/guide/SuriSubbuGuide';
 import {DesaGeethaluView} from './features/desageethalu/DesaGeethaluView';
@@ -23,6 +23,28 @@ import {UnitPlayerView} from './views/UnitPlayerView';
 
 const STARS_KEY = 'dmb_class4_v1_stars';
 const LEVELS_KEY = 'dmb_class4_v1_levels';
+const LAST_LESSON_KEY = 'dmb_class4_v1_last';
+const STREAK_KEY = 'dmb_class4_v1_streak';
+
+interface LastLessonState {
+  lessonId: string;
+  mode: 'tb' | 'wb';
+  updatedAt: number;
+}
+
+interface StreakState {
+  count: number;
+  lastDate: string;
+}
+
+function getLocalDateKey(offsetDays = 0): string {
+  const d = new Date();
+  d.setDate(d.getDate() + offsetDays);
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
 
 type TabId = 'home' | 'telugu' | 'english' | 'maths' | 'evs' | 'desageethalu' | 'profile';
 type OverlayView =
@@ -46,12 +68,19 @@ export default function App() {
   const [guideVisible, setGuideVisible] = useState(true);
   const [tab, setTab] = useState<TabId>('home');
   const [booksOpen, setBooksOpen] = useState(false);
+  const [bookQuery, setBookQuery] = useState('');
   const [overlay, setOverlay] = useState<OverlayView>({kind: 'none'});
   const [completedMap, setCompletedMap] = useState<Record<string, boolean>>(() =>
     loadJson<Record<string, boolean>>(STARS_KEY, {}),
   );
   const [levels, setLevels] = useState<Record<string, SelfCheckLevel>>(() =>
     loadJson<Record<string, SelfCheckLevel>>(LEVELS_KEY, {}),
+  );
+  const [lastLesson, setLastLesson] = useState<LastLessonState | null>(() =>
+    loadJson<LastLessonState | null>(LAST_LESSON_KEY, null),
+  );
+  const [streak, setStreak] = useState<StreakState>(() =>
+    loadJson<StreakState>(STREAK_KEY, {count: 0, lastDate: ''}),
   );
   const [toast, setToast] = useState<string | null>(null);
 
@@ -75,6 +104,26 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [levels]);
+
+  useEffect(() => {
+    try {
+      if (lastLesson) {
+        localStorage.setItem(LAST_LESSON_KEY, JSON.stringify(lastLesson));
+      } else {
+        localStorage.removeItem(LAST_LESSON_KEY);
+      }
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [lastLesson]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STREAK_KEY, JSON.stringify(streak));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [streak]);
 
   // Always silence active speech when navigating between tabs, overlays, or lessons.
   useEffect(() => {
@@ -126,6 +175,24 @@ export default function App() {
     [],
   );
 
+  const allLessons = useMemo(
+    () => [...TELUGU_LESSONS, ...ENGLISH_LESSONS, ...MATHS_LESSONS, ...EVS_LESSONS],
+    [],
+  );
+
+  const filteredBooksLessons = useMemo(() => {
+    const q = bookQuery.trim().toLowerCase();
+    if (!q) return [];
+    return allLessons.filter(
+      (l) =>
+        l.title.toLowerCase().includes(q) ||
+        l.number.toLowerCase().includes(q) ||
+        l.subtitle.toLowerCase().includes(q) ||
+        l.subject.toLowerCase().includes(q) ||
+        l.month.toLowerCase().includes(q),
+    );
+  }, [allLessons, bookQuery]);
+
   const subjectStats = useMemo(() => {
     const calc = (lessons: UnitLesson[]) => {
       const total = lessons.reduce((sum, l) => sum + l.steps.length, 0);
@@ -133,7 +200,21 @@ export default function App() {
         (sum, l) => sum + l.steps.filter((s) => completedMap[`${l.id}:${s.id}`]).length,
         0,
       );
-      return {done, total, lessons: lessons.length};
+      const tbTotal = lessons.reduce((sum, l) => {
+        const tb = getTextbookLesson(l.id);
+        return sum + (tb ? tb.steps.filter((s) => s.card.type !== 'continued').length : 0);
+      }, 0);
+      const tbDone = lessons.reduce((sum, l) => {
+        const tb = getTextbookLesson(l.id);
+        if (!tb) return sum;
+        return (
+          sum +
+          tb.steps.filter(
+            (s) => s.card.type !== 'continued' && completedMap[`tb:${l.id}:${s.id}`],
+          ).length
+        );
+      }, 0);
+      return {done, total, tbDone, tbTotal, lessons: lessons.length};
     };
     return {
       telugu: calc(TELUGU_LESSONS),
@@ -153,9 +234,40 @@ export default function App() {
     subjectStats.english.total +
     subjectStats.maths.total +
     subjectStats.evs.total;
+  const totalTbDone =
+    subjectStats.telugu.tbDone +
+    subjectStats.english.tbDone +
+    subjectStats.maths.tbDone +
+    subjectStats.evs.tbDone;
+  const totalTbSteps =
+    subjectStats.telugu.tbTotal +
+    subjectStats.english.tbTotal +
+    subjectStats.maths.tbTotal +
+    subjectStats.evs.tbTotal;
+
+  const activeStreakCount = useMemo(() => {
+    const today = getLocalDateKey(0);
+    const yesterday = getLocalDateKey(-1);
+    if (streak.lastDate === today || streak.lastDate === yesterday) return streak.count;
+    return 0;
+  }, [streak]);
+
+  const lastLessonInfo = useMemo(() => {
+    if (!lastLesson) return null;
+    const lesson = allLessons.find((l) => l.id === lastLesson.lessonId);
+    if (!lesson) return null;
+    return {lesson, mode: lastLesson.mode};
+  }, [allLessons, lastLesson]);
 
   const handleMarkStepDone = useCallback((stepKey: string) => {
     setCompletedMap((prev) => (prev[stepKey] ? prev : {...prev, [stepKey]: true}));
+    const today = getLocalDateKey(0);
+    const yesterday = getLocalDateKey(-1);
+    setStreak((prev) => {
+      if (prev.lastDate === today) return prev;
+      if (prev.lastDate === yesterday) return {count: prev.count + 1, lastDate: today};
+      return {count: 1, lastDate: today};
+    });
   }, []);
 
   const handleSetLevel = useCallback(
@@ -170,12 +282,15 @@ export default function App() {
   const handleResetAll = useCallback(() => {
     setCompletedMap({});
     setLevels({});
+    setLastLesson(null);
+    setStreak({count: 0, lastDate: ''});
     playChime('tap');
     showToast('ప్రగతి మళ్ళీ మొదటి నుండి ప్రారంభమైంది.');
   }, [showToast]);
 
   const navigateTab = (next: TabId) => {
     setBooksOpen(false);
+    setBookQuery('');
     setTab(next);
     setOverlay({kind: 'none'});
     window.scrollTo({top: 0, behavior: 'smooth'});
@@ -184,6 +299,7 @@ export default function App() {
 
   const openSubject = (subject: SubjectId) => {
     setBooksOpen(false);
+    setBookQuery('');
     setTab(subject);
     setOverlay({kind: 'none'});
     window.scrollTo({top: 0, behavior: 'smooth'});
@@ -191,16 +307,21 @@ export default function App() {
   };
 
   const openLesson = (lesson: UnitLesson, mode: 'tb' | 'wb' = 'wb') => {
+    setBooksOpen(false);
+    setBookQuery('');
+    setLastLesson({lessonId: lesson.id, mode, updatedAt: Date.now()});
     setOverlay({kind: 'lesson', lesson, mode});
     window.scrollTo({top: 0, behavior: 'smooth'});
     playChime('tap');
   };
 
   const openLessonById = (lessonId: string, mode: 'tb' | 'wb' = 'wb') => {
-    const allLessons = [...TELUGU_LESSONS, ...ENGLISH_LESSONS, ...MATHS_LESSONS, ...EVS_LESSONS];
     const target = allLessons.find((l) => l.id === lessonId);
     if (!target) return;
+    setBooksOpen(false);
+    setBookQuery('');
     setTab(target.subject);
+    setLastLesson({lessonId: target.id, mode, updatedAt: Date.now()});
     setOverlay({kind: 'lesson', lesson: target, mode});
     window.scrollTo({top: 0, behavior: 'smooth'});
     playChime('tap');
@@ -310,6 +431,9 @@ export default function App() {
         <ProfileView
           totalDone={totalDone}
           totalSteps={totalSteps}
+          totalTbDone={totalTbDone}
+          totalTbSteps={totalTbSteps}
+          streakDays={activeStreakCount}
           subjectStats={subjectStats}
           levels={levels}
           onResetAll={handleResetAll}
@@ -322,9 +446,14 @@ export default function App() {
       <HomeView
         totalCompleted={totalDone}
         totalSteps={totalSteps}
+        totalTbCompleted={totalTbDone}
+        totalTbSteps={totalTbSteps}
         totalMisconceptions={allMisconceptions.length}
+        streakDays={activeStreakCount}
+        lastLesson={lastLessonInfo}
         subjectStats={subjectStats}
         onOpenSubject={openSubject}
+        onResumeLesson={(lessonId, mode) => openLessonById(lessonId, mode)}
         onOpenFrontMatter={() => setOverlay({kind: 'front-matter', sectionId: 'cover'})}
         onOpenMisconceptions={() => setOverlay({kind: 'misconceptions', filter: 'all'})}
       />
@@ -426,16 +555,22 @@ export default function App() {
       {booksOpen && (
         <div
           className="fixed inset-0 z-40 flex items-end justify-center bg-black/35 sm:items-center"
-          onClick={() => setBooksOpen(false)}
+          onClick={() => {
+            setBooksOpen(false);
+            setBookQuery('');
+          }}
           onKeyDown={(e) => {
-            if (e.key === 'Escape') setBooksOpen(false);
+            if (e.key === 'Escape') {
+              setBooksOpen(false);
+              setBookQuery('');
+            }
           }}
         >
           <section
             role="dialog"
             aria-modal="true"
             aria-label="Class 4 Text Books"
-            className="w-full max-w-[390px] rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-3xl"
+            className="w-full max-w-[420px] max-h-[85vh] overflow-y-auto rounded-t-3xl bg-white p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-xl sm:rounded-3xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-1 flex items-center justify-between">
@@ -443,40 +578,122 @@ export default function App() {
               <button
                 type="button"
                 aria-label="Close"
-                autoFocus
-                onClick={() => setBooksOpen(false)}
+                onClick={() => {
+                  setBooksOpen(false);
+                  setBookQuery('');
+                }}
                 className="rounded-full px-3 py-1 text-xl text-[#526c5f] cursor-pointer"
               >
                 ×
               </button>
             </div>
-            <p className="mb-3 text-sm text-[#526c5f]">మీ పాఠ్యపుస్తకం & వర్క్‌బుక్ ఎంచుకోండి</p>
-            <div className="grid gap-2">
-              {(
-                [
-                  {id: 'telugu', label: 'తెలుగు (TB & WB)', emoji: '📖', bg: '#fff2dc'},
-                  {id: 'english', label: 'English (TB & WB)', emoji: '🔤', bg: '#e7f0ff'},
-                  {id: 'maths', label: 'Maths · గణితం (TB & WB)', emoji: '🔢', bg: '#fdebf1'},
-                  {id: 'evs', label: 'EVS · పరిసరాల విజ్ఞానం (TB & WB)', emoji: '🌿', bg: '#e6f7f5'},
-                ] as const
-              ).map((subject) => (
-                <button
-                  key={subject.id}
-                  type="button"
-                  onClick={() => openSubject(subject.id)}
-                  className="flex min-h-[48px] items-center gap-3 rounded-xl border border-[#d4e8db] p-3 text-left font-bold hover:bg-[#f6fbf7] transition cursor-pointer"
-                >
-                  <span
-                    className="rounded-lg p-2 text-xl leading-none"
-                    style={{backgroundColor: subject.bg}}
-                  >
-                    {subject.emoji}
-                  </span>
-                  <span className="text-sm text-[#17302b]">{subject.label}</span>
-                  <span className="ml-auto text-[#526c5f]">›</span>
-                </button>
-              ))}
+            <p className="mb-3 text-sm text-[#526c5f]">పాఠాన్ని వెతకండి లేదా సబ్జెక్టును ఎంచుకోండి</p>
+
+            {/* Quick chapter search */}
+            <div className="relative mb-3">
+              <Search
+                size={16}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#526c5f]"
+              />
+              <input
+                type="search"
+                autoFocus
+                value={bookQuery}
+                onChange={(e) => setBookQuery(e.target.value)}
+                placeholder="పాఠం వెతకండి (ఉదా: Clock, పోతన, EVS, Unit 8)..."
+                aria-label="పాఠం వెతకండి"
+                className="w-full rounded-xl border border-[#cde3d5] bg-[#f6fbf7] py-2.5 pl-9 pr-3 text-sm font-semibold text-[#17302b] placeholder:text-[#789285] focus:border-[#1b7a45] focus:bg-white focus:outline-none"
+              />
             </div>
+
+            {bookQuery.trim() ? (
+              <div className="space-y-2">
+                {filteredBooksLessons.length === 0 ? (
+                  <p className="rounded-xl border border-dashed border-[#cde3d5] bg-[#f8fcfa] p-4 text-center text-xs font-bold text-[#526c5f]">
+                    “{bookQuery}” కోసం పాఠాలు కనిపించలేదు.
+                  </p>
+                ) : (
+                  filteredBooksLessons.map((lesson) => {
+                    const subjEmoji =
+                      lesson.subject === 'telugu'
+                        ? '📖'
+                        : lesson.subject === 'english'
+                        ? '🔤'
+                        : lesson.subject === 'maths'
+                        ? '🔢'
+                        : '🌿';
+                    return (
+                      <div
+                        key={lesson.id}
+                        className="flex items-center gap-2 rounded-xl border border-[#d4e8db] bg-white p-2.5 shadow-[0_1px_4px_rgba(23,48,43,0.04)]"
+                      >
+                        <span className="text-lg shrink-0">{subjEmoji}</span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[10px] font-extrabold uppercase text-[#4a6658]">
+                            {lesson.subject} · {lesson.number}
+                          </p>
+                          <p className="truncate text-xs font-extrabold text-[#17302b]">
+                            {lesson.title}
+                          </p>
+                        </div>
+                        <div className="flex shrink-0 gap-1">
+                          <button
+                            type="button"
+                            onClick={() => openLessonById(lesson.id, 'tb')}
+                            className="rounded-lg bg-[#e6f4ea] px-2.5 py-1.5 text-[11px] font-extrabold text-[#1b7a45] hover:bg-[#d1ebd9] cursor-pointer"
+                          >
+                            TB
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => openLessonById(lesson.id, 'wb')}
+                            className="rounded-lg bg-[#fff3cc] px-2.5 py-1.5 text-[11px] font-extrabold text-[#6b4700] hover:bg-[#ffe59e] cursor-pointer"
+                          >
+                            WB
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            ) : (
+              <div className="grid gap-2">
+                {(
+                  [
+                    {id: 'telugu', label: 'తెలుగు (TB & WB)', emoji: '📖', bg: '#fff2dc'},
+                    {id: 'english', label: 'English (TB & WB)', emoji: '🔤', bg: '#e7f0ff'},
+                    {id: 'maths', label: 'Maths · గణితం (TB & WB)', emoji: '🔢', bg: '#fdebf1'},
+                    {id: 'evs', label: 'EVS · పరిసరాల విజ్ఞానం (TB & WB)', emoji: '🌿', bg: '#e6f7f5'},
+                  ] as const
+                ).map((subject) => {
+                  const st = subjectStats[subject.id];
+                  return (
+                    <button
+                      key={subject.id}
+                      type="button"
+                      onClick={() => openSubject(subject.id)}
+                      className="flex min-h-[52px] items-center gap-3 rounded-xl border border-[#d4e8db] p-3 text-left font-bold hover:bg-[#f6fbf7] transition cursor-pointer"
+                    >
+                      <span
+                        className="rounded-lg p-2 text-xl leading-none"
+                        style={{backgroundColor: subject.bg}}
+                      >
+                        {subject.emoji}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <span className="block text-sm text-[#17302b]">{subject.label}</span>
+                        <span className="block text-[10px] font-bold text-[#526c5f] tabular-nums">
+                          {st.lessons} పాఠాలు · TB {st.tbDone}/{st.tbTotal} · WB {st.done}/{st.total}
+                        </span>
+                      </div>
+                      <span className="ml-auto text-[#526c5f]">›</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </section>
         </div>
       )}

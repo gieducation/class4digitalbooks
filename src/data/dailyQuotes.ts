@@ -3,7 +3,7 @@ export interface DailyQuote {
   meaning: string;
 }
 
-/** 30 Telugu సూక్తులు (Suri's side) tailored for Class 1 learners */
+/** 30 Telugu సూక్తులు (Suri's side) tailored for Class 4 learners */
 export const DAILY_SUKTHULU: readonly DailyQuote[] = [
   {
     quote: 'విద్యయే నిజమైన ధనం.',
@@ -127,7 +127,7 @@ export const DAILY_SUKTHULU: readonly DailyQuote[] = [
   },
 ];
 
-/** 30 Telugu మంచి మాటలు (Subbu's side) tailored for Class 1 learners */
+/** 30 Telugu మంచి మాటలు (Subbu's side) tailored for Class 4 learners */
 export const DAILY_MANCHI_MAATALU: readonly DailyQuote[] = [
   {
     quote: 'రోజూ ఉదయాన్నే త్వరగా నిద్రలేవాలి.',

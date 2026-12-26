@@ -23,8 +23,8 @@ export const evsC4L11Tb: TextbookLesson = {
       emoji: '🧭',
       card: {
         type: 'rhyme',
-        title: 'Identify Directions Around You (Pages 276–277)',
-        focusLetters: ['North (Top)', 'South (Bottom)', 'East (Right)', 'West (Left)'],
+        title: 'Identify Directions Around You (దిక్కులను గుర్తించండి — pp. 276–277)',
+        focusLetters: ['North (ఉత్తరం)', 'South (దక్షిణం)', 'East (తూర్పు)', 'West (పడమర)'],
         outcomes: [
           'Observe the girl standing in the centre facing North:',
           '1. Mango tree — North (in front / top of the map)',
@@ -33,8 +33,8 @@ export const evsC4L11Tb: TextbookLesson = {
           '4. School — West (left side)',
         ],
         lines: [
-          'When many families live together in one place, it is called a village.',
-          'Hima lives in Donubai village and learns how her village is part of our big country!',
+          'Always remember: The Sun rises in the East (తూర్పు) and sets in the West (పడమర).',
+          'On every map, TOP = North · BOTTOM = South · RIGHT = East · LEFT = West.',
         ],
         image: '/images/textbook/evs/l11/l11_directions.jpg',
         imageCaption: 'Girl facing North surrounded by Mango tree, Well, Bus-stop & School (Page 276)',
@@ -47,7 +47,7 @@ export const evsC4L11Tb: TextbookLesson = {
       card: {
         type: 'rhyme',
         title: 'Donubai Village, Seethampeta Mandal & Parvathipuram Manyam (Pages 278–283)',
-        focusLetters: ['Village', 'Mandal', 'District'],
+        focusLetters: ['Village (గ్రామం)', 'Mandal (మండలం)', 'District (జిల్లా)'],
         outcomes: [
           'Donubai Village boundaries (p.278): North — Muthyalu Village · West — Malli Village · South — Sumbhum Village · East — Pineapple Gardens.',
           'Seethampeta Mandal boundaries (p.280): East — Kothuru · West — Palakonda · North — Bhamini · South — Burja.',
@@ -62,19 +62,34 @@ export const evsC4L11Tb: TextbookLesson = {
       },
     },
     {
+      id: 'ap-history',
+      label: 'AP Story & Borders',
+      emoji: '🏛️',
+      card: {
+        type: 'domain-map',
+        title: 'Andhra Pradesh — Evolution & Boundaries (ఆంధ్రప్రదేశ్ చరిత్ర & సరిహద్దులు — pp. 284–285)',
+        rows: [
+          {domain: 'Before 2014', activity: 'Andhra Pradesh & Telangana were one state with 23 districts and Hyderabad as capital.'},
+          {domain: '2014 Separation', activity: 'Telangana became a separate state; Andhra Pradesh had 13 districts.'},
+          {domain: 'Today (28 Districts)', activity: 'For easy administration, districts were reorganized into 28 districts. Capital: Amaravati (అమరావతి).'},
+          {domain: 'Boundaries of AP', activity: 'East: Bay of Bengal (బంగాళాఖాతం) · West: Karnataka & Telangana · North: Odisha & Chhattisgarh · South: Tamil Nadu.'},
+          {domain: 'Area Rank', activity: 'Andhra Pradesh is the 7th largest state in India by area.'},
+        ],
+      },
+    },
+    {
       id: 'ap-districts',
       label: 'AP (28 Districts)',
       emoji: '📍',
       card: {
         type: 'rhyme',
-        title: 'Andhra Pradesh — Capital: Amaravati (Pages 284–286)',
-        focusLetters: ['28 Districts', '7th in Area'],
+        title: 'Andhra Pradesh — All 28 Districts & Headquarters (Pages 284–286)',
+        focusLetters: ['28 Districts', 'Capital: Amaravati'],
         outcomes: [
-          'Boundaries of AP: East — Bay of Bengal · West — Karnataka & Telangana · North — Odisha & Chhattisgarh · South — Tamil Nadu.',
-          'Srikakulam (Srikakulam) · Parvathipuram Manyam (Parvathipuram) · Vizianagaram (Vizianagaram) · Visakhapatnam (Visakhapatnam) · Anakapalli (Anakapalli)',
+          'North & Coastal: Srikakulam (Srikakulam) · Parvathipuram Manyam (Parvathipuram) · Vizianagaram (Vizianagaram) · Visakhapatnam (Visakhapatnam) · Anakapalli (Anakapalli)',
           'Alluri Sita Rama Raju (Paderu) · Dr. B.R. Ambedkar Konaseema (Amalapuram) · East Godavari (Rajahmundry) · West Godavari (Bhimavaram) · Eluru (Eluru) · Kakinada (Kakinada)',
-          'Krishna (Machilipatnam) · N.T.R (Vijayawada) · Guntur (Guntur) · Palnadu (Narasaraopeta) · Bapatla (Bapatla) · Prakasam (Ongole) · Markapuram (Markapuram) · Polavaram (Rampachodavaram)',
-          'S.P.S.R. Nellore (Nellore) · Tirupati (Tirupati) · Chittoor (Chittoor) · Annamayya (Madanapalli) · YSR-Kadapa (Kadapa) · Sri Satya Sai (Puttaparthi) · Anantapuram (Anantapuram) · Kurnool (Kurnool) · Nandyala (Nandyala)',
+          'Central: Krishna (Machilipatnam) · N.T.R (Vijayawada) · Guntur (Guntur) · Palnadu (Narasaraopeta) · Bapatla (Bapatla) · Prakasam (Ongole) · Markapuram (Markapuram) · Polavaram (Rampachodavaram)',
+          'South & Rayalaseema: S.P.S.R. Nellore (Nellore) · Tirupati (Tirupati) · Chittoor (Chittoor) · Annamayya (Madanapalli) · YSR-Kadapa (Kadapa) · Sri Satya Sai (Puttaparthi) · Anantapuram (Anantapuram) · Kurnool (Kurnool) · Nandyala (Nandyala)',
         ],
         lines: [
           'Textbook Note (p.284): “The official map of Andhra Pradesh with 28 districts will be released soon.”',
@@ -89,19 +104,50 @@ export const evsC4L11Tb: TextbookLesson = {
       emoji: '🇮🇳',
       card: {
         type: 'rhyme',
-        title: 'Our Country — India (Pages 286–289)',
-        focusLetters: ['28 States', '8 Union Territories', 'New Delhi'],
+        title: 'Our Country — India (భారతదేశం — pp. 286–289)',
+        focusLetters: ['28 States', '8 UTs', 'New Delhi'],
         outcomes: [
-          'India is part of Asia. It is 7th largest in area and 1st in population in the world!',
+          'India is part of Asia (ఆసియా ఖండం). It is 7th largest in area and 1st in population in the world!',
           'Boundaries: North — Himalayan Mountains · South — Indian Ocean · East — Bay of Bengal · West — Arabian Sea.',
           '28 States: AP (Amaravati), Arunachal Pradesh (Itanagar), Assam (Dispur), Bihar (Patna), Chhattisgarh (Raipur), Goa (Panaji), Gujarat (Gandhinagar), Haryana (Chandigarh), Himachal Pradesh (Shimla), Jharkhand (Ranchi), Karnataka (Bengaluru), Keralam (Thiruvananthapuram), Madhya Pradesh (Bhopal), Maharashtra (Mumbai), Manipur (Imphal), Meghalaya (Shillong), Mizoram (Aizawl), Nagaland (Kohima), Odisha (Bhubaneswar), Punjab (Chandigarh), Rajasthan (Jaipur), Sikkim (Gangtok), Tamil Nadu (Chennai), Telangana (Hyderabad), Tripura (Agartala), Uttar Pradesh (Lucknow), Uttarakhand (Dehradun), West Bengal (Kolkata).',
           '8 Union Territories: Andaman & Nicobar (Sri Vijaya Puram / Port Blair) · Chandigarh (Chandigarh) · Dadra & Nagar Haveli and Daman & Diu (Daman) · Delhi (New Delhi) · Jammu & Kashmir (Srinagar / Jammu) · Ladakh (Leh & Kargil) · Lakshadweep (Kavaratti) · Puducherry (Puducherry).',
         ],
         lines: [
-          'Do You Know (p.290): Google Maps works using images taken by satellites from space!',
+          'Do You Know (p.290): Google Maps works using images taken by satellites from space (ఉపగ్రహ చిత్రాలు)!',
         ],
         image: '/images/textbook/evs/l11/l11_india_map.jpg',
         imageCaption: 'Political Map of India with States & Capitals (Page 286)',
+      },
+    },
+    {
+      id: 'neighbours-ladder',
+      label: 'Size Ladder',
+      emoji: '🪜',
+      card: {
+        type: 'domain-map',
+        title: 'From Smallest to Largest (చిన్న నుండి పెద్ద వరుసక్రమం)',
+        rows: [
+          {domain: '1. Village (గ్రామం)', activity: 'Many families living together in one place (e.g., Donubai).'},
+          {domain: '2. Mandal (మండలం)', activity: 'A group of villages (e.g., Seethampeta, Tuni, Kotananduru).'},
+          {domain: '3. District (జిల్లా)', activity: 'A group of mandals (e.g., Kakinada, Parvathipuram Manyam).'},
+          {domain: '4. State (రాష్ట్రం)', activity: 'A group of districts (e.g., Andhra Pradesh — 28 districts).'},
+          {domain: '5. Country (దేశం)', activity: 'A group of states & UTs (India — 28 States + 8 UTs).'},
+        ],
+      },
+    },
+    {
+      id: 'bilingual-vocab',
+      label: 'Key Words',
+      emoji: '📝',
+      card: {
+        type: 'domain-map',
+        title: 'Bilingual Key Words (కీలక పదాలు — EN ↔ తెలుగు)',
+        rows: [
+          {domain: 'Direction · Boundary · Map', activity: 'దిక్కు / దిశ · సరిహద్దు · పటం'},
+          {domain: 'Headquarters · Signboard', activity: 'కేంద్ర స్థానం · దిశా సూచిక బోర్డు'},
+          {domain: 'State · Capital · Union Territory', activity: 'రాష్ట్రం · రాజధాని · కేంద్రపాలిత ప్రాంతం'},
+          {domain: 'Continent · Ocean · Satellite', activity: 'ఖండం · మహాసముద్రం · ఉపగ్రహం'},
+        ],
       },
     },
     {

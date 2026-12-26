@@ -112,6 +112,31 @@ export const unit08: UnitLesson = {
       },
     },
     {
+      id: 'ws8-sort',
+      label: 'Sort Adverbs',
+      emoji: '🗂️',
+      block: {
+        type: 'sort',
+        title: 'Sort: Adverbs of Manner (How?) vs Place (Where?)',
+        instruction: 'Sort each adverb into the right column based on what it tells us.',
+        buckets: [
+          {id: 'manner', label: 'Manner (How?)', color: '#2466a8'},
+          {id: 'place', label: 'Place (Where?)', color: '#1b7a45'},
+        ],
+        items: [
+          {id: 'u8s1', label: 'gently', bucketId: 'manner'},
+          {id: 'u8s2', label: 'silently', bucketId: 'manner'},
+          {id: 'u8s3', label: 'carefully', bucketId: 'manner'},
+          {id: 'u8s4', label: 'happily', bucketId: 'manner'},
+          {id: 'u8s5', label: 'outside', bucketId: 'place'},
+          {id: 'u8s6', label: 'upstairs', bucketId: 'place'},
+          {id: 'u8s7', label: 'downstairs', bucketId: 'place'},
+          {id: 'u8s8', label: 'inside', bucketId: 'place'},
+          {id: 'u8s9', label: 'everywhere', bucketId: 'place'},
+        ],
+      },
+    },
+    {
       id: 'ws8-6',
       label: 'WS 8.6',
       emoji: '✉️',

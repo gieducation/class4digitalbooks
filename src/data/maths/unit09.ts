@@ -299,6 +299,26 @@ export const unit09: UnitLesson = {
       },
     },
     {
+      id: 'ma-u09-clocks',
+      label: 'Clock Reader (WS 10)',
+      emoji: '🕒',
+      block: {
+        type: 'clock-practice',
+        title: 'Interactive Clock Reader — WB WS 10 (p. 63)',
+        instruction: 'Read the Hour (green), Minute (blue), and Second (red) hands on all 8 clocks!',
+        tasks: [
+          {id: 'c1', hour: 3, minute: 25, second: 55},
+          {id: 'c2', hour: 12, minute: 45, second: 15},
+          {id: 'c3', hour: 2, minute: 35, second: 10},
+          {id: 'c4', hour: 1, minute: 55, second: 5},
+          {id: 'c5', hour: 5, minute: 15, second: 20},
+          {id: 'c6', hour: 4, minute: 5, second: 30},
+          {id: 'c7', hour: 10, minute: 10, second: 40},
+          {id: 'c8', hour: 11, minute: 20, second: 35},
+        ],
+      },
+    },
+    {
       id: 'ma-u09-wb4',
       label: 'WB WS 12 (SBI Slip)',
       emoji: '🏦',

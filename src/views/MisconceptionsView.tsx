@@ -66,10 +66,10 @@ export const MisconceptionsView: React.FC<MisconceptionsViewProps> = ({
         <div className="rounded-[24px] border-2 border-[#f2c6d5] bg-[#fff9fb] p-6 text-center space-y-2">
           <div className="text-3xl">💡</div>
           <p className="text-sm font-extrabold text-[#7c2341]">
-            4వ తరగతి అపోహల పోస్టర్లు త్వరలో చేర్చబడతాయి
+            ఈ విభాగంలో ప్రస్తుతం అపోహల పోస్టర్లు లేవు
           </p>
           <p className="text-xs font-medium text-[#6b4d58] leading-relaxed">
-            మీరు పంపే Class 4 TB & WB PDF బ్యాచ్‌ల ఆధారంగా ప్రతి సబ్జెక్టుకు ముఖ్యమైన అపోహల పోస్టర్లు ఇక్కడ సిద్ధం చేయబడతాయి.
+            మొత్తం 8 అపోహల పోస్టర్లను చూడటానికి “అన్నీ” ఫిల్టర్‌ను ఎంచుకోండి.
           </p>
         </div>
       ) : (

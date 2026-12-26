@@ -242,6 +242,26 @@ export const maC4U06Tb: TextbookLesson = {
       },
     },
     {
+      id: 'sec-6-7-laddus-scene',
+      label: 'Laddus Story',
+      emoji: '🍮',
+      card: {
+        type: 'rhyme',
+        title: 'Padmaja’s 9 Laddus — Who Got the Biggest Share? (Page 55)',
+        focusLetters: ['1/9 < 2/9 < 4/9', '4 + 2 + 1 = 7/9'],
+        outcomes: [
+          'Total laddus on the plate: 9 (so each laddu is 1/9 of the box).',
+          'Guna got 1 laddu (1/9), Parthu got 2 laddus (2/9), Venkat got 4 laddus (4/9).',
+          'Together they received 7/9; remaining on the plate = 9/9 − 7/9 = 2/9 (2 laddus)!',
+        ],
+        lines: [
+          'Visual check: When the denominator stays 9, the larger numerator gives the greater share.',
+        ],
+        image: '/images/textbook/maths/u06/u06_laddus_scene.jpg',
+        imageCaption: 'Padmaja sharing laddus with Guna, Parthu & Venkat (Page 55)',
+      },
+    },
+    {
       id: 'ex-1',
       label: 'Exercise-1',
       emoji: '✏️',

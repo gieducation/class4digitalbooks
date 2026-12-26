@@ -137,6 +137,30 @@ export const unit07: UnitLesson = {
       },
     },
     {
+      id: 'ws7-sort',
+      label: 'Sort Tenses',
+      emoji: '🗂️',
+      block: {
+        type: 'sort',
+        title: 'Sort: Simple Past vs Past Continuous',
+        instruction: 'Put each verb phrase into the correct tense basket!',
+        buckets: [
+          {id: 'past', label: 'Simple Past (completed)', color: '#b45309'},
+          {id: 'cont', label: 'Past Continuous (was/were + -ing)', color: '#1b7a45'},
+        ],
+        items: [
+          {id: 'u7s1', label: 'stole the diamonds', bucketId: 'past'},
+          {id: 'u7s2', label: 'called Birbal', bucketId: 'past'},
+          {id: 'u7s3', label: 'cut the stick', bucketId: 'past'},
+          {id: 'u7s4', label: 'denied the theft', bucketId: 'past'},
+          {id: 'u7s5', label: 'was examining the patient', bucketId: 'cont'},
+          {id: 'u7s6', label: 'were going out', bucketId: 'cont'},
+          {id: 'u7s7', label: 'was climbing the tree', bucketId: 'cont'},
+          {id: 'u7s8', label: 'were playing cricket', bucketId: 'cont'},
+        ],
+      },
+    },
+    {
       id: 'ws7-7',
       label: 'WS 7.7',
       emoji: '✉️',
