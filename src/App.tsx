@@ -15,6 +15,7 @@ import {getTextbookLesson} from './data/textbookIndex';
 import {isAppMuted, setAppMuted, playChime, stopSpeech} from './lib/audio';
 import {BRAND} from './lib/brand';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from './types/curriculum';
+import {IndianFlagIcon} from './components/IndianFlagIcon';
 import {FrontMatterView} from './views/FrontMatterView';
 import {HomeView} from './views/HomeView';
 import {MisconceptionsView} from './views/MisconceptionsView';
@@ -50,7 +51,7 @@ function getLocalDateKey(offsetDays = 0): string {
 type TabId = 'home' | 'telugu' | 'english' | 'maths' | 'evs' | 'desageethalu' | 'profile';
 type OverlayView =
   | {kind: 'none'}
-  | {kind: 'front-matter'; sectionId: string}
+  | {kind: 'front-matter'; sectionId: string; subject: SubjectId}
   | {kind: 'misconceptions'; filter: SubjectId | 'all'}
   | {kind: 'lesson'; lesson: UnitLesson; mode: 'tb' | 'wb'};
 
@@ -344,6 +345,7 @@ export default function App() {
     if (overlay.kind === 'front-matter') {
       return (
         <FrontMatterView
+          subject={overlay.subject}
           initialSectionId={overlay.sectionId}
           onBack={() => setOverlay({kind: 'none'})}
           onOpenLessonById={openLessonById}
@@ -388,7 +390,9 @@ export default function App() {
           completedMap={completedMap}
           levels={levels}
           onSelectLesson={openLesson}
-          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
+          onOpenFrontMatter={(sectionId) =>
+            setOverlay({kind: 'front-matter', sectionId, subject: 'telugu'})
+          }
           onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
         />
       );
@@ -403,7 +407,9 @@ export default function App() {
           completedMap={completedMap}
           levels={levels}
           onSelectLesson={openLesson}
-          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
+          onOpenFrontMatter={(sectionId) =>
+            setOverlay({kind: 'front-matter', sectionId, subject: 'english'})
+          }
           onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
         />
       );
@@ -420,7 +426,9 @@ export default function App() {
           contentLang={contentLang}
           onChangeContentLang={setContentLang}
           onSelectLesson={openLesson}
-          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
+          onOpenFrontMatter={(sectionId) =>
+            setOverlay({kind: 'front-matter', sectionId, subject: 'maths'})
+          }
           onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
         />
       );
@@ -437,7 +445,9 @@ export default function App() {
           contentLang={contentLang}
           onChangeContentLang={setContentLang}
           onSelectLesson={openLesson}
-          onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
+          onOpenFrontMatter={(sectionId) =>
+            setOverlay({kind: 'front-matter', sectionId, subject: 'evs'})
+          }
           onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
         />
       );
@@ -467,14 +477,11 @@ export default function App() {
         totalSteps={totalSteps}
         totalTbCompleted={totalTbDone}
         totalTbSteps={totalTbSteps}
-        totalMisconceptions={allMisconceptions.length}
         streakDays={activeStreakCount}
         lastLesson={lastLessonInfo}
         subjectStats={subjectStats}
         onOpenSubject={openSubject}
         onResumeLesson={(lessonId, mode) => openLessonById(lessonId, mode)}
-        onOpenFrontMatter={() => setOverlay({kind: 'front-matter', sectionId: 'cover'})}
-        onOpenMisconceptions={() => setOverlay({kind: 'misconceptions', filter: 'all'})}
       />
     );
   };
@@ -482,7 +489,7 @@ export default function App() {
   const navItems: {id: TabId | 'books'; emoji: string; label: string}[] = [
     {id: 'home', emoji: '🏠', label: 'ఆరంభం'},
     {id: 'books', emoji: '📚', label: 'పాఠ్య పుస్తకాలు'},
-    {id: 'desageethalu', emoji: '🇮🇳', label: 'దేశభక్తి గీతాలు'},
+    {id: 'desageethalu', emoji: 'flag', label: 'దేశభక్తి గీతాలు'},
     {id: 'profile', emoji: '👤', label: 'నా గురించి'},
   ];
 
@@ -762,30 +769,7 @@ export default function App() {
                   }`}
                 >
                   {item.id === 'desageethalu' ? (
-                    <svg
-                      viewBox="0 0 30 20"
-                      className="h-[18px] w-[27px] rounded-[2px]"
-                      aria-label="Indian flag"
-                      role="img"
-                    >
-                      <rect width="30" height="6.6667" fill="#FF9933" />
-                      <rect y="6.6667" width="30" height="6.6666" fill="#FFFFFF" />
-                      <rect y="13.3333" width="30" height="6.6667" fill="#138808" />
-                      <circle cx="15" cy="10" r="2.8" fill="none" stroke="#000080" strokeWidth="0.45" />
-                      {Array.from({length: 24}, (_, i) => (
-                        <line
-                          key={i}
-                          x1="15"
-                          y1="10"
-                          x2="15"
-                          y2="7.2"
-                          transform={`rotate(${i * 15} 15 10)`}
-                          stroke="#000080"
-                          strokeWidth="0.18"
-                        />
-                      ))}
-                      <circle cx="15" cy="10" r="0.55" fill="#000080" />
-                    </svg>
+                    <IndianFlagIcon className="h-[18px] w-[27px] rounded-[2px]" />
                   ) : (
                     <span className="text-lg leading-none">{item.emoji}</span>
                   )}

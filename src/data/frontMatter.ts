@@ -179,7 +179,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     emoji: '🇮🇳',
     title: 'వందేమాతరం · జాతీయ గీతం · ప్రతిజ్ఞ',
     subtitle: 'Pages iii–iv · పింగళి వెంకయ్య గారి రూపకల్పన',
-    image: '/images/front/flag.jpg',
+    image: '/desageethalu/india-flag.webp',
     secondaryImage: '/images/front/pingali.jpg',
     secondaryCaption:
       'పింగళి వెంకయ్యగారు 1876 ఆగస్టు 2న కృష్ణా జిల్లాలోని భట్లపెనుమర్రు గ్రామంలో జన్మించారు. 1921లో విజయవాడలో జరిగిన భారత జాతీయ కాంగ్రెస్ సమావేశంలో మహాత్మా గాంధీజీకి జెండా నమూనాను సమర్పించారు.',
@@ -697,7 +697,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
         page: '186',
       },
     ],
-    indexNote: 'ALL of Maths Magic (TB pp. 1–186, WB pp. 1–66, Mind Map & 2 Misconception Posters) is 100% COMPLETE! 🎉',
+    indexNote: 'ALL of Maths Magic (TB pp. 1–186, WB pp. 1–68, Mind Map & 2 Misconception Posters) is 100% COMPLETE! 🎉',
     gallery: [
       {image: '/images/textbook/maths/wb/c4_ma_wb_cover_front.jpg', caption: 'Class 4 Non-Languages Workbook Cover (Maths pp. 1–68 · EVS pp. 69–168)'},
     ],
@@ -887,7 +887,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
       {
         group: 'Reference Maps (Pages 295–296)',
         items: [
-          'Andhra Pradesh Source & Practice Maps (p.295) — 28 districts including Markapuram & Polavaram.',
+          'Andhra Pradesh Source & Practice Maps (p.295) — 26 districts.',
           'India Political & Longitude/Latitude Grid Map (p.296) — 28 States & 8 Union Territories.',
         ],
       },
@@ -901,7 +901,7 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     ],
     gallery: [
       {image: '/images/textbook/evs/l11/l11_ap_districts.jpg', caption: 'Andhra Pradesh Source Map (Page 295)'},
-      {image: '/images/textbook/evs/l11/l11_india_map.jpg', caption: 'India Political Map (Page 286 / 296)'},
+      {image: '/images/textbook/evs/back/evs_india_map_p296.jpg', caption: 'India Political & Longitude/Latitude Map (Page 296)'},
     ],
   },
 ];

@@ -1,5 +1,6 @@
-import {BookOpen, FileUp, PencilLine} from 'lucide-react';
+import {BookOpen, ChevronDown, ChevronUp, FileUp, PencilLine} from 'lucide-react';
 import React, {useState} from 'react';
+import {IndianFlagIcon} from '../components/IndianFlagIcon';
 import {LanguageToggle, type ContentLang} from '../components/LanguageToggle';
 import {getTextbookLesson, getTextbookStepCount} from '../data/textbookIndex';
 import {getTbLessonTe, pickBilingualText, uiLabel} from '../lib/bilingual';
@@ -87,6 +88,7 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
   onOpenMisconceptions,
 }) => {
   const [hubMode, setHubMode] = useState<'tb' | 'wb'>('tb');
+  const [teluguMoreOpen, setTeluguMoreOpen] = useState(false);
   const showLangToggle = (subject === 'maths' || subject === 'evs') && !!onChangeContentLang;
   const effectiveLang: ContentLang = showLangToggle ? contentLang : 'both';
   const uiLang: ContentLang = showLangToggle ? effectiveLang : 'te';
@@ -215,69 +217,107 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         </button>
       </div>
 
-      {/* Telugu shared Front Matter quick links */}
+      {/* Uniform compact single-row Front Matter bar across all 4 subjects */}
       {subject === 'telugu' && onOpenFrontMatter && (
-        <div className="grid grid-cols-3 gap-2">
-          {[
-            {id: 'cover', emoji: '📘', label: 'ముఖచిత్రం'},
-            {id: 'index', emoji: '🗂️', label: 'విషయసూచిక'},
-            {id: 'preface', emoji: '⚖️', label: 'రాజ్యాంగం & RTE'},
-            {id: 'telugu-talli', emoji: '🪔', label: 'మా తెలుగు తల్లి'},
-            {id: 'songs', emoji: '🇮🇳', label: 'గీతాలు, ప్రతిజ్ఞ'},
-            {id: 'gandhi', emoji: '🕊️', label: 'NEP & గాంధీజీ'},
-            {id: 'goals', emoji: '🎯', label: 'పాఠ్య లక్ష్యాలు'},
-            {id: 'outcomes', emoji: '🌟', label: 'అభ్యసన ఫలితాలు'},
-            {id: 'mindmap-te', emoji: '🧠', label: 'భావనాపటం'},
-          ].map((item) => (
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+            {[
+              {id: 'cover', emoji: '📘', label: 'ముఖచిత్రం'},
+              {id: 'index', emoji: '🗂️', label: 'విషయసూచిక'},
+              {id: 'telugu-talli', emoji: '🪔', label: 'మా తెలుగు తల్లి'},
+              {id: 'mindmap-te', emoji: '🧠', label: 'భావనాపటం'},
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onOpenFrontMatter(item.id)}
+                className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#d4e8db] bg-white px-3 py-1.5 text-xs font-extrabold text-[#17302b] hover:bg-[#e6f4ea] transition cursor-pointer whitespace-nowrap"
+              >
+                <span aria-hidden="true">{item.emoji}</span>
+                <span>{item.label}</span>
+              </button>
+            ))}
             <button
-              key={item.id}
               type="button"
-              onClick={() => onOpenFrontMatter(item.id)}
-              className="flex min-h-[48px] flex-col items-center justify-center gap-1 rounded-2xl border border-[#d4e8db] bg-white px-2 py-2.5 text-center text-xs font-extrabold text-[#17302b] hover:bg-[#e6f4ea] transition cursor-pointer"
+              onClick={() => setTeluguMoreOpen((v) => !v)}
+              aria-expanded={teluguMoreOpen}
+              className={`inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1 rounded-full border px-3 py-1.5 text-xs font-extrabold transition cursor-pointer whitespace-nowrap ${
+                teluguMoreOpen
+                  ? 'border-[#1b7a45] bg-[#e6f4ea] text-[#145a32]'
+                  : 'border-[#c6e0cf] bg-[#f4fbf6] text-[#1b7a45] hover:bg-[#e6f4ea]'
+              }`}
             >
-              <span className="text-lg">{item.emoji}</span>
-              <span className="leading-tight whitespace-nowrap">{item.label}</span>
+              <span>మరిన్ని</span>
+              {teluguMoreOpen ? (
+                <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
             </button>
-          ))}
+          </div>
+          {teluguMoreOpen && (
+            <div className="flex flex-wrap gap-1.5 rounded-2xl border border-[#d4e8db] bg-[#f6fbf7] p-2">
+              {[
+                {id: 'preface', emoji: '⚖️', label: 'రాజ్యాంగం & RTE'},
+                {id: 'songs', emoji: 'flag', label: 'గీతాలు, ప్రతిజ్ఞ'},
+                {id: 'gandhi', emoji: '🕊️', label: 'NEP & గాంధీజీ'},
+                {id: 'goals', emoji: '🎯', label: 'పాఠ్య లక్ష్యాలు'},
+                {id: 'outcomes', emoji: '🌟', label: 'అభ్యసన ఫలితాలు'},
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onOpenFrontMatter(item.id)}
+                  className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-full border border-[#d4e8db] bg-white px-3 py-1.5 text-xs font-extrabold text-[#17302b] hover:bg-[#e6f4ea] transition cursor-pointer whitespace-nowrap"
+                >
+                  {item.emoji === 'flag' ? (
+                    <IndianFlagIcon className="h-[13px] w-[19px] shrink-0 rounded-[2px]" />
+                  ) : (
+                    <span aria-hidden="true">{item.emoji}</span>
+                  )}
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
-      {/* English / Maths / EVS quick front-matter link */}
       {subject !== 'telugu' && onOpenFrontMatter && (
-        <div
-          className={`grid gap-2 ${
-            subject === 'english'
-              ? 'grid-cols-3 sm:grid-cols-5'
-              : subject === 'maths'
-                ? 'grid-cols-2 sm:grid-cols-4'
-                : 'grid-cols-3'
-          }`}
-        >
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
           <button
             type="button"
-            onClick={() => onOpenFrontMatter(`${subject === 'english' ? 'en' : subject === 'maths' ? 'ma' : 'evs'}-index`)}
-            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+            onClick={() =>
+              onOpenFrontMatter(
+                `${subject === 'english' ? 'en' : subject === 'maths' ? 'ma' : 'evs'}-index`,
+              )
+            }
+            className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#cde3d5] bg-white px-3 py-1.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
           >
-            <span>📑</span>
-            <span className="whitespace-nowrap">{subject === 'english' ? 'Contents' : 'Contents / విషయసూచిక'}</span>
+            <span aria-hidden="true">📑</span>
+            <span>
+              {subject === 'english'
+                ? 'Contents'
+                : uiLabel(uiLang, 'విషయసూచిక', 'Contents', 'విషయసూచిక')}
+            </span>
           </button>
           {subject === 'maths' && (
             <>
               <button
                 type="button"
                 onClick={() => onOpenFrontMatter('ma-goals')}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+                className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#cde3d5] bg-white px-3 py-1.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
               >
-                <span>🎯</span>
-                <span className="whitespace-nowrap">Maths NEP</span>
+                <span aria-hidden="true">🎯</span>
+                <span>{uiLabel(uiLang, 'NEP లక్ష్యాలు', 'Maths NEP', 'NEP లక్ష్యాలు')}</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenFrontMatter('ma-mindmap')}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+                className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#cde3d5] bg-white px-3 py-1.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
               >
-                <span>🧠</span>
-                <span className="whitespace-nowrap">Mind Map</span>
+                <span aria-hidden="true">🧠</span>
+                <span>{uiLabel(uiLang, 'భావనాపటం', 'Mind Map', 'భావనాపటం')}</span>
               </button>
             </>
           )}
@@ -285,10 +325,12 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
             <button
               type="button"
               onClick={() => onOpenFrontMatter('evs-mindmap')}
-              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+              className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#cde3d5] bg-white px-3 py-1.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
             >
-              <span>🧠</span>
-              <span className="whitespace-nowrap">Mind Map & 1098</span>
+              <span aria-hidden="true">🧠</span>
+              <span>
+                {uiLabel(uiLang, 'భావనాపటం & 1098', 'Mind Map & 1098', 'భావనాపటం & 1098')}
+              </span>
             </button>
           )}
           {subject === 'english' && (
@@ -296,36 +338,40 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenFrontMatter('en-goals')}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+                className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#cde3d5] bg-white px-3 py-1.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
               >
-                <span>🎯</span>
-                <span className="whitespace-nowrap">NEP & Goals</span>
+                <span aria-hidden="true">🎯</span>
+                <span>NEP & Goals</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenFrontMatter('en-mindmap')}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+                className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#cde3d5] bg-white px-3 py-1.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
               >
-                <span>🧠</span>
-                <span className="whitespace-nowrap">Mind Map</span>
+                <span aria-hidden="true">🧠</span>
+                <span>Mind Map</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenFrontMatter('en-duties')}
-                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+                className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#cde3d5] bg-white px-3 py-1.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
               >
-                <span>⚖️</span>
-                <span className="whitespace-nowrap">Duties & RTE</span>
+                <span aria-hidden="true">⚖️</span>
+                <span>Duties & RTE</span>
               </button>
             </>
           )}
           <button
             type="button"
             onClick={() => onOpenFrontMatter('songs')}
-            className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl border border-[#cde3d5] bg-white px-2.5 py-2.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer"
+            className="inline-flex min-h-[38px] shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#cde3d5] bg-white px-3 py-1.5 text-xs font-extrabold text-[#17302b] hover:bg-[#eef8f1] transition cursor-pointer whitespace-nowrap"
           >
-            <span>🇮🇳</span>
-            <span className="whitespace-nowrap">{subject === 'english' ? 'Anthem' : 'గీతాలు & ప్రతిజ్ఞ'}</span>
+            <IndianFlagIcon className="h-[13px] w-[19px] shrink-0 rounded-[2px]" />
+            <span>
+              {subject === 'english'
+                ? 'Anthem & Pledge'
+                : uiLabel(uiLang, 'గీతాలు & ప్రతిజ్ఞ', 'Anthem & Pledge', 'గీతాలు & ప్రతిజ్ఞ')}
+            </span>
           </button>
         </div>
       )}

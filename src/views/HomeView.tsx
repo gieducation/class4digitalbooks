@@ -77,7 +77,6 @@ interface HomeViewProps {
   totalSteps: number;
   totalTbCompleted?: number;
   totalTbSteps?: number;
-  totalMisconceptions?: number;
   streakDays?: number;
   lastLesson?: {lesson: UnitLesson; mode: 'tb' | 'wb'} | null;
   subjectStats: Record<
@@ -86,8 +85,6 @@ interface HomeViewProps {
   >;
   onOpenSubject: (subject: SubjectId) => void;
   onResumeLesson?: (lessonId: string, mode: 'tb' | 'wb') => void;
-  onOpenFrontMatter: () => void;
-  onOpenMisconceptions: () => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
@@ -95,14 +92,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
   totalSteps,
   totalTbCompleted = 0,
   totalTbSteps = 0,
-  totalMisconceptions = 0,
   streakDays = 0,
   lastLesson = null,
   subjectStats,
   onOpenSubject,
   onResumeLesson,
-  onOpenFrontMatter,
-  onOpenMisconceptions,
 }) => {
   const wbPct = totalSteps > 0 ? Math.round((totalCompleted / totalSteps) * 100) : 0;
   const tbPct = totalTbSteps > 0 ? Math.round((totalTbCompleted / totalTbSteps) * 100) : 0;
@@ -509,28 +503,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </button>
             );
           })}
-        </div>
-
-        {/* Quick Links: Front Matter & Misconceptions */}
-        <div className="grid grid-cols-2 gap-2.5 pt-1">
-          <button
-            type="button"
-            onClick={onOpenFrontMatter}
-            className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border-2 border-[#cfe6d8] bg-white px-3 py-3 text-xs sm:text-sm font-extrabold text-[#1b7a45] shadow-sm hover:bg-[#e6f4ea] transition cursor-pointer"
-          >
-            <span>🇮🇳</span>
-            <span className="whitespace-nowrap">ముఖచిత్రం & గీతాలు</span>
-          </button>
-          <button
-            type="button"
-            onClick={onOpenMisconceptions}
-            className="flex min-h-[46px] items-center justify-center gap-2 rounded-2xl border-2 border-[#f3c8d7] bg-[#fff5f8] px-3 py-3 text-xs sm:text-sm font-extrabold text-[#c42a60] shadow-sm hover:bg-[#ffe8f0] transition cursor-pointer"
-          >
-            <span>💡</span>
-            <span className="whitespace-nowrap">
-              {totalMisconceptions > 0 ? `అపోహలు (${totalMisconceptions})` : 'అపోహల పోస్టర్లు'}
-            </span>
-          </button>
         </div>
       </section>
 
