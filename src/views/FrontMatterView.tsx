@@ -80,8 +80,8 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
 
   const headerTitle = isStandaloneSongs
     ? subject === 'english'
-      ? 'National Anthem & Pledge'
-      : uiLabel(uiLang, 'గీతాలు & ప్రతిజ్ఞ', 'National Anthem & Pledge', 'గీతాలు & ప్రతిజ్ఞ')
+      ? 'Songs & Pledge'
+      : uiLabel(uiLang, 'గీతాలు & ప్రతిజ్ఞ', 'Songs & Pledge', 'గీతాలు & ప్రతిజ్ఞ')
     : SUBJECT_TITLES[subject];
 
   return (
