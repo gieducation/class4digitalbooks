@@ -90,7 +90,14 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
 
   const completeCurrent = () => {
     onMarkStepDone(stepKey);
-    onToast(activeLesson.lang === 'te-IN' ? 'శభాష్! ⭐ నక్షత్రం గెలిచావు!' : 'Great job! ⭐ Star earned!');
+    onToast(
+      uiLabel(
+        uiLang,
+        'శభాష్! ⭐ నక్షత్రం గెలిచావు!',
+        'Great job! ⭐ Star earned!',
+        'శభాష్! Great job! ⭐',
+      ),
+    );
   };
 
   const goNext = () => {
@@ -152,7 +159,9 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
               onClick={completeCurrent}
               className="w-full rounded-2xl bg-[#1b7a45] py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#11522e] active:translate-y-0.5 cursor-pointer"
             >
-              {isDone ? '✅ పూర్తయింది' : 'అన్నీ చదివాను ⭐'}
+              {isDone
+                ? uiLabel(uiLang, '✅ పూర్తయింది', '✅ Completed', '✅ పూర్తయింది (Done)')
+                : uiLabel(uiLang, 'అన్నీ చదివాను ⭐', 'Read All ⭐', 'అన్నీ చదివాను · Read ⭐')}
             </button>
           </div>
         );
@@ -192,7 +201,12 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
               height={210}
               freeDraw
               showRuledLines={false}
-              label="🎨 ఇక్కడ రంగులతో గీయండి / రాయండి:"
+              label={uiLabel(
+                uiLang,
+                '🎨 ఇక్కడ రంగులతో గీయండి / రాయండి:',
+                '🎨 Draw or trace with colors here:',
+                '🎨 ఇక్కడ రంగులతో గీయండి / రాయండి:',
+              )}
               onComplete={completeCurrent}
             />
           </div>
@@ -332,13 +346,29 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             <TracingCanvas
               key={`${stepKey}-${traceWordIdx}`}
               guideText={currentWord.text}
-              label={currentWord.hint ? `సూచన: ${currentWord.hint}` : undefined}
+              label={
+                currentWord.hint
+                  ? uiLabel(
+                      uiLang,
+                      `సూచన: ${currentWord.hint}`,
+                      `Hint: ${currentWord.hint}`,
+                      `సూచన: ${currentWord.hint}`,
+                    )
+                  : undefined
+              }
               height={210}
               requireCoverage={0.2}
               onComplete={() => {
                 if (traceWordIdx < b.words.length - 1) {
                   setTraceWordIdx((i) => i + 1);
-                  onToast('చక్కగా రాశావు! తర్వాతి పదం దిద్దండి.');
+                  onToast(
+                    uiLabel(
+                      uiLang,
+                      'చక్కగా రాశావు! తర్వాతి పదం దిద్దండి.',
+                      'Great writing! Trace the next word.',
+                      'చక్కగా రాశావు! తర్వాతి పదం దిద్దండి.',
+                    ),
+                  );
                 } else {
                   completeCurrent();
                 }
@@ -504,6 +534,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
 
       {mode === 'tb' && activeTextbookLesson ? (
         <TextbookPlayer
+          key={activeTextbookLesson.id}
           lesson={activeTextbookLesson}
           uiLang={uiLang}
           completedMap={completedMap}
@@ -548,7 +579,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
 
           {/* Active Game Card */}
           <section className="rounded-[24px] border-2 border-[#cbe4d4] bg-white p-4 sm:p-5 shadow-[0_3px_14px_rgba(27,122,69,0.08)]">
-            {renderBlock()}
+            <React.Fragment key={stepKey}>{renderBlock()}</React.Fragment>
 
             <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#e6f0ea] pt-3.5">
               <span className="text-xs font-bold text-[#4f6a5c]">
@@ -571,7 +602,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
           </section>
 
           {/* AP SCERT Self-Check Card */}
-          <SelfCheckCard lessonId={activeLesson.id} value={level} onChange={onSetLevel} />
+          <SelfCheckCard lessonId={activeLesson.id} value={level} onChange={onSetLevel} lang={uiLang} />
         </>
       )}
     </div>

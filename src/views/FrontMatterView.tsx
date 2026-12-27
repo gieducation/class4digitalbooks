@@ -6,6 +6,8 @@ import {FRONT_MATTER_SECTIONS} from '../data/frontMatter';
 import {getTextbookLesson} from '../data/textbookIndex';
 import {assetUrl} from '../lib/assetUrl';
 import {stopSpeech} from '../lib/audio';
+import {uiLabel} from '../lib/bilingual';
+import type {ContentLang} from '../components/LanguageToggle';
 import type {SubjectId} from '../types/curriculum';
 
 const SUBJECT_SECTION_IDS: Record<SubjectId, string[]> = {
@@ -34,6 +36,7 @@ const SUBJECT_TITLES: Record<SubjectId, string> = {
 
 interface FrontMatterViewProps {
   subject?: SubjectId;
+  contentLang?: ContentLang;
   onBack: () => void;
   initialSectionId?: string;
   onOpenLessonById?: (lessonId: string, mode: 'tb' | 'wb') => void;
@@ -41,6 +44,7 @@ interface FrontMatterViewProps {
 
 export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
   subject = 'telugu',
+  contentLang = 'both',
   onBack,
   initialSectionId = 'cover',
   onOpenLessonById,
@@ -71,10 +75,13 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
     ? FRONT_MATTER_SECTIONS.find((s) => s.id === 'songs') ?? FRONT_MATTER_SECTIONS[0]
     : visibleSections.find((s) => s.id === activeId) ?? visibleSections[0] ?? FRONT_MATTER_SECTIONS[0];
 
+  const uiLang: ContentLang =
+    subject === 'english' ? 'en' : subject === 'maths' || subject === 'evs' ? contentLang : 'te';
+
   const headerTitle = isStandaloneSongs
     ? subject === 'english'
       ? 'National Anthem & Pledge'
-      : 'గీతాలు & ప్రతిజ్ఞ'
+      : uiLabel(uiLang, 'గీతాలు & ప్రతిజ్ఞ', 'National Anthem & Pledge', 'గీతాలు & ప్రతిజ్ఞ')
     : SUBJECT_TITLES[subject];
 
   return (
@@ -86,7 +93,7 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
           className="inline-flex items-center gap-1.5 rounded-xl border border-[#c6e0cf] bg-white px-3 py-2 text-sm font-bold text-[#1b7a45] hover:bg-[#e6f4ea] cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>వెనుకకు</span>
+          <span>{uiLabel(uiLang, 'వెనుకకు', 'Back', 'వెనుకకు')}</span>
         </button>
         <h2 className="text-base font-extrabold text-[#17302b] truncate">{headerTitle}</h2>
       </div>

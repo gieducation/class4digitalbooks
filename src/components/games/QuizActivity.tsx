@@ -30,7 +30,7 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({
   const [showKey, setShowKey] = useState(false);
   const [finished, setFinished] = useState(false);
 
-  const q = questions[idx];
+  const q = questions[idx] ?? questions[0];
 
   const handleChoose = (optIdx: number) => {
     if (finished || picked === q.correctIndex) return;

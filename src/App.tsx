@@ -346,6 +346,7 @@ export default function App() {
       return (
         <FrontMatterView
           subject={overlay.subject}
+          contentLang={overlay.subject === 'maths' || overlay.subject === 'evs' ? contentLang : 'both'}
           initialSectionId={overlay.sectionId}
           onBack={() => setOverlay({kind: 'none'})}
           onOpenLessonById={openLessonById}
@@ -366,6 +367,7 @@ export default function App() {
     if (overlay.kind === 'lesson') {
       return (
         <UnitPlayerView
+          key={`${overlay.lesson.id}:${overlay.mode}`}
           lesson={overlay.lesson}
           textbookLesson={getTextbookLesson(overlay.lesson.id)}
           initialMode={overlay.mode}

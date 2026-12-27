@@ -36,12 +36,14 @@ export function SuriSubbuGuide({page, onHide}: {page: GuidePage; onHide: () => v
   const drag = useRef<{start: Point; origin: Point; didMove: boolean} | null>(null);
   const suppressClick = useRef(false);
   const speech = useSpeechState();
+  const speechSourceRef = useRef(speech.sourceId);
+  speechSourceRef.current = speech.sourceId;
   const active = speech.sourceId === 'suri-subbu-guide' && speech.status !== 'idle';
   const lines = guidance[page];
   useEffect(() => {
     setOpen(false);
     if (!moved.current) setPos(initial());
-    return () => { if (speech.sourceId === 'suri-subbu-guide') stopSpeech(); };
+    return () => { if (speechSourceRef.current === 'suri-subbu-guide') stopSpeech(); };
   }, [page]);
   useEffect(() => {
     if (!open) return;

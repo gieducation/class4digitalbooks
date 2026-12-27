@@ -126,7 +126,14 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           <div className="min-w-0 flex-1">
             <h2 className="text-xl font-extrabold leading-tight">{m.title}</h2>
             <p className="text-xs font-medium text-white/90 mt-0.5">
-              {lessons.length > 0 ? `${lessons.length} పాఠాలు · TB & WB సమీకృతం` : m.subtitle}
+              {lessons.length > 0
+                ? uiLabel(
+                    uiLang,
+                    `${lessons.length} పాఠాలు · TB & WB సమీకృతం`,
+                    `${lessons.length} Lessons · TB & WB Integrated`,
+                    `${lessons.length} పాఠాలు · TB & WB సమీకృతం`,
+                  )
+                : m.subtitle}
             </p>
             <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div className="flex items-center gap-2">

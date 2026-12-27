@@ -6,7 +6,17 @@ import {useSpeechState} from '../../hooks/useSpeechState';
 export function useTodayClock() {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 1000);
+    const timer = window.setInterval(() => {
+      const next = new Date();
+      setNow((prev) =>
+        prev.getHours() === next.getHours() &&
+        prev.getDate() === next.getDate() &&
+        prev.getMonth() === next.getMonth() &&
+        prev.getFullYear() === next.getFullYear()
+          ? prev
+          : next,
+      );
+    }, 60_000);
     return () => window.clearInterval(timer);
   }, []);
   return now;

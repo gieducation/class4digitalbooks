@@ -111,7 +111,15 @@ export function pickBilingualText(text: string, mode: ContentLang): string {
       }
     }
 
-    // 3. Handle "English — Telugu" or "English / Telugu" when Telugu remains at tail.
+    // 3. Handle "తెలుగు (English)" where Telugu is outside parens and English is inside.
+    if (hasTelugu(out) && hasLatin(out)) {
+      const teOuterMatch = out.match(/^([^()]*[\u0C00-\u0C7F][^()]*?)\s*\(([^()]*[A-Za-z][^()]*)\)\s*$/);
+      if (teOuterMatch && !hasLatin(teOuterMatch[1]) && !hasTelugu(teOuterMatch[2])) {
+        out = teOuterMatch[2].trim();
+      }
+    }
+
+    // 4. Handle "English — Telugu" or "English / Telugu" when Telugu remains at tail.
     if (hasTelugu(out) && hasLatin(out)) {
       const slashParts = out.split(/\s+\/\s+/);
       if (slashParts.length === 2 && hasTelugu(slashParts[1]) && !hasTelugu(slashParts[0])) {
@@ -141,6 +149,12 @@ export function pickBilingualText(text: string, mode: ContentLang): string {
     if (!hasTelugu(before) && hasTelugu(body)) {
       return `${body}${meta}`.trim() || text;
     }
+  }
+
+  // 1b. Handle "తెలుగు (English)" where Telugu is outside parens and English is inside.
+  const teOuterMatch = text.match(/^([^()]*[\u0C00-\u0C7F][^()]*?)\s*\(([^()]*[A-Za-z][^()]*)\)\s*$/);
+  if (teOuterMatch && !hasLatin(teOuterMatch[1]) && !hasTelugu(teOuterMatch[2])) {
+    return teOuterMatch[1].trim() || text;
   }
 
   // 2. For "English · Telugu" or "English / Telugu", keep Telugu segments (+ preserve numeric tags).
@@ -380,6 +394,12 @@ function localizeTextbookCard(card: TextbookCard, mode: ContentLang): TextbookCa
 function mergeInlineBoth(orig: string, te?: string): string {
   if (!te) return orig;
   if (hasTelugu(orig)) return orig;
+  const optMatch = orig.match(/^([A-Da-d0-9]+\)\s*)(.+)$/);
+  if (optMatch) {
+    const prefix = optMatch[1];
+    const cleanTe = te.startsWith(prefix) ? te.slice(prefix.length).trim() : te;
+    return `${orig} (${cleanTe})`;
+  }
   return `${orig} (${te})`;
 }
 

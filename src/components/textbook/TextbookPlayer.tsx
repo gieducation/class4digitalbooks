@@ -193,7 +193,7 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
 
       {/* Storybook Card Frame */}
       <section className="rounded-[24px] border-2 border-[#c7dbed] bg-white p-4 sm:p-5 shadow-[0_3px_14px_rgba(36,102,168,0.08)]">
-        {renderCard()}
+        <React.Fragment key={stepKey}>{renderCard()}</React.Fragment>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[#e4edf5] pt-3.5">
           <span className="text-xs font-bold text-[#4f6a5c] tabular-nums">
