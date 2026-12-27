@@ -1,6 +1,8 @@
 import {BookOpen, FileUp, PencilLine} from 'lucide-react';
 import React, {useState} from 'react';
+import {LanguageToggle, type ContentLang} from '../components/LanguageToggle';
 import {getTextbookLesson, getTextbookStepCount} from '../data/textbookIndex';
+import {getTbLessonTe, pickBilingualText, uiLabel} from '../lib/bilingual';
 import type {SelfCheckLevel, SubjectId, UnitLesson} from '../types/curriculum';
 
 interface SubjectHubViewProps {
@@ -9,6 +11,8 @@ interface SubjectHubViewProps {
   misconceptionCount?: number;
   completedMap: Record<string, boolean>;
   levels: Record<string, SelfCheckLevel>;
+  contentLang?: ContentLang;
+  onChangeContentLang?: (lang: ContentLang) => void;
   onSelectLesson: (lesson: UnitLesson, mode: 'tb' | 'wb') => void;
   onOpenFrontMatter?: (sectionId: string) => void;
   onOpenMisconceptions: (subject: SubjectId) => void;
@@ -76,11 +80,16 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
   misconceptionCount = 0,
   completedMap,
   levels,
+  contentLang = 'both',
+  onChangeContentLang,
   onSelectLesson,
   onOpenFrontMatter,
   onOpenMisconceptions,
 }) => {
   const [hubMode, setHubMode] = useState<'tb' | 'wb'>('tb');
+  const showLangToggle = (subject === 'maths' || subject === 'evs') && !!onChangeContentLang;
+  const effectiveLang: ContentLang = showLangToggle ? contentLang : 'both';
+  const uiLang: ContentLang = showLangToggle ? effectiveLang : 'te';
   const m = META[subject];
   const tbReadyCount = lessons.filter((l) => !!getTextbookLesson(l.id)).length;
   const totalTbSteps = lessons.reduce((acc, l) => {
@@ -147,6 +156,15 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         </div>
       </section>
 
+      {/* Bilingual Language Selection (Maths & EVS) */}
+      {showLangToggle && onChangeContentLang && (
+        <LanguageToggle
+          value={effectiveLang}
+          onChange={onChangeContentLang}
+          variant="full"
+        />
+      )}
+
       {/* Textbook / Workbook Mode Switcher */}
       <div
         role="tablist"
@@ -165,7 +183,14 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           }`}
         >
           <BookOpen className="h-4 w-4 shrink-0" />
-          <span>పాఠ్యపుస్తకం (TB{tbReadyCount > 0 ? ` · ${tbReadyCount}` : ''})</span>
+          <span>
+            {uiLabel(
+              uiLang,
+              `పాఠ్యపుస్తకం (TB${tbReadyCount > 0 ? ` · ${tbReadyCount}` : ''})`,
+              `Textbook (TB${tbReadyCount > 0 ? ` · ${tbReadyCount}` : ''})`,
+              `పాఠ్యపుస్తకం (TB${tbReadyCount > 0 ? ` · ${tbReadyCount}` : ''})`,
+            )}
+          </span>
         </button>
         <button
           type="button"
@@ -179,7 +204,14 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
           }`}
         >
           <PencilLine className="h-4 w-4 shrink-0" />
-          <span>వర్క్‌బుక్ (WB{lessons.length > 0 ? ` · ${lessons.length}` : ''})</span>
+          <span>
+            {uiLabel(
+              uiLang,
+              `వర్క్‌బుక్ (WB${lessons.length > 0 ? ` · ${lessons.length}` : ''})`,
+              `Workbook (WB${lessons.length > 0 ? ` · ${lessons.length}` : ''})`,
+              `వర్క్‌బుక్ (WB${lessons.length > 0 ? ` · ${lessons.length}` : ''})`,
+            )}
+          </span>
         </button>
       </div>
 
@@ -305,10 +337,16 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
         className="w-full flex min-h-[48px] items-center justify-between gap-3 rounded-2xl border-2 border-[#f2c6d5] bg-[#fff5f8] px-4 py-3 text-left text-sm font-extrabold text-[#c42a60] hover:bg-[#ffe8f0] transition cursor-pointer"
       >
         <span>
-          💡 అపోహల పోస్టర్లు{misconceptionCount > 0 ? ` (${misconceptionCount})` : ''}
+          💡{' '}
+          {uiLabel(
+            uiLang,
+            `అపోహల పోస్టర్లు${misconceptionCount > 0 ? ` (${misconceptionCount})` : ''}`,
+            `Misconception Posters${misconceptionCount > 0 ? ` (${misconceptionCount})` : ''}`,
+            `అపోహల పోస్టర్లు${misconceptionCount > 0 ? ` (${misconceptionCount})` : ''}`,
+          )}
         </span>
         <span className="rounded-lg bg-white px-2 py-0.5 text-xs border border-[#f2c6d5] whitespace-nowrap shrink-0">
-          తెరవండి →
+          {uiLabel(uiLang, 'తెరవండి →', 'Open →', 'తెరవండి →')}
         </span>
       </button>
 
@@ -363,15 +401,27 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
                     <span className={hubMode === 'tb' && tbLesson ? 'text-[#1f5c99]' : 'text-[#1b7a45]'}>
-                      {lesson.number} · {lesson.focusBadge}
+                      {effectiveLang === 'te' && getTbLessonTe(lesson.id)?.number
+                        ? getTbLessonTe(lesson.id)?.number
+                        : lesson.number}{' '}
+                      ·{' '}
+                      {effectiveLang === 'te' && getTbLessonTe(lesson.id)?.focusBadge
+                        ? getTbLessonTe(lesson.id)?.focusBadge
+                        : lesson.focusBadge}
                     </span>
                     <span className="text-[#5a7568] whitespace-nowrap">{lesson.month}</span>
                   </div>
                   <h3 className="mt-1.5 text-lg font-extrabold text-[#17302b] leading-snug group-hover:text-[#1b7a45]">
-                    {lesson.title}
+                    {effectiveLang === 'te' && getTbLessonTe(lesson.id)?.title
+                      ? getTbLessonTe(lesson.id)?.title
+                      : pickBilingualText(lesson.title, effectiveLang)}
                   </h3>
                   <p className="mt-0.5 text-xs text-[#4f6a5c] line-clamp-2">
-                    {hubMode === 'tb' && tbLesson ? tbLesson.subtitle : lesson.subtitle}
+                    {hubMode === 'tb' && tbLesson
+                      ? effectiveLang === 'te' && getTbLessonTe(lesson.id)?.subtitle
+                        ? getTbLessonTe(lesson.id)?.subtitle
+                        : pickBilingualText(tbLesson.subtitle, effectiveLang)
+                      : pickBilingualText(lesson.subtitle, effectiveLang)}
                   </p>
                 </div>
 
@@ -379,9 +429,9 @@ export const SubjectHubView: React.FC<SubjectHubViewProps> = ({
                   <span className="text-[#2b5240]">
                     {tbLesson
                       ? tbLesson.partStatus === 'partial'
-                        ? 'TB పార్ట్ 1 · WB సిద్ధం'
-                        : 'TB & WB సిద్ధం'
-                      : 'WB & TB సిద్ధం'}
+                        ? uiLabel(uiLang, 'TB పార్ట్ 1 · WB సిద్ధం', 'TB Part 1 · WB Ready', 'TB పార్ట్ 1 · WB సిద్ధం')
+                        : uiLabel(uiLang, 'TB & WB సిద్ధం', 'TB & WB Ready', 'TB & WB సిద్ధం')
+                      : uiLabel(uiLang, 'WB & TB సిద్ధం', 'WB & TB Ready', 'WB & TB సిద్ధం')}
                   </span>
                   <div className="flex items-center gap-1.5 text-xs tabular-nums whitespace-nowrap">
                     {level && <span title={level}>{LEVEL_EMOJI[level]}</span>}

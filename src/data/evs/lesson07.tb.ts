@@ -23,6 +23,8 @@ export const evsC4L07Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'Sameer’s Naming Ceremony Day (సమీర్ చెల్లెలి నామకరణం — pp. 188–191)',
+        image: '/images/textbook/evs/l07/l07_sameer_intro.jpg',
+        imageAlt: 'Sameer’s family meeting doctors, tailor, auto driver, potter and sanitation workers',
         prompts: [
           'What is a profession? Any work involving skill done for a livelihood (income) is a profession (నైపుణ్యంతో జీవనోపాధి కోసం చేసే పనిని వృత్తి అంటారు).',
           'Think & Discuss: How many people helped Sameer’s family in ONE single day?',
@@ -55,6 +57,8 @@ export const evsC4L07Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Soldiers, Doctors, Teachers, Lawyers & Police (సైనికుడు, వైద్యుడు, ఉపాధ్యాయుడు, న్యాయవాది, పోలీసు — pp. 192–195)',
+        image: '/images/textbook/evs/l07/l07_professions_group.jpg',
+        imageCaption: 'People who help us in our daily lives (Pages 189–191)',
         rows: [
           {domain: 'Soldier (సైనికుడు)', activity: 'Guards borders day & night in cold, heat & rain. Helps during floods & earthquakes (దేశ సరిహద్దులను కాపాడతారు).'},
           {domain: 'Doctor (వైద్యుడు)', activity: 'Treats sick people in hospitals/clinics. First surgeon: Sushrutha (సుశ్రుతుడు). National Doctors’ Day: July 1 (Dr. B.C. Roy).'},
@@ -71,6 +75,8 @@ export const evsC4L07Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Farmer, Greengrocer, Tailor & Mason Tools (రైతు, కూరగాయల వ్యాపారి, దర్జీ, తాపీ మేస్త్రీ — pp. 196–199)',
+        image: '/images/textbook/evs/l07/l07_mason_tools.jpg',
+        imageCaption: 'Tools used by a mason (Pages 198–199)',
         rows: [
           {domain: 'Farmer (రైతు — అన్నదాత)', activity: 'Grows crops like paddy & Guntur chillies. Tools: plough (నాగలి), spade (పార), pickaxe (గడ్డపార), sickle (కొడవలి), tractor.'},
           {domain: 'Greengrocer (కూరగాయల వ్యాపారి)', activity: 'Brings fresh vegetables & fruits from farms/markets. Tool: weighing machine (త్రాసు / తూకం యంత్రం).'},
@@ -87,6 +93,8 @@ export const evsC4L07Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Weavers, Handicrafts & Modern Professions (నేత కార్మికులు, హస్తకళలు, ఆధునిక వృత్తులు — pp. 200–201)',
+        image: '/images/textbook/evs/l07/l07_weaver_loom.jpg',
+        imageCaption: 'A weaver working on a handloom (Pages 198–199)',
         rows: [
           {domain: 'Weaver (నేత కార్మికుడు)', activity: 'Weaves cloth on a loom (మగ్గం). Famous AP handloom centres: Mangalagiri, Dharmavaram, Venkatagiri, Uppada, Ponduru.'},
           {domain: 'Wooden Toys (చెక్క బొమ్మలు)', activity: 'Kondapalli & Etikoppaka in AP are world-famous for handmade toys painted with natural colours (సహజ రంగులు).'},
@@ -102,6 +110,8 @@ export const evsC4L07Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Everyday Helpers, Farmer Support & Dignity of Labour (శ్రమగౌరవం — pp. 202–205)',
+        image: '/images/textbook/evs/l07/l07_modern_services.jpg',
+        imageCaption: 'Electrician, plumber, florist & pharmacist (Page 202)',
         rows: [
           {domain: 'Electrician (Gopal — ఎలక్ట్రీషియన్)', activity: 'Repairs electrical appliances, lights, fans, and wiring.'},
           {domain: 'Plumber (Srinu — ప్లంబర్)', activity: 'Fits and repairs water pipes and leaking taps.'},
@@ -120,6 +130,8 @@ export const evsC4L07Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Bilingual Key Words (కీలక పదాలు — EN ↔ తెలుగు)',
+        image: '/images/textbook/evs/l07/l07_tailor_tools.jpg',
+        imageCaption: 'Tailor’s tools: threads, sewing machine, needle, chalk & scissors',
         rows: [
           {domain: 'Profession · Livelihood', activity: 'వృత్తి · జీవనోపాధి'},
           {domain: 'Ceremony · Vaccination', activity: 'వేడుక · టీకాలు వేయడం'},
@@ -137,6 +149,8 @@ export const evsC4L07Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'Think & Discuss — Class Activity (ఆలోచించి చర్చించండి)',
+        image: '/images/textbook/evs/l07/l07_farmer_paddy.jpg',
+        imageAlt: 'Farmer working in a paddy field',
         prompts: [
           'What happens if sanitation workers stop cleaning streets for even one week?',
           'Why is it wrong to call any honest job "small" or "inferior"?',
@@ -202,6 +216,24 @@ export const evsC4L07Tb: TextbookLesson = {
             number: 10,
             prompt: 'What is meant by "Dignity of Labour" (శ్రమగౌరవం)?',
             answer: 'Giving equal respect to all kinds of work — no job is big or small, and every worker helps society.',
+          },
+          {
+            kind: 'mcq',
+            id: 'evs7-iyl-img',
+            number: 14,
+            image: '/images/textbook/evs/l07/l07_handicrafts.jpg',
+            prompt: 'These handmade wooden dolls from Andhra Pradesh are famous in:',
+            options: [{label: 'Kondapalli & Etikoppaka'}, {label: 'Kurnool'}, {label: 'Nellore'}, {label: 'Vijayawada'}],
+            correctIndex: 0,
+          },
+          {
+            kind: 'mcq',
+            id: 'evs7-iyl-sdoc',
+            number: 15,
+            image: '/images/textbook/evs/l07/l07_soldier_doctor_teacher.jpg',
+            prompt: 'Who is celebrated on July 1 (National Doctors’ Day) and September 5 (Teachers’ Day)?',
+            options: [{label: 'Doctors & Teachers'}, {label: 'Tailors & Weavers'}, {label: 'Lawyers & Police'}, {label: 'Drivers & Pilots'}],
+            correctIndex: 0,
           },
         ],
       },

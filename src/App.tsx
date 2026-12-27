@@ -2,6 +2,7 @@ import {Search, Volume2, VolumeX} from 'lucide-react';
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {SuriSubbuGuide} from './features/guide/SuriSubbuGuide';
 import {DesaGeethaluView} from './features/desageethalu/DesaGeethaluView';
+import {CONTENT_LANG_KEY, type ContentLang} from './components/LanguageToggle';
 import {OfflineIndicator} from './components/OfflineIndicator';
 import {PWAInstallButton, PWAShareButton} from './components/PWAInstallButton';
 import {SignatureFooter} from './components/brand/SignatureFooter';
@@ -82,6 +83,10 @@ export default function App() {
   const [streak, setStreak] = useState<StreakState>(() =>
     loadJson<StreakState>(STREAK_KEY, {count: 0, lastDate: ''}),
   );
+  const [contentLang, setContentLang] = useState<ContentLang>(() => {
+    const saved = loadJson<string>(CONTENT_LANG_KEY, 'both');
+    return saved === 'te' || saved === 'en' || saved === 'both' ? saved : 'both';
+  });
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
@@ -124,6 +129,14 @@ export default function App() {
       // Ignore storage quota errors
     }
   }, [streak]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CONTENT_LANG_KEY, JSON.stringify(contentLang));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [contentLang]);
 
   // Always silence active speech when navigating between tabs, overlays, or lessons.
   useEffect(() => {
@@ -356,6 +369,8 @@ export default function App() {
           initialMode={overlay.mode}
           completedMap={completedMap}
           level={levels[overlay.lesson.id]}
+          contentLang={contentLang}
+          onChangeContentLang={setContentLang}
           onMarkStepDone={handleMarkStepDone}
           onSetLevel={handleSetLevel}
           onBack={() => setOverlay({kind: 'none'})}
@@ -402,6 +417,8 @@ export default function App() {
           misconceptionCount={misconceptionCounts.maths}
           completedMap={completedMap}
           levels={levels}
+          contentLang={contentLang}
+          onChangeContentLang={setContentLang}
           onSelectLesson={openLesson}
           onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
           onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}
@@ -417,6 +434,8 @@ export default function App() {
           misconceptionCount={misconceptionCounts.evs}
           completedMap={completedMap}
           levels={levels}
+          contentLang={contentLang}
+          onChangeContentLang={setContentLang}
           onSelectLesson={openLesson}
           onOpenFrontMatter={(sectionId) => setOverlay({kind: 'front-matter', sectionId})}
           onOpenMisconceptions={(filter) => setOverlay({kind: 'misconceptions', filter})}

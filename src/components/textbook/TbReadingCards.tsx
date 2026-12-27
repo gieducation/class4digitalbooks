@@ -2,19 +2,29 @@ import {ChevronDown, ChevronUp} from 'lucide-react';
 import React, {useState} from 'react';
 import {assetUrl} from '../../lib/assetUrl';
 import {playChime, speakText} from '../../lib/audio';
+import {uiLabel} from '../../lib/bilingual';
 import type {AppLang} from '../../types/curriculum';
 import type {TextbookCard} from '../../types/textbook';
+import type {ContentLang} from '../LanguageToggle';
 import {SpeakButton} from '../SpeakButton';
 
 type RhymeProps = {
   card: Extract<TextbookCard, {type: 'rhyme'}>;
   lang: AppLang;
+  uiLang?: ContentLang;
   onComplete: () => void;
   isDone: boolean;
   onToast: (msg: string) => void;
 };
 
-export const RhymeCard: React.FC<RhymeProps> = ({card, lang, onComplete, isDone, onToast}) => {
+export const RhymeCard: React.FC<RhymeProps> = ({
+  card,
+  lang,
+  uiLang = 'te',
+  onComplete,
+  isDone,
+  onToast,
+}) => {
   const [showOutcomes, setShowOutcomes] = useState(false);
 
   return (
@@ -22,7 +32,8 @@ export const RhymeCard: React.FC<RhymeProps> = ({card, lang, onComplete, isDone,
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-xs font-semibold text-[#1b7a45]">
-            అక్షరాలు: {card.focusLetters.join(', ')}
+            {uiLabel(uiLang, 'కీలక అంశాలు:', 'Key Concepts:', 'కీలక అంశాలు / Key:')}{' '}
+            {card.focusLetters.join(', ')}
           </p>
           <h3 className="text-xl font-extrabold text-[#17302b]">{card.title}</h3>
         </div>
@@ -30,7 +41,7 @@ export const RhymeCard: React.FC<RhymeProps> = ({card, lang, onComplete, isDone,
           text={card.lines.join('. ')}
           lang={lang}
           onToast={onToast}
-          label="గేయం వినండి"
+          label={uiLabel(uiLang, 'వినండి', 'Listen', 'వినండి / Listen')}
           showSpeed
         />
       </div>
@@ -42,13 +53,20 @@ export const RhymeCard: React.FC<RhymeProps> = ({card, lang, onComplete, isDone,
           onClick={() => setShowOutcomes((v) => !v)}
           className="flex w-full items-center justify-between gap-2 px-3.5 py-2.5 text-left text-xs font-extrabold text-[#2b5240] cursor-pointer"
         >
-          <span>అభ్యసన ఫలితాలు (Learning Outcomes · {card.outcomes.length})</span>
+          <span>
+            {uiLabel(
+              uiLang,
+              `అభ్యసన ఫలితాలు (${card.outcomes.length})`,
+              `Learning Outcomes (${card.outcomes.length})`,
+              `అభ్యసన ఫలితాలు (Learning Outcomes · ${card.outcomes.length})`,
+            )}
+          </span>
           {showOutcomes ? <ChevronUp className="h-4 w-4 shrink-0" /> : <ChevronDown className="h-4 w-4 shrink-0" />}
         </button>
         {showOutcomes && (
           <ul className="space-y-1 border-t border-[#dcece2] px-4 py-3 text-xs leading-relaxed text-[#2f4d3f]">
             {card.outcomes.map((o, i) => (
-              <li key={i}>• {o}</li>
+              <li key={i} className="whitespace-pre-line">• {o}</li>
             ))}
           </ul>
         )}
@@ -64,7 +82,7 @@ export const RhymeCard: React.FC<RhymeProps> = ({card, lang, onComplete, isDone,
               playChime('tap');
               speakText(line, lang, onToast);
             }}
-            className="text-left rounded-xl px-2.5 py-1.5 text-sm sm:text-base font-bold text-[#17302b] hover:bg-[#fff3cc] active:scale-[0.99] transition cursor-pointer"
+            className="text-left rounded-xl px-2.5 py-1.5 text-sm sm:text-base font-bold text-[#17302b] hover:bg-[#fff3cc] active:scale-[0.99] transition cursor-pointer whitespace-pre-line"
           >
             {line}
           </button>
@@ -80,7 +98,7 @@ export const RhymeCard: React.FC<RhymeProps> = ({card, lang, onComplete, isDone,
             className="mx-auto max-h-72 w-full rounded-xl object-contain"
           />
           {card.imageCaption && (
-            <p className="mt-1.5 text-center text-xs font-extrabold text-[#1b7a45]">
+            <p className="mt-1.5 text-center text-xs font-extrabold text-[#1b7a45] whitespace-pre-line">
               {card.imageCaption}
             </p>
           )}
@@ -92,7 +110,9 @@ export const RhymeCard: React.FC<RhymeProps> = ({card, lang, onComplete, isDone,
         onClick={onComplete}
         className="w-full rounded-2xl bg-[#1b7a45] py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#11522e] active:translate-y-0.5 cursor-pointer"
       >
-        {isDone ? '✅ గేయం పూర్తయింది' : 'గేయం పాడాను · చదివాను ⭐'}
+        {isDone
+          ? uiLabel(uiLang, '✅ పూర్తయింది', '✅ Completed', '✅ పూర్తయింది (Done)')
+          : uiLabel(uiLang, 'చదివాను · పూర్తయింది ⭐', 'Mark as Read ⭐', 'చదివాను · Read ⭐')}
       </button>
     </div>
   );
@@ -101,6 +121,7 @@ export const RhymeCard: React.FC<RhymeProps> = ({card, lang, onComplete, isDone,
 type ListenStoryProps = {
   card: Extract<TextbookCard, {type: 'listen-story'}>;
   lang: AppLang;
+  uiLang?: ContentLang;
   onComplete: () => void;
   isDone: boolean;
   onToast: (msg: string) => void;
@@ -109,6 +130,7 @@ type ListenStoryProps = {
 export const ListenStoryCard: React.FC<ListenStoryProps> = ({
   card,
   lang,
+  uiLang = 'te',
   onComplete,
   isDone,
   onToast,
@@ -119,10 +141,10 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
     setAnswers((prev) => ({...prev, [qId]: idx}));
     if (idx === correctIdx) {
       playChime('success');
-      onToast('శభాష్! సరైన సమాధానం 🌟');
+      onToast(uiLabel(uiLang, 'శభాష్! సరైన సమాధానం 🌟', 'Great job! Correct answer 🌟', 'శభాష్! Correct 🌟'));
     } else {
       playChime('retry');
-      onToast('మళ్ళీ కథ చదివి ప్రయత్నించండి!');
+      onToast(uiLabel(uiLang, 'మళ్ళీ కథ చదివి ప్రయత్నించండి!', 'Read the story again and retry!', 'మళ్ళీ ప్రయత్నించండి / Try again!'));
     }
   };
 
@@ -141,7 +163,7 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
 
       <ul className="space-y-1.5 rounded-2xl border border-[#e3efe7] bg-[#f6fbf7] p-3.5 text-sm font-semibold text-[#234135]">
         {card.prompts.map((p, i) => (
-          <li key={i}>• {p}</li>
+          <li key={i} className="whitespace-pre-line">• {p}</li>
         ))}
       </ul>
 
@@ -159,17 +181,19 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
       {card.story && card.story.length > 0 && (
         <div className="space-y-2 rounded-2xl border border-[#eadfbe] bg-[#fffdf7] p-4">
           <div className="flex items-center justify-between gap-2">
-            <h4 className="text-sm font-extrabold text-[#7d5200]">చిత్రకథ</h4>
+            <h4 className="text-sm font-extrabold text-[#7d5200]">
+              {uiLabel(uiLang, 'చిత్రకథ', 'Picture Story', 'చిత్రకథ / Story')}
+            </h4>
             <SpeakButton
               text={card.story.join(' ')}
               lang={lang}
               onToast={onToast}
-              label="కథ వినండి"
+              label={uiLabel(uiLang, 'కథ వినండి', 'Listen Story', 'కథ వినండి / Listen')}
               showSpeed
             />
           </div>
           {card.story.map((line, i) => (
-            <p key={i} className="text-sm sm:text-base leading-relaxed text-[#17302b]">
+            <p key={i} className="text-sm sm:text-base leading-relaxed text-[#17302b] whitespace-pre-line">
               {line}
             </p>
           ))}
@@ -185,7 +209,7 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
                 key={q.id}
                 className="rounded-2xl border border-[#d6e8dc] bg-white p-3.5 space-y-2"
               >
-                <p className="text-sm font-extrabold text-[#17302b]">{q.prompt}</p>
+                <p className="text-sm font-extrabold text-[#17302b] whitespace-pre-line">{q.prompt}</p>
                 <div className="flex flex-wrap gap-2">
                   {q.options.map((opt, idx) => {
                     const isPicked = picked === idx;
@@ -220,7 +244,9 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
         onClick={onComplete}
         className="w-full rounded-2xl bg-[#1b7a45] py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#11522e] active:translate-y-0.5 cursor-pointer"
       >
-        {isDone ? '✅ పూర్తయింది' : 'మాట్లాడాను · పూర్తి ⭐'}
+        {isDone
+          ? uiLabel(uiLang, '✅ పూర్తయింది', '✅ Completed', '✅ పూర్తయింది (Done)')
+          : uiLabel(uiLang, 'మాట్లాడాను · పూర్తి ⭐', 'Discussed · Complete ⭐', 'మాట్లాడాను · Complete ⭐')}
       </button>
     </div>
   );
@@ -229,6 +255,7 @@ export const ListenStoryCard: React.FC<ListenStoryProps> = ({
 type ReadCircleProps = {
   card: Extract<TextbookCard, {type: 'read-circle'}>;
   lang: AppLang;
+  uiLang?: ContentLang;
   onComplete: () => void;
   isDone: boolean;
   onToast: (msg: string) => void;
@@ -237,6 +264,7 @@ type ReadCircleProps = {
 export const ReadCircleCard: React.FC<ReadCircleProps> = ({
   card,
   lang,
+  uiLang = 'te',
   onComplete,
   isDone,
   onToast,
@@ -282,7 +310,14 @@ export const ReadCircleCard: React.FC<ReadCircleProps> = ({
                         if (isTarget) {
                           setFound((prev) => ({...prev, [key]: true}));
                           playChime('success');
-                          onToast(`చక్కగా గుర్తించావు: ${clean} ⭕`);
+                          onToast(
+                            uiLabel(
+                              uiLang,
+                              `చక్కగా గుర్తించావు: ${clean} ⭕`,
+                              `Great find: ${clean} ⭕`,
+                              `చక్కగా గుర్తించావు: ${clean} ⭕`,
+                            ),
+                          );
                         } else {
                           playChime('tap');
                         }
@@ -308,7 +343,9 @@ export const ReadCircleCard: React.FC<ReadCircleProps> = ({
         onClick={onComplete}
         className="w-full rounded-2xl bg-[#1b7a45] py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#11522e] active:translate-y-0.5 cursor-pointer"
       >
-        {isDone ? '✅ పూర్తయింది' : 'అన్నీ గుర్తించాను ⭐'}
+        {isDone
+          ? uiLabel(uiLang, '✅ పూర్తయింది', '✅ Completed', '✅ పూర్తయింది (Done)')
+          : uiLabel(uiLang, 'అన్నీ గుర్తించాను ⭐', 'Found All ⭐', 'అన్నీ గుర్తించాను · Done ⭐')}
       </button>
     </div>
   );

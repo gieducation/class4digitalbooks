@@ -23,6 +23,8 @@ export const evsC4L08Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'Nihanya’s Dasara Journey (నిహాన్య దసరా ప్రయాణం — pp. 210–213)',
+        image: '/images/textbook/evs/l08/l08_intro_travel.jpg',
+        imageAlt: 'Road, bus, boat and aeroplane modes of transport',
         prompts: [
           'Three main modes of transport: LAND (రోడ్డు), WATER (జల), AIR (వాయు).',
           'Transport moves both people AND goods, connecting towns and villages.',
@@ -55,6 +57,8 @@ export const evsC4L08Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Plains, Hilly Areas & Forests (మైదానాలు, కొండలు, అడవులు — pp. 214–217)',
+        image: '/images/textbook/evs/l08/l08_hills_plains.jpg',
+        imageCaption: 'Bullock cart (plains), donkey & ropeway (hilly areas — p. 217)',
         rows: [
           {domain: 'Plains (మైదాన ప్రాంతాలు)', activity: 'Flat, smooth, wide roads — bicycles, bikes, cars, buses (APSRTC), trains, lorries, tractors & bullock carts (useful on muddy roads).'},
           {domain: 'Hilly Areas (కొండ ప్రాంతాలు)', activity: 'Steep, curved ghat roads (ఘాట్ రోడ్లు) — strong jeeps & buses; donkeys/horses carry goods; ropeways connect hilltops!'},
@@ -70,6 +74,8 @@ export const evsC4L08Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Deserts, Snowy Regions & Rivers/Canals (ఎడారులు, మంచు, నదులు — pp. 218–221)',
+        image: '/images/textbook/evs/l08/l08_desert_snow_water.jpg',
+        imageCaption: 'Camel caravan (desert), sledge (snow) & houseboat (river — p. 218)',
         rows: [
           {domain: 'Deserts (ఎడారి ప్రాంతాలు)', activity: 'Very hot, deep sand, no roads — CAMEL ("Ship of the Desert" / ఎడారి ఓడ). Its hump (మూపురం) stores energy to survive weeks without water!'},
           {domain: 'Snowy Areas (మంచు ప్రాంతాలు)', activity: 'Polar regions & snowy Himalayas — sledges (స్లెడ్జ్) pulled by dogs, or thick-haired Yaks in North India.'},
@@ -86,6 +92,8 @@ export const evsC4L08Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Air Travel & Sea Travel (విమానాశ్రయం, నౌకాశ్రయం, నౌకా నిర్మాణ రేవు — pp. 220–221)',
+        image: '/images/textbook/evs/l08/l08_vijayawada_airport.jpg',
+        imageCaption: 'Vijayawada Airport (Page 220)',
         rows: [
           {domain: 'Airport (విమానాశ్రయం)', activity: 'A place where aeroplanes take off and land — fastest way to travel to faraway places & countries.'},
           {domain: 'Port / Sea Port (నౌకాశ్రయం)', activity: 'A place near the sea where ships stop to load & unload heavy goods like rice, iron & machines.'},
@@ -111,8 +119,24 @@ export const evsC4L08Tb: TextbookLesson = {
           'Kakinada, Krishnapatnam → Sea Port only.',
           'Visakhapatnam → BOTH Airport & Sea Port!',
         ],
-        image: '/images/textbook/evs/l08/evs_l08_ap_ports_airports.svg',
-        imageCaption: 'Summary of Andhra Pradesh Airports & Sea Ports (Page 222)',
+        image: '/images/textbook/evs/l08/l08_ap_airports_ports_map.jpg',
+        imageCaption: 'Andhra Pradesh Airports & Sea Ports Map (Page 222)',
+      },
+    },
+    {
+      id: 'city-table',
+      label: 'City Table (p.224)',
+      emoji: '📋',
+      card: {
+        type: 'domain-map',
+        title: 'Airport / Port / Both — City Table (Page 224)',
+        image: '/images/textbook/evs/l08/l08_shipyard_port.jpg',
+        imageCaption: 'Shipyard where ships are built and repaired (Page 220)',
+        rows: [
+          {domain: 'Kadapa · Gannavaram · Renigunta · Rajahmundry', activity: 'Airport (విమానాశ్రయం) only ✓'},
+          {domain: 'Kakinada · Krishnapatnam', activity: 'Sea Port (నౌకాశ్రయం) only ✓'},
+          {domain: 'Visakhapatnam (విశాఖపట్నం)', activity: 'BOTH Airport & Sea Port (రెండూ ఉన్నవి) ✓'},
+        ],
       },
     },
     {
@@ -122,6 +146,8 @@ export const evsC4L08Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Eco-Friendly Vehicles & Future Transport (పర్యావరణ హిత వాహనాలు — pp. 224–227)',
+        image: '/images/textbook/evs/l08/l08_eco_vehicles.jpg',
+        imageCaption: 'Eco-Friendly Vehicles: Electric Scooter, Solar Car, CNG Car & Electric Train (p. 224)',
         rows: [
           {domain: 'Petrol & Diesel Vehicles', activity: 'Release black smoke causing air pollution (గాలి కాలుష్యం).'},
           {domain: 'Electric Vehicles (EVs)', activity: 'Electric scooters, cars, buses & trains run on batteries/electricity with zero smoke!'},
@@ -139,6 +165,8 @@ export const evsC4L08Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Bilingual Key Words (కీలక పదాలు — EN ↔ తెలుగు)',
+        image: '/images/textbook/evs/l08/l08_transport_modes.jpg',
+        imageCaption: 'Different modes of transport across land, water & hills',
         rows: [
           {domain: 'Transport · Vehicle', activity: 'రవాణా · వాహనం'},
           {domain: 'Land · Water · Air Transport', activity: 'రోడ్డు రవాణా · జల రవాణా · వాయు రవాణా'},
@@ -194,6 +222,34 @@ export const evsC4L08Tb: TextbookLesson = {
             number: 10,
             prompt: 'Why is the camel called the "Ship of the Desert"? (ఒంటెను ఎడారి ఓడ అని ఎందుకు అంటారు?)',
             answer: 'It walks easily on hot sand and its hump helps it survive for weeks without drinking water.',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'evs8-iyl-6',
+            number: 6,
+            prompt: 'A farmer needs to carry crops on a muddy, narrow road. Which vehicle is best & why?',
+            answer: 'A bullock cart (ఎద్దుల బండి) — its wooden wheels move steadily over muddy and narrow village roads.',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'evs8-iyl-7',
+            number: 7,
+            prompt: 'Your uncle must reach another country quickly for an emergency. What will you suggest?',
+            answer: 'Air transport (Aeroplane / విమానం) — it is the fastest mode of travel for long distances.',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'evs8-iyl-11',
+            number: 11,
+            prompt: 'During heavy floods when roads are broken and water is everywhere, which vehicle helps?',
+            answer: 'A boat or putti (పడవ / పుట్టి) helps move people safely across floodwater.',
+          },
+          {
+            kind: 'reveal-answer',
+            id: 'evs8-iyl-13',
+            number: 13,
+            prompt: 'Why is public transport (bus/train) better for the environment than private cars?',
+            answer: 'It carries many people at once, saving fuel and producing far less smoke and traffic.',
           },
         ],
       },

@@ -1,5 +1,6 @@
 import {ArrowLeft, BookOpen, ChevronRight, PencilLine} from 'lucide-react';
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useMemo, useState} from 'react';
+import {LanguageToggle, type ContentLang} from '../components/LanguageToggle';
 import {TracingCanvas} from '../components/TracingCanvas';
 import {SpeakButton} from '../components/SpeakButton';
 import {
@@ -22,6 +23,7 @@ import {WordSearchGame} from '../components/games/WordSearchGame';
 import {TextbookPlayer} from '../components/textbook/TextbookPlayer';
 import {playChime, speakText, stopSpeech} from '../lib/audio';
 import {assetUrl} from '../lib/assetUrl';
+import {localizeTextbookLesson, localizeUnitLesson, uiLabel} from '../lib/bilingual';
 import type {SelfCheckLevel, UnitLesson} from '../types/curriculum';
 import type {TextbookLesson} from '../types/textbook';
 
@@ -31,6 +33,8 @@ interface UnitPlayerViewProps {
   initialMode?: 'tb' | 'wb';
   completedMap: Record<string, boolean>;
   level?: SelfCheckLevel;
+  contentLang?: ContentLang;
+  onChangeContentLang?: (lang: ContentLang) => void;
   onMarkStepDone: (stepKey: string) => void;
   onSetLevel: (lessonId: string, level: SelfCheckLevel) => void;
   onBack: () => void;
@@ -43,6 +47,8 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
   initialMode = 'wb',
   completedMap,
   level,
+  contentLang = 'both',
+  onChangeContentLang,
   onMarkStepDone,
   onSetLevel,
   onBack,
@@ -54,9 +60,23 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
   const [stepIdx, setStepIdx] = useState(0);
   const [traceWordIdx, setTraceWordIdx] = useState(0);
 
+  const showLangToggle =
+    (lesson.subject === 'maths' || lesson.subject === 'evs') && !!onChangeContentLang;
+  const effectiveLang: ContentLang = showLangToggle ? contentLang : 'both';
+  const uiLang: ContentLang = showLangToggle ? effectiveLang : 'te';
+
+  const activeLesson = useMemo(
+    () => localizeUnitLesson(lesson, effectiveLang),
+    [lesson, effectiveLang],
+  );
+  const activeTextbookLesson = useMemo(
+    () => (textbookLesson ? localizeTextbookLesson(textbookLesson, effectiveLang) : undefined),
+    [textbookLesson, effectiveLang],
+  );
+
   useEffect(() => {
     stopSpeech();
-  }, [mode, stepIdx, lesson.id]);
+  }, [mode, stepIdx, lesson.id, effectiveLang]);
 
   useEffect(() => {
     return () => {
@@ -64,17 +84,17 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
     };
   }, []);
 
-  const step = lesson.steps[stepIdx] ?? lesson.steps[0];
-  const stepKey = `${lesson.id}:${step.id}`;
+  const step = activeLesson.steps[stepIdx] ?? activeLesson.steps[0];
+  const stepKey = `${activeLesson.id}:${step.id}`;
   const isDone = !!completedMap[stepKey];
 
   const completeCurrent = () => {
     onMarkStepDone(stepKey);
-    onToast(lesson.lang === 'te-IN' ? 'శభాష్! ⭐ నక్షత్రం గెలిచావు!' : 'Great job! ⭐ Star earned!');
+    onToast(activeLesson.lang === 'te-IN' ? 'శభాష్! ⭐ నక్షత్రం గెలిచావు!' : 'Great job! ⭐ Star earned!');
   };
 
   const goNext = () => {
-    if (stepIdx < lesson.steps.length - 1) {
+    if (stepIdx < activeLesson.steps.length - 1) {
       setStepIdx((i) => i + 1);
       setTraceWordIdx(0);
       playChime('tap');
@@ -94,7 +114,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                 <h3 className="text-lg font-extrabold text-[#17302b]">{b.title}</h3>
                 {b.subtitle && <p className="text-xs font-medium text-[#4f6a5c]">{b.subtitle}</p>}
               </div>
-              <SpeakButton text={b.title} lang={lesson.lang} size="sm" />
+              <SpeakButton text={b.title} lang={activeLesson.lang} size="sm" />
             </div>
             {b.image && (
               <img
@@ -111,8 +131,8 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                   onClick={() => {
                     playChime('tap');
                     if (c.speak) {
-                      speakText(c.speak, lesson.lang, onToast, {
-                        sourceId: `unit-card-${lesson.id}-${stepIdx}-${idx}`,
+                      speakText(c.speak, activeLesson.lang, onToast, {
+                        sourceId: `unit-card-${activeLesson.id}-${stepIdx}-${idx}`,
                         toggle: true,
                       });
                     }
@@ -145,7 +165,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                 <h3 className="text-lg font-extrabold text-[#17302b]">{b.title}</h3>
                 <p className="text-xs font-medium text-[#4f6a5c] mt-0.5">{b.instruction}</p>
               </div>
-              <SpeakButton text={b.instruction} lang={lesson.lang} size="sm" />
+              <SpeakButton text={b.instruction} lang={activeLesson.lang} size="sm" />
             </div>
             {b.image && (
               <div className="overflow-hidden rounded-2xl border-2 border-[#d4e8db] bg-white p-2">
@@ -185,7 +205,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             instruction={b.instruction}
             buckets={b.buckets}
             items={b.items}
-            lang={lesson.lang}
+            lang={activeLesson.lang}
             onComplete={completeCurrent}
             onToast={onToast}
           />
@@ -197,7 +217,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             title={b.title}
             instruction={b.instruction}
             pairs={b.pairs}
-            lang={lesson.lang}
+            lang={activeLesson.lang}
             onComplete={completeCurrent}
             onToast={onToast}
           />
@@ -210,7 +230,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             instruction={b.instruction}
             gridA={b.gridA}
             gridB={b.gridB}
-            lang={lesson.lang}
+            lang={activeLesson.lang}
             onComplete={completeCurrent}
             onToast={onToast}
           />
@@ -226,7 +246,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             endEmoji={b.endEmoji}
             targetRule={b.targetRule}
             steps={b.steps}
-            lang={lesson.lang}
+            lang={activeLesson.lang}
             onComplete={completeCurrent}
             onToast={onToast}
           />
@@ -239,7 +259,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             instruction={b.instruction}
             branches={b.branches}
             unscramble={b.unscramble}
-            lang={lesson.lang}
+            lang={activeLesson.lang}
             onComplete={completeCurrent}
             onToast={onToast}
           />
@@ -250,7 +270,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
           <ReadingActivity
             title={b.title}
             passage={b.passage}
-            lang={lesson.lang}
+            lang={activeLesson.lang}
             onComplete={completeCurrent}
             onToast={onToast}
           />
@@ -261,8 +281,9 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
           <QuizActivity
             title={b.title}
             instruction={b.instruction}
+            image={b.image}
             questions={b.questions}
-            lang={lesson.lang}
+            lang={activeLesson.lang}
             onComplete={completeCurrent}
             onToast={onToast}
           />
@@ -273,7 +294,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
           <WordSearchGame
             title={b.title}
             spec={b.spec}
-            lang={lesson.lang}
+            lang={activeLesson.lang}
             onComplete={completeCurrent}
             onToast={onToast}
           />
@@ -288,7 +309,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
                 <h3 className="text-lg font-extrabold text-[#17302b]">{b.title}</h3>
                 <p className="text-xs font-medium text-[#4f6a5c] mt-0.5">{b.instruction}</p>
               </div>
-              <SpeakButton text={currentWord.text} lang={lesson.lang} size="sm" />
+              <SpeakButton text={currentWord.text} lang={activeLesson.lang} size="sm" />
             </div>
 
             <div className="flex flex-wrap gap-2">
@@ -380,7 +401,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             title={b.title}
             instruction={b.instruction}
             items={b.items}
-            lang={lesson.lang}
+            lang={activeLesson.lang}
             onComplete={completeCurrent}
           />
         );
@@ -391,7 +412,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             title={b.title}
             instruction={b.instruction}
             tasks={b.tasks}
-            lang={lesson.lang}
+            lang={activeLesson.lang}
             onComplete={completeCurrent}
             onToast={onToast}
           />
@@ -412,18 +433,33 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
           className="inline-flex items-center gap-1.5 rounded-xl border border-[#c6e0cf] bg-white px-3 py-2 text-sm font-bold text-[#1b7a45] hover:bg-[#e6f4ea] cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>పాఠాలు</span>
+          <span>{uiLabel(uiLang, 'పాఠాలు', 'Lessons', 'పాఠాలు')}</span>
         </button>
         <div className="text-right min-w-0">
           <p className="text-[11px] font-extrabold text-[#1b7a45]">
-            {lesson.number} · {mode === 'tb' && textbookLesson ? textbookLesson.pages : lesson.pages}
+            {mode === 'tb' && activeTextbookLesson
+              ? `${activeTextbookLesson.number} · ${activeTextbookLesson.pages}`
+              : `${activeLesson.number} · ${activeLesson.pages}`}
           </p>
-          <h2 className="text-base font-extrabold text-[#17302b] truncate">{lesson.title}</h2>
+          <h2 className="text-base font-extrabold text-[#17302b] truncate">
+            {mode === 'tb' && activeTextbookLesson ? activeTextbookLesson.title : activeLesson.title}
+          </h2>
         </div>
       </div>
 
+      {/* Compact right-aligned Language Selection (Maths & EVS lessons) */}
+      {showLangToggle && onChangeContentLang && (
+        <div className="flex justify-end">
+          <LanguageToggle
+            value={effectiveLang}
+            onChange={onChangeContentLang}
+            variant="compact"
+          />
+        </div>
+      )}
+
       {/* Unified TB / WB Switch inside every lesson */}
-      {textbookLesson && (
+      {activeTextbookLesson && (
         <div
           role="tablist"
           aria-label="పాఠ్యపుస్తకం / వర్క్‌బుక్"
@@ -444,7 +480,7 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             }`}
           >
             <BookOpen className="h-4 w-4 shrink-0" />
-            <span>పాఠ్యపుస్తకం (Read)</span>
+            <span>{uiLabel(uiLang, 'పాఠ్యపుస్తకం', 'Textbook (Read)', 'పాఠ్యపుస్తకం (Read)')}</span>
           </button>
           <button
             type="button"
@@ -461,14 +497,15 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
             }`}
           >
             <PencilLine className="h-4 w-4 shrink-0" />
-            <span>వర్క్‌బుక్ (Practice)</span>
+            <span>{uiLabel(uiLang, 'వర్క్‌బుక్', 'Workbook (Practice)', 'వర్క్‌బుక్ (Practice)')}</span>
           </button>
         </div>
       )}
 
-      {mode === 'tb' && textbookLesson ? (
+      {mode === 'tb' && activeTextbookLesson ? (
         <TextbookPlayer
-          lesson={textbookLesson}
+          lesson={activeTextbookLesson}
+          uiLang={uiLang}
           completedMap={completedMap}
           onMarkStepDone={onMarkStepDone}
           onSwitchToWorkbook={() => {
@@ -482,9 +519,9 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
         <>
           {/* Horizontal Step Pills */}
           <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-            {lesson.steps.map((s, i) => {
+            {activeLesson.steps.map((s, i) => {
               const active = i === stepIdx;
-              const done = !!completedMap[`${lesson.id}:${s.id}`];
+              const done = !!completedMap[`${activeLesson.id}:${s.id}`];
               return (
                 <button
                   key={s.id}
@@ -515,21 +552,26 @@ export const UnitPlayerView: React.FC<UnitPlayerViewProps> = ({
 
             <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#e6f0ea] pt-3.5">
               <span className="text-xs font-bold text-[#4f6a5c]">
-                {stepIdx + 1} / {lesson.steps.length} {isDone ? '· ⭐ పూర్తి' : ''}
+                {stepIdx + 1} / {activeLesson.steps.length}{' '}
+                {isDone ? uiLabel(uiLang, '· ⭐ పూర్తి', '· ⭐ Done', '· ⭐ పూర్తి') : ''}
               </span>
               <button
                 type="button"
                 onClick={goNext}
                 className="inline-flex items-center gap-1 rounded-xl bg-[#ffc83d] px-4 py-2 text-sm font-extrabold text-[#3c2a00] shadow-[0_3px_0_#d19a11] active:translate-y-0.5 cursor-pointer"
               >
-                <span>{stepIdx < lesson.steps.length - 1 ? 'తర్వాతి ఆట' : 'పాఠాల జాబితాకు'}</span>
+                <span>
+                  {stepIdx < activeLesson.steps.length - 1
+                    ? uiLabel(uiLang, 'తర్వాతి ఆట', 'Next Activity', 'తర్వాతి ఆట')
+                    : uiLabel(uiLang, 'పాఠాల జాబితాకు', 'Back to Lessons', 'పాఠాల జాబితాకు')}
+                </span>
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           </section>
 
           {/* AP SCERT Self-Check Card */}
-          <SelfCheckCard lessonId={lesson.id} value={level} onChange={onSetLevel} />
+          <SelfCheckCard lessonId={activeLesson.id} value={level} onChange={onSetLevel} />
         </>
       )}
     </div>

@@ -1,5 +1,6 @@
 import {Eye, EyeOff} from 'lucide-react';
 import React, {useState} from 'react';
+import {assetUrl} from '../../lib/assetUrl';
 import {playChime, speakText} from '../../lib/audio';
 import type {AppLang, QuizQuestion} from '../../types/curriculum';
 import {SpeakButton} from '../SpeakButton';
@@ -7,6 +8,7 @@ import {SpeakButton} from '../SpeakButton';
 interface QuizActivityProps {
   title: string;
   instruction?: string;
+  image?: string;
   questions: QuizQuestion[];
   lang: AppLang;
   onComplete: () => void;
@@ -16,6 +18,7 @@ interface QuizActivityProps {
 export const QuizActivity: React.FC<QuizActivityProps> = ({
   title,
   instruction,
+  image,
   questions,
   lang,
   onComplete,
@@ -107,6 +110,16 @@ export const QuizActivity: React.FC<QuizActivityProps> = ({
           </span>
         </div>
       </div>
+
+      {(q.image ?? image) && (
+        <div className="overflow-hidden rounded-2xl border border-[#dce6df] bg-white p-2">
+          <img
+            src={assetUrl((q.image ?? image)!)}
+            alt={title}
+            className="mx-auto max-h-64 w-auto rounded-lg object-contain"
+          />
+        </div>
+      )}
 
       <div className="rounded-2xl bg-[#f5fbf7] p-4 flex items-center gap-3">
         {q.emoji && <span className="text-4xl shrink-0">{q.emoji}</span>}

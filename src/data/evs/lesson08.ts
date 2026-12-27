@@ -17,6 +17,22 @@ export const evsLesson08: UnitLesson = {
   lang: 'en-IN',
   steps: [
     {
+      id: 'evs-l08-ws1-map',
+      label: 'WS 1: Mind Map',
+      emoji: '🧭',
+      block: {
+        type: 'info-cards',
+        title: 'WB WS 1: Transport Mind Map — Land, Water & Air (WB p. 88)',
+        subtitle: 'Fill the empty circles around each mode with examples of vehicles we use every day.',
+        image: '/images/textbook/evs/wb/l08_wb_transport_mindmap.jpg',
+        cards: [
+          {title: 'Land (రోడ్డు / రైలు)', subtitle: 'Bicycle, Bus, Car, Auto, Train, Bullock cart', emoji: '🚌'},
+          {title: 'Water (జల రవాణా)', subtitle: 'Boat, Putti (coracle), Ferry, House boat, Ship', emoji: '🚢'},
+          {title: 'Air (వాయు రవాణా)', subtitle: 'Aeroplane, Helicopter, Rocket, Hot air balloon', emoji: '✈️'},
+        ],
+      },
+    },
+    {
       id: 'evs-l08-s1',
       label: 'WS 1: Sort Modes',
       emoji: '🗺️',
@@ -143,6 +159,25 @@ export const evsLesson08: UnitLesson = {
             explanation: 'Dal Lake in Kashmir is famous for Shikaras and floating House boats.',
           },
           {
+            id: 'e8w3q3b',
+            prompt: 'If Srinu wants to go from his Houseboat to a shop on the shore, what will he use?',
+            options: ['A bicycle', 'A small boat (చిన్న పడవ)', 'A camel', 'A sledge'],
+            correctIndex: 1,
+            explanation: 'Small boats (Shikaras) ferry people between houseboats and the shore.',
+          },
+          {
+            id: 'e8w3q3c',
+            prompt: 'Why is the Camel called the "Ship of the Desert"? (WS 3 Q5)',
+            options: [
+              'It swims in sand',
+              'It can carry heavy loads safely on hot sand',
+              'It has a sail like a boat',
+              'It drinks sea water',
+            ],
+            correctIndex: 1,
+            explanation: 'Camels have padded feet and store energy to carry heavy loads across deserts.',
+          },
+          {
             id: 'e8w3q4',
             prompt: 'True or False: Sledges are used in deserts, and snowy roads are easy for cars.',
             options: ['True (ఒప్పు)', 'False (తప్పు)'],
@@ -150,11 +185,18 @@ export const evsLesson08: UnitLesson = {
             explanation: 'False! Sledges are used in snowy polar regions, not deserts.',
           },
           {
+            id: 'e8w3q4b',
+            prompt: 'True or False (WS 2 IV.2 & 4): Donkeys are mainly used on flat cement roads, and ambulances enter thick forests.',
+            options: ['True (ఒప్పు)', 'False (తప్పు)'],
+            correctIndex: 1,
+            explanation: 'False! Donkeys carry bags on narrow forest paths, and dolis (not ambulances) carry sick people there.',
+          },
+          {
             id: 'e8w3q5',
-            prompt: 'True or False: A jeep is better on Ghat roads, and narrow footpaths protect forest trees.',
+            prompt: 'True or False: A jeep is better on Ghat roads, narrow footpaths protect forest trees, and a ropeway connects hilltops.',
             options: ['True (ఒప్పు)', 'False (తప్పు)'],
             correctIndex: 0,
-            explanation: 'True! Both statements from WS 2 T/F (p. 93) are correct.',
+            explanation: 'True! All three statements from WS 2 T/F (p. 93) are correct.',
           },
         ],
       },
@@ -169,10 +211,24 @@ export const evsLesson08: UnitLesson = {
         questions: [
           {
             id: 'e8w4q1',
+            prompt: 'WS 4 II (p. 99): Ships travel on the ___, and among all modes the ___ is fastest.',
+            options: ['Road · Train', 'Sea (సముద్రం) · Aeroplane (విమానం)', 'Air · Bus', 'Canal · Bicycle'],
+            correctIndex: 1,
+            explanation: 'Ships sail on the sea; aeroplanes are the fastest means of transport.',
+          },
+          {
+            id: 'e8w4q1b',
             prompt: 'To the east of Andhra Pradesh is the ___, and a person who flies an aeroplane is a ___.',
             options: ['Arabian Sea · Captain', 'Bay of Bengal · Pilot', 'Indian Ocean · Driver', 'Bay of Bengal · Sailor'],
             correctIndex: 1,
             explanation: 'East of AP is the Bay of Bengal (బంగాళాఖాతం). A pilot flies an aeroplane.',
+          },
+          {
+            id: 'e8w4q1c',
+            prompt: 'Fill in the blank (WS 4 II.5): The name of the port located in Nellore district is ___.',
+            options: ['Kakinada Port', 'Krishnapatnam Port', 'Visakhapatnam Port', 'Renigunta Airport'],
+            correctIndex: 1,
+            explanation: 'Krishnapatnam Port is located in SPSR Nellore district.',
           },
           {
             id: 'e8w4q2',
@@ -237,6 +293,18 @@ export const evsLesson08: UnitLesson = {
             options: ['To reach late', 'To keep the air clean', 'To see more shops', 'To waste time'],
             correctIndex: 1,
             explanation: 'Walking and cycling produce zero smoke and keep our air clean!',
+          },
+          {
+            id: 'e8wb4a',
+            prompt: 'How do electric buses help reduce pollution compared to petrol vehicles?',
+            options: [
+              'They run on batteries and give NO smoke',
+              'They burn more diesel',
+              'They are smaller than bicycles',
+              'They produce black smoke',
+            ],
+            correctIndex: 0,
+            explanation: 'Electric buses run on rechargeable batteries and do not emit harmful smoke.',
           },
           {
             id: 'e8wb4b',

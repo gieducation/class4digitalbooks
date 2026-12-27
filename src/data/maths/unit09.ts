@@ -194,6 +194,13 @@ export const unit09: UnitLesson = {
             explanation: '89 + 24 = 113 cm = 1 m 13 cm; 25 + 96 + 1 = 122 m → 122 m 13 cm.',
           },
           {
+            id: 'wb9-3a2',
+            prompt: 'WS 3 Q3: Ramya bought 1 m 75 cm cloth + 3 m 80 cm cloth. Total cloth?',
+            options: ['4 m 55 cm', '5 m 55 cm', '5 m 45 cm', '4 m 155 cm'],
+            correctIndex: 1,
+            explanation: '75 + 80 = 155 cm = 1 m 55 cm; 1 + 3 + 1 = 5 m → 5 m 55 cm.',
+          },
+          {
             id: 'wb9-3b',
             prompt: 'WS 3 Q2: Arjun joins water pipes of 25 m 50 cm and 50 m 75 cm. Total length?',
             options: ['75 m 25 cm', '76 m 25 cm', '75 m 75 cm', '76 m 50 cm'],
@@ -206,6 +213,13 @@ export const unit09: UnitLesson = {
             options: ['64 m 20 cm', '65 m 20 cm', '64 m 80 cm', '65 m 80 cm'],
             correctIndex: 0,
             explanation: '149 m 100 cm − 85 m 80 cm = 64 m 20 cm.',
+          },
+          {
+            id: 'wb9-3c2',
+            prompt: 'WS 3A Q3: Ranga had 9 m cloth and gave 2 m 50 cm to the tailor. Cloth left?',
+            options: ['6 m 50 cm', '7 m 50 cm', '6 m 25 cm', '7 m 25 cm'],
+            correctIndex: 0,
+            explanation: '8 m 100 cm − 2 m 50 cm = 6 m 50 cm.',
           },
           {
             id: 'wb9-4a',
@@ -227,6 +241,13 @@ export const unit09: UnitLesson = {
             options: ['5 kg 250 g', '6 kg 250 g', '5 kg 750 g', '6 kg 500 g'],
             correctIndex: 1,
             explanation: '500 g + 750 g = 1250 g = 1 kg 250 g; 3 + 2 + 1 = 6 kg → 6 kg 250 g.',
+          },
+          {
+            id: 'wb9-6a2',
+            prompt: 'WS 6 Q3 & 6A Q2: Hari bought 20 kg + 15 kg 750 g sugar; Ram lost 2 kg 320 g from 40 kg 580 g:',
+            options: ['35 kg 750 g · 38 kg 260 g', '35 kg 750 g · 38 kg 900 g', '34 kg 750 g · 38 kg 260 g', '36 kg 750 g · 37 kg 260 g'],
+            correctIndex: 0,
+            explanation: 'Hari = 35 kg 750 g; Ram = 40 kg 580 g − 2 kg 320 g = 38 kg 260 g.',
           },
           {
             id: 'wb9-6b',
@@ -299,6 +320,21 @@ export const unit09: UnitLesson = {
       },
     },
     {
+      id: 'ma-u09-clocks-wb',
+      label: 'WB Clocks Sheet',
+      emoji: '⏰',
+      block: {
+        type: 'info-cards',
+        title: 'WB WS 10 Q1: Read All 8 Red Analog Clocks (WB p. 63)',
+        subtitle: 'Hour hand (short), Minute hand (long), Second hand (thin red). Check your readings in the Clock Reader next!',
+        image: '/images/textbook/maths/wb/u09_wb_clocks_read.jpg',
+        cards: [
+          {title: 'Top Tip', subtitle: 'Each number counts ×5 for minutes and seconds (e.g., 3 = 15, 7 = 35).', emoji: '⏱️'},
+          {title: 'Practice Next', subtitle: 'Open "Clock Reader (WS 10)" to check all 8 orange clock times interactively!', emoji: '🎯'},
+        ],
+      },
+    },
+    {
       id: 'ma-u09-clocks',
       label: 'Clock Reader (WS 10)',
       emoji: '🕒',
@@ -354,6 +390,18 @@ export const unit09: UnitLesson = {
         type: 'quiz',
         title: 'Workbook WS 11–12 & Self Assessment (WB pp. 64–66)',
         questions: [
+          {
+            id: 'wb9-11d',
+            prompt: 'WS 11 Q1–2 (p. 64): 05-06-2027 in words & "Twenty six - August - 2027" in DD-MM-YYYY:',
+            options: [
+              '5th June 2027 · 26-08-2027',
+              '6th May 2027 · 08-26-2027',
+              '5th July 2027 · 26-09-2027',
+              '5th June 2027 · 26-07-2027',
+            ],
+            correctIndex: 0,
+            explanation: 'DD-MM-YYYY puts Day first: 05-06-2027 = 5th June 2027; 26-08-2027 = 26th August 2027.',
+          },
           {
             id: 'wb9-11a',
             prompt: 'WS 11 Q3–4: How many days are in August, and how many months have EXACTLY 30 days?',

@@ -104,12 +104,45 @@ export const unit08: UnitLesson = {
       },
     },
     {
+      id: 'ma-u08-wb-solids',
+      label: 'WB WS 2: 3D Solids',
+      emoji: '🥫',
+      block: {
+        type: 'quiz',
+        title: 'WB WS 2: Edges & Corners of Cylinder, Cone & Pyramid (WB p. 35)',
+        image: '/images/textbook/maths/wb/u08_wb_3d_solids.jpg',
+        questions: [
+          {
+            id: 'wb8-2q1',
+            prompt: 'How many curved edges and corners does a drum (Cylinder) have?',
+            options: ['2 edges, 0 corners', '1 edge, 1 corner', '4 edges, 4 corners', '0 edges, 0 corners'],
+            correctIndex: 0,
+            explanation: 'A cylinder has 2 circular edges, 0 sharp corners, and 3 faces (2 flat circles + 1 curved surface).',
+          },
+          {
+            id: 'wb8-2q2',
+            prompt: 'How many circular edges and corners (apex) does a joker cap (Cone) have?',
+            options: ['2 edges, 0 corners', '1 edge, 1 corner', '3 edges, 3 corners', '1 edge, 2 corners'],
+            correctIndex: 1,
+            explanation: 'A cone has 1 circular edge and 1 pointed corner (apex/vertex).',
+          },
+          {
+            id: 'wb8-2q3',
+            prompt: 'How many edges and corners does a triangular pyramid (tetrahedron) have?',
+            options: ['6 edges, 4 corners', '8 edges, 5 corners', '12 edges, 8 corners', '4 edges, 4 corners'],
+            correctIndex: 0,
+            explanation: 'A triangular pyramid has 6 edges, 4 corners, and 4 triangular faces (square pyramid has 8 edges & 5 corners).',
+          },
+        ],
+      },
+    },
+    {
       id: 'ma-u08-wb1',
       label: 'WB WS 1–4',
       emoji: '📘',
       block: {
         type: 'quiz',
-        title: 'Workbook WS 1–4: Solids, Nets & Rectangles (WB pp. 33–39)',
+        title: 'Workbook WS 1–4: Solids, Closed Figures & Rectangles (WB pp. 33–39)',
         questions: [
           {
             id: 'wb8-1q6',
@@ -136,6 +169,14 @@ export const unit08: UnitLesson = {
             explanation: 'Equal diagonals confirm right angles, making it a rectangle.',
           },
           {
+            id: 'wb8-3q3',
+            prompt: 'WS 3 Q3 (p. 37): Which figures are SIMPLE CLOSED figures (no crossing lines, no open gap)?',
+            image: '/images/textbook/maths/wb/u08_wb_closed_figures.jpg',
+            options: ['(b), (c) and (f)', '(a), (d) and (e)', '(a), (b) and (c)', '(d), (e) and (f)'],
+            correctIndex: 0,
+            explanation: '(b), (c) and (f) are simple closed figures! (a) & (d) cross themselves; (e) is open.',
+          },
+          {
             id: 'wb8-3q4',
             prompt: 'WS 3 Q4: If a 3D shape has 6 vertices and 9 edges, which shape could it be?',
             options: ['Square pyramid', 'Hexagonal pyramid', 'Cube', 'Triangular prism'],
@@ -153,6 +194,14 @@ export const unit08: UnitLesson = {
             ],
             correctIndex: 3,
             explanation: 'A cone net consists of a circular base and a curved sector.',
+          },
+          {
+            id: 'wb8-4q5',
+            prompt: 'WS 4 Q5 (p. 38): Look at the 4-sided shape with every side = 6 cm. What is this shape?',
+            image: '/images/textbook/maths/wb/u08_wb_rect_square.jpg',
+            options: ['Rectangle', 'Square (చతురస్రం)', 'Triangle', 'Circle'],
+            correctIndex: 1,
+            explanation: 'All four sides are equal (6 cm each) → Square! (Opposite sides equal = Rectangle.)',
           },
           {
             id: 'wb8-4q6',
@@ -184,6 +233,21 @@ export const unit08: UnitLesson = {
         type: 'quiz',
         title: 'Workbook WS 5–7A & Self Assessment: Perimeter, Area & Circle (WB pp. 40–50)',
         questions: [
+          {
+            id: 'wb8-5q1',
+            prompt: 'WS 5 Q1 (p. 40): Find the perimeter of this 4-sided figure (sides: 5 cm, 4 cm, 7 cm, 6 cm):',
+            image: '/images/textbook/maths/wb/u08_wb_perimeter_shapes.jpg',
+            options: ['20 cm', '21 cm', '22 cm', '24 cm'],
+            correctIndex: 2,
+            explanation: 'Perimeter = 5 + 4 + 7 + 6 = 22 cm!',
+          },
+          {
+            id: 'wb8-5q2',
+            prompt: 'WS 5 Q2 (p. 40): Perimeter of a square is 64 cm. What is the length of one side?',
+            options: ['12 cm', '14 cm', '16 cm', '18 cm'],
+            correctIndex: 2,
+            explanation: '64 ÷ 4 = 16 cm per side!',
+          },
           {
             id: 'wb8-5q5',
             prompt: 'WS 5 Q5: Square side = 6 cm, Rectangle = 8 cm × 3 cm. Which has the larger perimeter?',
@@ -258,6 +322,21 @@ export const unit08: UnitLesson = {
         cards: [
           {title: 'Rule for Perimeter', subtitle: 'Add ONLY outer boundary edges (never inner lines).', emoji: '📏'},
           {title: 'WS 6 Q6 Tip', subtitle: '55×35 & 40×50 sand houses each have P = 180 cm.', emoji: '🏖️'},
+        ],
+      },
+    },
+    {
+      id: 'ma-u08-wb-area',
+      label: 'WB WS 7: Area Grid',
+      emoji: '🟩',
+      block: {
+        type: 'info-cards',
+        title: 'WB WS 7 Q3: Counting Squares for Area (WB p. 44)',
+        subtitle: 'Count every 1 × 1 unit square inside a shape to find its area in square units.',
+        image: '/images/textbook/maths/wb/u08_wb_area_grid.jpg',
+        cards: [
+          {title: 'Unit of Area', subtitle: 'Always write square units (sq. cm or sq. m)!', emoji: '📐'},
+          {title: 'Rectangle Shortcut', subtitle: 'Area = Length × Breadth (e.g., 7 × 7 = 49 sq. units).', emoji: '✨'},
         ],
       },
     },

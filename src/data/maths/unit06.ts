@@ -265,6 +265,14 @@ export const unit06: UnitLesson = {
             explanation: '1/2 + 1/2 = 2/2 = 1 whole.',
           },
           {
+            id: 'wb6-2a',
+            prompt: 'WS 2 Q1 (p. 14): Write fractions for the shaded parts in (a), (b), (c) and (d):',
+            image: '/images/textbook/maths/wb/u06_wb_shaded_shapes.jpg',
+            options: ['2/3 · 1/3 · 3/4 · 2/4', '1/3 · 1/3 · 4/6 · 1/4', '2/3 · 2/3 · 3/4 · 1/4', '1/3 · 2/3 · 2/4 · 2/4'],
+            correctIndex: 0,
+            explanation: '(a) = 2/3 (orange) · (b) = 1/3 (pink) · (c) = 3/4 (red) · (d) = 2/4 (green). Also (e) = 1/4 and (f) = 1/4!',
+          },
+          {
             id: 'wb6-3a',
             prompt: 'WS 3 Q2: Harini got 14/20 marks. Total marks for the exam?',
             options: ['14', '20', '34', '6'],
@@ -311,6 +319,14 @@ export const unit06: UnitLesson = {
         title: 'Workbook WS 6–9 & Self Assessment (WB pp. 18–22)',
         questions: [
           {
+            id: 'wb6-6',
+            prompt: 'WS 6 Q3 (p. 18): Write the shaded and unshaded like fractions for diagram (b) circle and (f) 3×5 grid:',
+            image: '/images/textbook/maths/wb/u06_wb_like_diagrams.jpg',
+            options: ['(b) 3/4 & 1/4 · (f) 5/15 & 10/15', '(b) 1/4 & 3/4 · (f) 6/15 & 9/15', '(b) 3/4 & 1/4 · (f) 5/16 & 11/16', '(b) 2/4 & 2/4 · (f) 10/15 & 5/15'],
+            correctIndex: 0,
+            explanation: '(b) 4 equal parts: 3 shaded (3/4), 1 unshaded (1/4). (f) 3 × 5 = 15 boxes: 5 shaded (5/15), 10 unshaded (10/15). Also (a) 1/3 & 2/3, (c) 2/8 & 6/8, (d) 3/8 & 5/8, (e) 1/2 & 1/2.',
+          },
+          {
             id: 'wb6-7',
             prompt: 'WS 7 Q2(e): Compare like fractions: 20/21 ___ 10/21',
             options: ['>', '<', '='],
@@ -323,6 +339,14 @@ export const unit06: UnitLesson = {
             options: ['12/26', '12/13', '2/13', '13/13'],
             correctIndex: 1,
             explanation: '(5 + 7)/13 = 12/13.',
+          },
+          {
+            id: 'wb6-8b',
+            prompt: 'WS 8 Q3(b) & (c) (p. 20): Look at the pictures and solve 6/9 − 4/9 and 6/8 − 3/8:',
+            image: '/images/textbook/maths/wb/u06_wb_subtract_visual.jpg',
+            options: ['2/9 and 3/8', '10/9 and 9/8', '2/0 and 3/0', '4/9 and 6/8'],
+            correctIndex: 0,
+            explanation: '(b) 6 − 4 = 2 → 2/9 · (c) 6 − 3 = 3 → 3/8! Denominator stays the same.',
           },
           {
             id: 'wb6-9',

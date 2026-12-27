@@ -221,24 +221,44 @@ export const unit08: UnitLesson = {
     },
     {
       id: 'verbs-chart',
-      label: 'Verbs Chart',
+      label: 'Verbs Chart 1',
       emoji: '📊',
       block: {
         type: 'info-cards',
-        title: 'Regular & Irregular Verbs Reference Charts (WB pp. 102–103)',
-        subtitle: 'Complete V₁ → V₂ → V₃ quick-study tables from the back of the workbook.',
+        title: 'Regular & Irregular Verbs Chart — V₁ → V₂ (WB p. 102)',
+        subtitle: 'Quick-study table of regular (-ed) and irregular past tense verbs from the workbook.',
+        image: '/images/textbook/english/wb/en_wb_verbs_chart_1.jpg',
         cards: [
           {
             title: 'Regular Verbs (add -ed)',
             subtitle:
-              'ask → asked · arrive → arrived · call → called · play → played · clean → cleaned · visit → visited · copy → copied · mix → mixed · talk → talked · dance → danced · finish → finished · walk → walked · create → created · open → opened · help → helped · wash → washed · cook → cooked · jump → jumped · start → started',
+              'ask → asked · arrive → arrived · call → called · play → played · clean → cleaned · visit → visited · copy → copied · mix → mixed · talk → talked · dance → danced · finish → finished · walk → walked · create → created',
             emoji: '✅',
           },
           {
-            title: 'Irregular Verbs (change spelling — V₁ → V₂)',
+            title: 'Irregular Verbs (change spelling)',
             subtitle:
               'be → was/were · do → did · say → said · begin → began · break → broke · find → found · eat → ate · make → made · know → knew · draw → drew · get → got · go → went · run → ran',
             emoji: '⚡',
+          },
+        ],
+      },
+    },
+    {
+      id: 'verbs-chart-2',
+      label: 'Verbs Chart 2',
+      emoji: '⭐',
+      block: {
+        type: 'info-cards',
+        title: 'Regular & Irregular Verbs Chart — V₁ → V₂ → V₃ (WB p. 103)',
+        subtitle: 'Learn, practice, and speak confidently with all three verb forms!',
+        image: '/images/textbook/english/wb/en_wb_verbs_chart_2.jpg',
+        cards: [
+          {
+            title: 'Regular Verbs (V₁ → V₂ → V₃)',
+            subtitle:
+              'play → played → played · walk → walked → walked · clean → cleaned → cleaned · talk → talked → talked · open → opened → opened · help → helped → helped · wash → washed → washed · cook → cooked → cooked · jump → jumped → jumped · start → started → started',
+            emoji: '✅',
           },
           {
             title: 'Irregular Verbs (V₁ → V₂ → V₃)',

@@ -27,6 +27,7 @@ export const EVS_MISCONCEPTIONS: MisconceptionPoster[] = [
     id: 'evs-mc-01',
     subject: 'evs',
     subjectLabel: 'EVS · WB Page 168',
+    image: '/images/textbook/evs/wb/evs_mc_01_carpenter.jpg',
     question: 'Which of the following is the TOOL of a carpenter?',
     options: [
       {label: 'A', text: 'wood', pct: 47},

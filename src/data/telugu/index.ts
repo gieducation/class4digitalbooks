@@ -15,6 +15,7 @@ export const TELUGU_MISCONCEPTIONS: MisconceptionPoster[] = [
     id: 'te-mc-01',
     subject: 'telugu',
     subjectLabel: 'తెలుగు · పుట 38',
+    image: '/images/textbook/telugu/wb/te_mc_01_bow.jpg',
     question: 'కింది వాక్యంలో గీత గీసిన పదానికి అర్థాన్ని గుర్తించండి.\n“అర్జునుని విల్లు గాండీవం.”',
     options: [
       {label: 'A', text: 'ఇంద్రధనస్సు', pct: 3.6},
@@ -35,6 +36,7 @@ export const TELUGU_MISCONCEPTIONS: MisconceptionPoster[] = [
     id: 'te-mc-02',
     subject: 'telugu',
     subjectLabel: 'తెలుగు · పుట 39',
+    image: '/images/textbook/telugu/wb/te_mc_02_maanadhanulu.jpg',
     question: 'కింది పద్య పాదములోని గీతగీసిన పదము యొక్క అర్థమును తెలపండి.\n“మాట దిరుగలేరు మానధనులు”',
     options: [
       {label: 'A', text: 'పండితులు', pct: 8.3},
@@ -55,6 +57,7 @@ export const TELUGU_MISCONCEPTIONS: MisconceptionPoster[] = [
     id: 'te-mc-03',
     subject: 'telugu',
     subjectLabel: 'తెలుగు · పుట 40',
+    image: '/images/textbook/telugu/wb/te_mc_03_sibi.jpg',
     question:
       'శిబి చక్రవర్తి కథలో, డేగ శిబి చక్రవర్తిని పావురమునకు బదులుగా ఏమి అడిగింది?\n(“పావురమునకు రెట్టింపు బరువుగల నీ మాంసం ఇవ్వు” అని అడిగింది డేగ.)',
     options: [

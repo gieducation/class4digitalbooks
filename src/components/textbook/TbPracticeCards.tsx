@@ -3,6 +3,7 @@ import {assetUrl} from '../../lib/assetUrl';
 import {playChime, speakText} from '../../lib/audio';
 import type {AppLang} from '../../types/curriculum';
 import type {TextbookCard} from '../../types/textbook';
+import type {ContentLang} from '../LanguageToggle';
 import {SpeakButton} from '../SpeakButton';
 import {TracingCanvas} from '../TracingCanvas';
 
@@ -133,6 +134,7 @@ export const LetterGridCard: React.FC<LetterGridProps> = ({
 type PictureWordsProps = {
   card: Extract<TextbookCard, {type: 'picture-words'}>;
   lang: AppLang;
+  uiLang?: ContentLang;
   onComplete: () => void;
   isDone: boolean;
   onToast: (msg: string) => void;
@@ -141,6 +143,7 @@ type PictureWordsProps = {
 export const PictureWordsCard: React.FC<PictureWordsProps> = ({
   card,
   lang,
+  uiLang = 'te',
   onComplete,
   isDone,
   onToast,
@@ -178,7 +181,9 @@ export const PictureWordsCard: React.FC<PictureWordsProps> = ({
               referrerPolicy="no-referrer"
               className="h-32 w-full rounded-xl bg-white object-contain border border-[#e6efe9]"
             />
-            <span className="text-lg font-extrabold text-[#17302b]">{item.word}</span>
+            <span className="text-base sm:text-lg font-extrabold text-[#17302b] whitespace-pre-line text-center">
+              {item.word}
+            </span>
           </button>
         ))}
       </div>
@@ -188,7 +193,17 @@ export const PictureWordsCard: React.FC<PictureWordsProps> = ({
         onClick={onComplete}
         className="w-full rounded-2xl bg-[#1b7a45] py-3 text-sm font-extrabold text-white shadow-[0_4px_0_#11522e] active:translate-y-0.5 cursor-pointer"
       >
-        {isDone ? '✅ పూర్తయింది' : 'పదాలు చదివాను ⭐'}
+        {isDone
+          ? uiLang === 'en'
+            ? '✅ Completed'
+            : uiLang === 'both'
+              ? '✅ పూర్తయింది (Done)'
+              : '✅ పూర్తయింది'
+          : uiLang === 'en'
+            ? 'I Read All Cards ⭐'
+            : uiLang === 'both'
+              ? 'పదాలు చదివాను · Read ⭐'
+              : 'పదాలు చదివాను ⭐'}
       </button>
     </div>
   );

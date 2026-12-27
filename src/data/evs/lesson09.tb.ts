@@ -24,6 +24,8 @@ export const evsC4L09Tb: TextbookLesson = {
       card: {
         type: 'listen-story',
         title: 'Kavya’s Annual Day Invitation (కావ్య ఆహ్వానం — pp. 232–233)',
+        image: '/images/textbook/evs/l09/l09_kavya_invitation.jpg',
+        imageAlt: 'Kavya and her mother talking about sending an annual day invitation',
         prompts: [
           'Communication means sharing ideas, thoughts, or feelings with other people (ఆలోచనలు, భావాలను ఇతరులతో పంచుకోవడం).',
           'Even a smile or waving a hand is a way of communication!',
@@ -61,8 +63,24 @@ export const evsC4L09Tb: TextbookLesson = {
           'Mime Activity (మూకాభినయం): Act out eating, reading, crying, or sleeping silently — friends guess!',
           'Remember: A smile communicates happiness without a single spoken word.',
         ],
-        image: '/images/textbook/evs/l09/evs_l09_comm_types.svg',
+        image: '/images/textbook/evs/l09/l09_types_diagram.jpg',
         imageCaption: '4 Types of Human Communication (Pages 234–235)',
+      },
+    },
+    {
+      id: 'nonverbal-emojis',
+      label: 'Facial Expressions',
+      emoji: '😊',
+      card: {
+        type: 'domain-map',
+        title: 'Non-Verbal Communication: Emotions & Gestures (pp. 236–237)',
+        image: '/images/textbook/evs/l09/l09_nonverbal_emojis.jpg',
+        imageCaption: 'Sad, Angry, Surprised, Neutral, Worried, Thinking & Happy (p. 236)',
+        rows: [
+          {domain: 'Facial Expressions', activity: 'Smile = Happy · Frown = Sad/Angry · Wide eyes = Surprised.'},
+          {domain: 'Hand Gestures', activity: 'Waving hand = Hello/Bye · Nodding head = Yes · Finger on lips = Silence.'},
+          {domain: 'Mime Game (మూకాభినయం)', activity: 'Act out eating, reading, crying, or sleeping without words and let friends guess!'},
+        ],
       },
     },
     {
@@ -72,6 +90,8 @@ export const evsC4L09Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Written Letters & India’s Postal System (ఉత్తరాలు & పిన్ కోడ్ — pp. 238–239)',
+        image: '/images/textbook/evs/l09/l09_postal_items.jpg',
+        imageCaption: 'Postcard · Envelope · Inland Letter (Page 238)',
         rows: [
           {domain: '3 Postal Cards', activity: 'Postcard (పోస్టుకార్డు) · Envelope (ఎన్వలప్ కవర్) · Inland Letter (ఇన్‌ల్యాండ్ లెటర్).'},
           {domain: 'Receiver’s Address', activity: 'Write Name, House No./Street, Village/Town, Mandal, District, and 6-digit PIN Code clearly.'},
@@ -87,6 +107,8 @@ export const evsC4L09Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Personal vs Mass Communication (వ్యక్తిగత vs సామూహిక — pp. 240–243)',
+        image: '/images/textbook/evs/l09/l09_personal_vs_mass.jpg',
+        imageCaption: 'Personal (chatting, letter) vs Mass (TV news, radio) — p. 240',
         rows: [
           {domain: 'Personal Communication (వ్యక్తిగత)', activity: 'Message shared with 1 or a few people: Letter, Postcard, Phone call, Personal message.'},
           {domain: 'Mass Communication (సామూహిక)', activity: 'Message shared with MANY people at the same time: Television, Radio, Newspaper.'},
@@ -102,6 +124,8 @@ export const evsC4L09Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Journey of Communication — Past to Present (pp. 242–245)',
+        image: '/images/textbook/evs/l09/l09_timeline_journey.jpg',
+        imageCaption: 'Drumbeats → Horse messenger → Pigeon → Radio & Telephone → Smartphones (p. 244)',
         rows: [
           {domain: 'Ancient Period (ప్రాచీన కాలం)', activity: 'Drumbeats (డప్పు శబ్దాలు), Pigeons (పావురాలు), Horse messengers — slow and limited.'},
           {domain: 'Modern Period (ఆధునిక కాలం)', activity: 'Letters, Telegrams, Radio, Landline Telephone, Mobile — fast and convenient.'},
@@ -164,6 +188,8 @@ export const evsC4L09Tb: TextbookLesson = {
       card: {
         type: 'domain-map',
         title: 'Bilingual Key Words (కీలక పదాలు — EN ↔ తెలుగు)',
+        image: '/images/textbook/evs/l09/l09_digital_apps_row.jpg',
+        imageCaption: 'Digital & learning apps: WhatsApp, YouTube, Facebook, Instagram, X, Meet, Zoom & DIKSHA',
         rows: [
           {domain: 'Communication · Gesture', activity: 'సమాచార ప్రసారం · సైగ / అభినయం'},
           {domain: 'Verbal · Non-Verbal · Written', activity: 'మౌఖిక · మౌఖికేతర · రాతపూర్వక'},
@@ -265,6 +291,24 @@ export const evsC4L09Tb: TextbookLesson = {
             number: 9,
             prompt: 'Classify into Olden Tools vs Modern Tools: Drumbeats, Smartphone, Pigeons, Telegram, Video Call, Inland Letter, Smoke Signals, E-mail.',
             answer: 'Olden Tools: Drumbeats, Pigeons, Telegram, Inland Letter, Smoke Signals · Modern Tools: Smartphone, Video Call, E-mail.',
+          },
+          {
+            kind: 'mcq',
+            id: 'e9-tb-news',
+            number: 12,
+            image: '/images/textbook/evs/l09/l09_news_compass.jpg',
+            prompt: 'NEWS brings information from North, East, West & South. Where was the world’s first newspaper printed (1605)?',
+            options: [{label: 'Germany'}, {label: 'India'}, {label: 'Japan'}, {label: 'USA'}],
+            correctIndex: 0,
+          },
+          {
+            kind: 'mcq',
+            id: 'e9-tb-wheel',
+            number: 13,
+            image: '/images/textbook/evs/l09/l09_timeline_wheel.jpg',
+            prompt: 'Which tool is the OLDEST in the Timeline Wheel of Communication?',
+            options: [{label: 'Drumbeats (Long ago)'}, {label: 'Letter'}, {label: 'Telephone'}, {label: 'Internet'}],
+            correctIndex: 0,
           },
         ],
       },

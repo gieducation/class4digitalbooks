@@ -31,6 +31,7 @@ export interface QuizQuestion {
   id: string;
   prompt: string;
   emoji?: string;
+  image?: string;
   options: string[];
   correctIndex: number;
   explanation?: string;
@@ -158,6 +159,7 @@ export type ActivityBlock =
       type: 'quiz';
       title: string;
       instruction?: string;
+      image?: string;
       questions: QuizQuestion[];
     }
   | {

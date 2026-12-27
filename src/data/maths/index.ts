@@ -22,6 +22,7 @@ export const MATHS_MISCONCEPTIONS: MisconceptionPoster[] = [
     id: 'ma-mc-01',
     subject: 'maths',
     subjectLabel: 'Maths · WB Page 67',
+    image: '/images/textbook/maths/wb/ma_mc_01_division.jpg',
     question:
       '32 circles are arranged in 4 rows.\nWhich of these will give the number of circles IN A ROW?',
     visualHint: '○○○○○○○○\n○○○○○○○○\n○○○○○○○○\n○○○○○○○○',

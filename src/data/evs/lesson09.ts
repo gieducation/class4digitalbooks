@@ -17,13 +17,44 @@ export const evsLesson09: UnitLesson = {
   lang: 'en-IN',
   steps: [
     {
+      id: 'evs-l09-ws1-map',
+      label: 'WS 1: Mind Map',
+      emoji: '🗣️',
+      block: {
+        type: 'info-cards',
+        title: 'WB WS 1: Mind Map — Who Do We Talk To? (WB p. 110)',
+        subtitle: 'We share thoughts, feelings, and ideas every day at home, at school, and in our community.',
+        image: '/images/textbook/evs/wb/l09_wb_talk_mindmap.jpg',
+        cards: [
+          {title: 'At Home (ఇంట్లో)', subtitle: 'Mother, Father, Siblings, Grandparents', emoji: '🏠'},
+          {title: 'At School (బడిలో)', subtitle: 'Teacher, Friends, Classmates, Headmaster', emoji: '🏫'},
+          {title: 'In the Community', subtitle: 'Neighbours, Shopkeeper, Doctor, Postman', emoji: '🏘️'},
+        ],
+      },
+    },
+    {
       id: 'evs-l09-ws1',
-      label: 'WS 1: Odd One Out',
+      label: 'WS 1: Picture & Odd Out',
       emoji: '🔍',
       block: {
         type: 'quiz',
-        title: 'WB WS 1: Introduction to Communication — Odd One Out (WB pp. 110–112)',
+        title: 'WB WS 1: Look at the Picture & Odd One Out (WB pp. 111–112)',
+        image: '/images/textbook/evs/wb/l09_wb_children_comm.jpg',
         questions: [
+          {
+            id: 'e9w1p1',
+            prompt: 'Look at the picture (p. 111): What is the girl at the back doing by waving her hand?',
+            options: ['Saying Hello / Goodbye (gesture)', 'Writing a letter', 'Sleeping', 'Reading a book'],
+            correctIndex: 0,
+            explanation: 'Waving hand is a non-verbal gesture to greet someone.',
+          },
+          {
+            id: 'e9w1p2',
+            prompt: 'What type of communication is the boy at the desk using by writing on paper?',
+            options: ['Written communication (రాతపూర్వక)', 'Mass communication', 'Drumbeat', 'Video call'],
+            correctIndex: 0,
+            explanation: 'Writing a letter is written communication (also personal communication).',
+          },
           {
             id: 'e9w1q1',
             prompt: 'Odd One Out #1: Radio, Television, Newspaper, Bicycle',
@@ -73,6 +104,20 @@ export const evsLesson09: UnitLesson = {
         type: 'quiz',
         title: 'WB WS 2: Koti & Ali Birthday Card Passage (WB pp. 114–116)',
         questions: [
+          {
+            id: 'e9w2p1',
+            prompt: 'Koti wrote a birthday invitation card for Ali. Which type of communication is writing a card?',
+            options: ['Verbal', 'Written (రాతపూర్వక)', 'Mass', 'Ancient'],
+            correctIndex: 1,
+            explanation: 'Writing a card uses written words — it is Written Communication!',
+          },
+          {
+            id: 'e9w2p2',
+            prompt: 'Which digital app did Koti’s father use to send the card photo quickly to Ali’s mother?',
+            options: ['Newspaper', 'WhatsApp', 'Postcard', 'Radio'],
+            correctIndex: 1,
+            explanation: 'He sent the photo via WhatsApp — digital apps are the fastest way to send messages far away.',
+          },
           {
             id: 'e9w2q1',
             prompt: 'Which is an example of Verbal Communication?',
@@ -127,6 +172,51 @@ export const evsLesson09: UnitLesson = {
       },
     },
     {
+      id: 'evs-l09-ws3-pic',
+      label: 'WS 3: Part A & B',
+      emoji: '📺',
+      block: {
+        type: 'quiz',
+        title: 'WB WS 3: True/False & Observe Part A vs Part B (WB pp. 118–120)',
+        image: '/images/textbook/evs/wb/l09_wb_part_a_b.jpg',
+        questions: [
+          {
+            id: 'e9w3p1',
+            prompt: 'In Part A, the girl is calling on a phone and writing a letter. What type of communication is this?',
+            options: ['Mass Communication', 'Personal Communication (వ్యక్తిగత)', 'Drumbeats', 'Smoke signals'],
+            correctIndex: 1,
+            explanation: 'Part A shows Personal communication (one-to-one messages).',
+          },
+          {
+            id: 'e9w3p2',
+            prompt: 'Name the three means of Mass Communication shown in Part B:',
+            options: [
+              'TV, Newspaper & Radio',
+              'Letter, Postcard & Phone',
+              'Bicycle, Bus & Train',
+              'Pigeon, Drum & Smoke',
+            ],
+            correctIndex: 0,
+            explanation: 'Part B shows TV (breaking news), Daily News newspaper, and Radio!',
+          },
+          {
+            id: 'e9w3p3',
+            prompt: 'True or False (WS 3 II.3 & 5): Radio is ONLY personal, and talking to a teacher is mass communication.',
+            options: ['True (ఒప్పు)', 'False (తప్పు)'],
+            correctIndex: 1,
+            explanation: 'False! Radio is MASS communication, and talking to one teacher is PERSONAL communication.',
+          },
+          {
+            id: 'e9w3p4',
+            prompt: 'True or False (WS 3 II.4): Mass communication helps us know about sports and weather.',
+            options: ['True (ఒప్పు)', 'False (తప్పు)'],
+            correctIndex: 0,
+            explanation: 'True! TV, Radio, and Newspapers share news, sports, weather, and alerts with everyone.',
+          },
+        ],
+      },
+    },
+    {
       id: 'evs-l09-wb1',
       label: 'WS 3: Fast vs Slow',
       emoji: '⚡',
@@ -177,15 +267,46 @@ export const evsLesson09: UnitLesson = {
       emoji: '📱',
       block: {
         type: 'match',
-        title: 'WB WS 4–5: Time Periods & App Icons (WB pp. 122, 127)',
-        instruction: 'Match each communication method or icon description to its period/app.',
+        title: 'WB WS 4: Match Communication Method to Time Period (WB p. 122)',
+        instruction: 'Match each communication method to its period in history.',
         pairs: [
           {id: 'w9p1', left: 'Drumbeats & Pigeons', right: 'Ancient Period (ప్రాచీన కాలం)'},
           {id: 'w9p2', left: 'Letters & Telephone', right: 'Modern Period (ఆధునిక కాలం)'},
           {id: 'w9p3', left: 'Video calls & AI', right: 'Digital Period (డిజిటల్ కాలం)'},
-          {id: 'w9p4', left: 'Blue "f" icon', right: 'Facebook'},
-          {id: 'w9p5', left: 'Green phone bubble', right: 'WhatsApp'},
-          {id: 'w9p6', left: 'Red play button', right: 'YouTube'},
+          {id: 'w9p7', left: 'Postcard & Inland letter', right: 'Slow (takes a few days)'},
+        ],
+      },
+    },
+    {
+      id: 'evs-l09-ws5-apps',
+      label: 'WS 5: App Icons',
+      emoji: '📲',
+      block: {
+        type: 'quiz',
+        title: 'WB WS 5 (III): Match Social & Learning App Icons (WB p. 127)',
+        image: '/images/textbook/evs/wb/l09_wb_app_icons.jpg',
+        questions: [
+          {
+            id: 'e9a1',
+            prompt: 'Top icon (blue circle with white "f") & 2nd icon (green speech bubble with phone):',
+            options: ['Facebook · WhatsApp', 'YouTube · Instagram', 'Google Meet · Facebook', 'Instagram · WhatsApp'],
+            correctIndex: 0,
+            explanation: '1st = Facebook (f) · 2nd = WhatsApp (green phone bubble).',
+          },
+          {
+            id: 'e9a2',
+            prompt: '3rd icon (colourful camera square):',
+            options: ['YouTube', 'Instagram', 'Google Meet', 'WhatsApp'],
+            correctIndex: 1,
+            explanation: 'The pink-orange-purple camera square is Instagram.',
+          },
+          {
+            id: 'e9a3',
+            prompt: '4th icon (red rectangle with white play triangle) & 5th icon (4-colour video camera):',
+            options: ['Instagram · Facebook', 'YouTube · Google Meet', 'WhatsApp · YouTube', 'Facebook · Google Meet'],
+            correctIndex: 1,
+            explanation: '4th = YouTube (video learning & stories) · 5th = Google Meet (online classes).',
+          },
         ],
       },
     },
@@ -242,7 +363,8 @@ export const evsLesson09: UnitLesson = {
           },
           {
             id: 'e9wb3',
-            prompt: 'WS 4 (p. 124): Correct order from OLDEST (1) to NEWEST (5):',
+            prompt: 'WS 4 (p. 124): Look at the pictures and pick the correct order from OLDEST (1) to NEWEST (5):',
+            image: '/images/textbook/evs/wb/l09_wb_timeline_pics.jpg',
             options: [
               'Pigeons → Drumbeats → Radio → Postcard → Video Call',
               'Drumbeats → Pigeons → Postcard → Radio/Telephone → Computer/Video',

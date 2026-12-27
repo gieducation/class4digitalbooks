@@ -82,10 +82,22 @@ export const evsLesson11: UnitLesson = {
         questions: [
           {
             id: 'e11w2q1',
-            prompt: 'Dhanu is from Tuni Mandal and Bhanu is from Kotananduru Mandal. Both met in which district?',
-            options: ['Srikakulam', 'Kakinada District', 'Visakhapatnam', 'Prakasam'],
+            prompt: 'Fill in the blanks (WS 2 III, p. 156): Dhanu is from ___ Mandal; Bhanu is from ___ Mandal; they met in ___ District.',
+            options: [
+              'Tuni · Kotananduru · Kakinada',
+              'Kotananduru · Tuni · Srikakulam',
+              'Seethampeta · Tuni · Visakhapatnam',
+              'Paderu · Bhimavaram · Krishna',
+            ],
+            correctIndex: 0,
+            explanation: 'Dhanu = Tuni Mandal · Bhanu = Kotananduru Mandal · Both met in Kakinada District (quiz competition).',
+          },
+          {
+            id: 'e11w2q1b',
+            prompt: 'Fill in the blanks: Dhanu and Bhanu are from different ___; many mandals together form a ___.',
+            options: ['States · village', 'Mandals · district', 'Districts · mandal', 'Countries · state'],
             correctIndex: 1,
-            explanation: 'Both Tuni and Kotananduru Mandals are part of Kakinada District!',
+            explanation: 'They come from different mandals. Many mandals together form one district!',
           },
           {
             id: 'e11w2q2',
@@ -168,6 +180,62 @@ export const evsLesson11: UnitLesson = {
       },
     },
     {
+      id: 'evs-l11-ws4-map',
+      label: 'WS 4: India Map',
+      emoji: '🗺️',
+      block: {
+        type: 'quiz',
+        title: 'WB WS 4 (III) & Assessment (IV): Observe India Map (WB pp. 162, 166)',
+        image: '/images/textbook/evs/wb/l11_wb_india_map.jpg',
+        questions: [
+          {
+            id: 'e11m1',
+            prompt: 'Look at the India map: Which state borders Andhra Pradesh to the SOUTH?',
+            options: ['Odisha', 'Tamil Nadu (తమిళనాడు)', 'Rajasthan', 'Bihar'],
+            correctIndex: 1,
+            explanation: 'Tamil Nadu lies South of AP. Odisha/Chhattisgarh = North; Telangana/Karnataka = West; Bay of Bengal = East.',
+          },
+          {
+            id: 'e11m2',
+            prompt: 'Which two states border Andhra Pradesh on the WEST / NORTH-WEST?',
+            options: ['Telangana & Karnataka', 'Punjab & Assam', 'Kerala & Goa', 'Gujarat & Bihar'],
+            correctIndex: 0,
+            explanation: 'Telangana and Karnataka lie to the West of Andhra Pradesh.',
+          },
+          {
+            id: 'e11m3',
+            prompt: 'Boundaries of India (Assessment IV, p. 166): East = ___ · West = ___ · North = ___ · South = ___',
+            options: [
+              'Arabian Sea · Bay of Bengal · Indian Ocean · Himalayas',
+              'Bay of Bengal · Arabian Sea · Himalayas · Indian Ocean',
+              'Indian Ocean · Himalayas · Bay of Bengal · Arabian Sea',
+              'Himalayas · Indian Ocean · Arabian Sea · Bay of Bengal',
+            ],
+            correctIndex: 1,
+            explanation: 'East = Bay of Bengal · West = Arabian Sea · North = Himalayas · South = Indian Ocean.',
+          },
+        ],
+      },
+    },
+    {
+      id: 'evs-l11-ws4-outline',
+      label: 'Assessment: Locate 5',
+      emoji: '📍',
+      block: {
+        type: 'info-cards',
+        title: 'WB Assessment IV.2: Locate 5 States on the Outline Map (WB p. 167)',
+        subtitle: 'Point to each state on the blank India map below using directions from the coloured map.',
+        image: '/images/textbook/evs/wb/l11_wb_india_outline.jpg',
+        cards: [
+          {title: '1. Andhra Pradesh', subtitle: 'South-East coast along the Bay of Bengal', emoji: '🟢'},
+          {title: '2. Rajasthan', subtitle: 'Large desert state in the North-West', emoji: '🏜️'},
+          {title: '3. Bihar', subtitle: 'East-Central India, South of Nepal', emoji: '🟡'},
+          {title: '4. Punjab', subtitle: 'Northern India, near Pakistan border', emoji: '🌾'},
+          {title: '5. Assam', subtitle: 'North-East India, gateway to the Seven Sisters', emoji: '🍃'},
+        ],
+      },
+    },
+    {
       id: 'evs-l11-ws4-match',
       label: 'WS 4: State Capitals',
       emoji: '🇮🇳',
@@ -236,6 +304,13 @@ export const evsLesson11: UnitLesson = {
             ],
             correctIndex: 1,
             explanation: 'Top of a map is always North. AP capital = Amaravati. Punjab capital = Chandigarh.',
+          },
+          {
+            id: 'e11wb6',
+            prompt: 'WS 3 V.2 & Assessment II.1: What is the largest unit made up of many states together?',
+            options: ['Mandal', 'District', 'State', 'Country (దేశం — India)'],
+            correctIndex: 3,
+            explanation: 'Villages → Mandal → District → State → Country (India)!',
           },
         ],
       },

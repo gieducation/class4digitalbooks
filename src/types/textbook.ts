@@ -126,6 +126,8 @@ export type TextbookCard =
   | {
       type: 'domain-map';
       title: string;
+      image?: string;
+      imageCaption?: string;
       rows: {domain: string; activity: string}[];
     }
   | {

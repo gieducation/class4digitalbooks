@@ -15,6 +15,7 @@ export const ENGLISH_MISCONCEPTIONS: MisconceptionPoster[] = [
     id: 'en-mc-01',
     subject: 'english',
     subjectLabel: 'English · Page 100',
+    image: '/images/textbook/english/wb/en_mc_01_verbs.jpg',
     question:
       'She called her friends, asked them to come over, and they began to play video games together.\nIdentify the irregular verb from the given sentence.',
     options: [
@@ -37,6 +38,7 @@ export const ENGLISH_MISCONCEPTIONS: MisconceptionPoster[] = [
     id: 'en-mc-02',
     subject: 'english',
     subjectLabel: 'English · Page 101',
+    image: '/images/textbook/english/wb/en_mc_02_prepositions.jpg',
     question: 'Which of these correctly completes the given sentence?\n“The baby woke up ______ the night.”',
     options: [
       {label: 'A', text: 'at', pct: 45},

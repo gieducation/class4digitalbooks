@@ -1,13 +1,16 @@
 import {ChevronRight, PencilLine} from 'lucide-react';
 import React, {useEffect, useState} from 'react';
 import {playChime, stopSpeech} from '../../lib/audio';
+import {uiLabel} from '../../lib/bilingual';
 import type {TextbookLesson} from '../../types/textbook';
+import type {ContentLang} from '../LanguageToggle';
 import {LetterGridCard, PictureWordsCard, WordBankCard, WriteCreateCard} from './TbPracticeCards';
 import {ListenStoryCard, ReadCircleCard, RhymeCard} from './TbReadingCards';
 import {ContinuedCard, DomainMapCard, TbCheckCard} from './TbReviewCards';
 
 interface TextbookPlayerProps {
   lesson: TextbookLesson;
+  uiLang?: ContentLang;
   completedMap: Record<string, boolean>;
   onMarkStepDone: (stepKey: string) => void;
   onSwitchToWorkbook: () => void;
@@ -16,6 +19,7 @@ interface TextbookPlayerProps {
 
 export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
   lesson,
+  uiLang = 'te',
   completedMap,
   onMarkStepDone,
   onSwitchToWorkbook,
@@ -40,7 +44,14 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
   const completeCurrent = () => {
     onMarkStepDone(stepKey);
     playChime('star');
-    onToast(lesson.lang === 'te-IN' ? 'శభాష్! ⭐ నక్షత్రం గెలిచావు!' : 'Great job! ⭐ Star earned!');
+    onToast(
+      uiLabel(
+        uiLang,
+        'శభాష్! ⭐ నక్షత్రం గెలిచావు!',
+        'Great job! ⭐ Star earned!',
+        'శభాష్! Great job! ⭐',
+      ),
+    );
   };
 
   const goNext = () => {
@@ -61,6 +72,7 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
           <RhymeCard
             card={c}
             lang={lesson.lang}
+            uiLang={uiLang}
             isDone={isDone}
             onComplete={completeCurrent}
             onToast={onToast}
@@ -71,6 +83,7 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
           <ListenStoryCard
             card={c}
             lang={lesson.lang}
+            uiLang={uiLang}
             isDone={isDone}
             onComplete={completeCurrent}
             onToast={onToast}
@@ -81,6 +94,7 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
           <ReadCircleCard
             card={c}
             lang={lesson.lang}
+            uiLang={uiLang}
             isDone={isDone}
             onComplete={completeCurrent}
             onToast={onToast}
@@ -101,6 +115,7 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
           <PictureWordsCard
             card={c}
             lang={lesson.lang}
+            uiLang={uiLang}
             isDone={isDone}
             onComplete={completeCurrent}
             onToast={onToast}
@@ -131,15 +146,16 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
           <TbCheckCard
             card={c}
             lang={lesson.lang}
+            uiLang={uiLang}
             isDone={isDone}
             onComplete={completeCurrent}
             onToast={onToast}
           />
         );
       case 'domain-map':
-        return <DomainMapCard card={c} isDone={isDone} onComplete={completeCurrent} />;
+        return <DomainMapCard card={c} uiLang={uiLang} isDone={isDone} onComplete={completeCurrent} />;
       case 'continued':
-        return <ContinuedCard card={c} onGoWorkbook={onSwitchToWorkbook} />;
+        return <ContinuedCard card={c} uiLang={uiLang} onGoWorkbook={onSwitchToWorkbook} />;
       default:
         return null;
     }
@@ -190,7 +206,7 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
               className="inline-flex items-center gap-1 rounded-xl border border-[#b9dfc6] bg-[#e6f4ea] px-3 py-2 text-xs font-extrabold text-[#1b7a45] hover:bg-[#d5efe0] cursor-pointer whitespace-nowrap"
             >
               <PencilLine className="h-3.5 w-3.5" />
-              <span>వర్క్‌బుక్</span>
+              <span>{uiLabel(uiLang, 'వర్క్‌బుక్', 'Workbook', 'వర్క్‌బుక్')}</span>
             </button>
             <button
               type="button"
@@ -198,7 +214,9 @@ export const TextbookPlayer: React.FC<TextbookPlayerProps> = ({
               className="inline-flex items-center gap-1 rounded-xl bg-[#ffc83d] px-4 py-2 text-sm font-extrabold text-[#3c2a00] shadow-[0_3px_0_#d19a11] active:translate-y-0.5 cursor-pointer whitespace-nowrap"
             >
               <span>
-                {stepIdx < lesson.steps.length - 1 ? 'తర్వాతి పుట' : 'వర్క్‌బుక్ ఆడదాం'}
+                {stepIdx < lesson.steps.length - 1
+                  ? uiLabel(uiLang, 'తర్వాతి పుట', 'Next Page', 'తర్వాతి పుట / Next')
+                  : uiLabel(uiLang, 'వర్క్‌బుక్ ఆడదాం', 'Go to Workbook', 'వర్క్‌బుక్ ఆడదాం')}
               </span>
               <ChevronRight className="h-4 w-4" />
             </button>
