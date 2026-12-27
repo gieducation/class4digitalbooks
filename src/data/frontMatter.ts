@@ -141,9 +141,9 @@ export const FRONT_MATTER_SECTIONS: FrontMatterSection[] = [
     id: 'telugu-talli',
     label: 'మా తెలుగు తల్లి',
     emoji: '🪔',
-    title: 'మా తెలుగు తల్లి',
+    title: 'మా తెలుగు తల్లికి మల్లెపూదండ',
     subtitle: 'రచన: శంకరంబాడి సుందరాచారి (Page ii)',
-    image: '/desageethalu/telugu-thalli.webp',
+    image: '/images/front/telugu-thalli.webp',
     speakLang: 'te-IN',
     verses: [
       {

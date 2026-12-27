@@ -93,7 +93,9 @@ export const FrontMatterView: React.FC<FrontMatterViewProps> = ({
               src={assetUrl(current.image)}
               alt={current.title}
               referrerPolicy="no-referrer"
-              className="mx-auto max-h-80 w-full object-contain rounded-xl"
+              className={`mx-auto max-h-80 w-full object-contain rounded-xl ${
+                current.id === 'telugu-talli' ? 'mix-blend-multiply' : ''
+              }`}
             />
           </div>
         )}

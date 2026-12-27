@@ -62,7 +62,13 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,woff,woff2,webp,png,jpg,jpeg,svg,ico,mp3,m4a,ogg,wav}'],
-          globIgnores: ['**/*.pdf', 'assets/aistudio/**/*.pdf', 'dev-dist/**'],
+          globIgnores: [
+            '**/*.pdf',
+            'assets/aistudio/**/*.pdf',
+            'assets/aistudio/image_*.png',
+            'assets/aistudio/1000618080_*.jpg',
+            'dev-dist/**',
+          ],
           cleanupOutdatedCaches: true,
           navigateFallbackDenylist: [/^\/api\//, /\.pdf$/],
           maximumFileSizeToCacheInBytes: 25 * 1024 * 1024,
@@ -149,8 +155,13 @@ export default defineConfig(() => {
           }
           const distAistudio = path.resolve(distDir, 'assets/aistudio');
           if (fs.existsSync(distAistudio)) {
+            const brandPath = path.resolve(__dirname, 'src/lib/brand.ts');
+            const brandSrc = fs.existsSync(brandPath) ? fs.readFileSync(brandPath, 'utf-8') : '';
             for (const entry of fs.readdirSync(distAistudio)) {
-              if (entry.toLowerCase().endsWith('.pdf')) {
+              const lower = entry.toLowerCase();
+              const isUnusedUpload =
+                lower.endsWith('.pdf') || !brandSrc.includes(`/assets/aistudio/${entry}`);
+              if (isUnusedUpload) {
                 fs.rmSync(path.join(distAistudio, entry), {force: true});
               }
             }
